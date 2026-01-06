@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+actor Manager
+actor Auditor
+rectangle System {
+  Manager -- (Create Approval Request)
+  Auditor -- (Review Approval)
+  System -- (Record Audit Log)
+}
+@enduml

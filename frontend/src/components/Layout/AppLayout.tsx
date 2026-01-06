@@ -1,3 +1,4 @@
+//布局
 import React, { useState } from 'react';
 import { Layout, Menu, Avatar, Dropdown, Space } from 'antd';
 import {
@@ -12,7 +13,26 @@ import {
   FileTextOutlined,
   RocketOutlined,
   CheckSquareOutlined,
-  InboxOutlined
+  InboxOutlined,
+  TeamOutlined,
+  ContactsOutlined,
+  HistoryOutlined,
+  GlobalOutlined,
+  DollarOutlined,
+  FileProtectOutlined,
+  SettingOutlined,
+  UsergroupAddOutlined,
+  ApartmentOutlined,
+  SafetyOutlined,
+  AuditOutlined,
+  FormOutlined,
+  UnorderedListOutlined,
+  PieChartOutlined,
+  FunnelPlotOutlined,
+  LineChartOutlined,
+  AreaChartOutlined,
+  RadarChartOutlined,
+  StockOutlined
 } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -36,29 +56,68 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       label: '仪表盘'
     },
     {
-      key: '/customers',
+      key: 'customers-group',
       icon: <UserOutlined />,
-      label: '客户管理'
+      label: '客户',
+      children: [
+        {
+          key: '/customers',
+          icon: <TeamOutlined />,
+          label: '客户列表'
+        },
+        {
+          key: '/public-customers',
+          icon: <GlobalOutlined />,
+          label: '公海客户'
+        },
+        {
+          key: '/contacts',
+          icon: <ContactsOutlined />,
+          label: '联系人'
+        },
+        {
+          key: '/follow-ups',
+          icon: <HistoryOutlined />,
+          label: '跟进记录'
+        }
+      ]
     },
     {
-      key: '/orders',
+      key: 'orders-group',
       icon: <ShoppingCartOutlined />,
-      label: '订单管理'
-    },
-    {
-      key: '/products',
-      icon: <AppstoreOutlined />,
-      label: '产品管理'
+      label: '订单',
+      children: [
+        {
+          key: '/orders',
+          icon: <ShoppingCartOutlined />,
+          label: '订单列表'
+        },
+        {
+          key: '/products',
+          icon: <AppstoreOutlined />,
+          label: '产品'
+        },
+        {
+          key: '/contracts',
+          icon: <FileTextOutlined />,
+          label: '合同'
+        },
+        {
+          key: '/payments',
+          icon: <DollarOutlined />,
+          label: '回款'
+        },
+        {
+          key: '/invoices',
+          icon: <FileProtectOutlined />,
+          label: '发票'
+        }
+      ]
     },
     {
       key: '/inventory',
       icon: <InboxOutlined />,
       label: '库存管理'
-    },
-    {
-      key: '/contracts',
-      icon: <FileTextOutlined />,
-      label: '合同管理'
     },
     {
       key: '/opportunities',
@@ -71,9 +130,80 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       label: '任务管理'
     },
     {
-      key: '/analytics',
+      key: 'analytics-group',
       icon: <BarChartOutlined />,
-      label: '数据分析'
+      label: '数据分析',
+      children: [
+        {
+          key: '/analytics/customer',
+          icon: <PieChartOutlined />,
+          label: '客户分析'
+        },
+        {
+          key: '/analytics/funnel',
+          icon: <FunnelPlotOutlined />,
+          label: '销售漏斗分析'
+        },
+        {
+          key: '/analytics/followup',
+          icon: <LineChartOutlined />,
+          label: '客户跟进分析'
+        },
+        {
+          key: '/analytics/contract',
+          icon: <AreaChartOutlined />,
+          label: '合同回款分析'
+        },
+        {
+          key: '/analytics/department',
+          icon: <RadarChartOutlined />,
+          label: '部门业绩分析'
+        },
+        {
+          key: '/analytics/employee',
+          icon: <StockOutlined />,
+          label: '员工业绩分析'
+        }
+      ]
+    },
+    {
+      key: 'approvals-group',
+      icon: <AuditOutlined />,
+      label: '审批',
+      children: [
+        {
+          key: '/create-approval',
+          icon: <FormOutlined />,
+          label: '发起审批'
+        },
+        {
+          key: '/approvals',
+          icon: <UnorderedListOutlined />,
+          label: '审批列表'
+        }
+      ]
+    },
+    {
+      key: 'settings-group',
+      icon: <SettingOutlined />,
+      label: '设置',
+      children: [
+        {
+          key: '/employees',
+          icon: <UsergroupAddOutlined />,
+          label: '员工管理'
+        },
+        {
+          key: '/departments',
+          icon: <ApartmentOutlined />,
+          label: '部门管理'
+        },
+        {
+          key: '/roles',
+          icon: <SafetyOutlined />,
+          label: '角色管理'
+        }
+      ]
     }
   ];
 
@@ -92,10 +222,10 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider trigger={null} collapsible collapsed={collapsed}>
-        <div style={{ 
-          height: 64, 
-          display: 'flex', 
-          alignItems: 'center', 
+        <div style={{
+          height: 64,
+          display: 'flex',
+          alignItems: 'center',
           justifyContent: 'center',
           color: '#fff',
           fontSize: 18,
@@ -112,8 +242,8 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         />
       </Sider>
       <Layout>
-        <Header style={{ 
-          padding: '0 24px', 
+        <Header style={{
+          padding: '0 24px',
           background: '#fff',
           display: 'flex',
           justifyContent: 'space-between',
@@ -132,9 +262,9 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </Space>
           </Dropdown>
         </Header>
-        <Content style={{ 
-          margin: '24px', 
-          padding: 24, 
+        <Content style={{
+          margin: '24px',
+          padding: 24,
           background: '#fff',
           borderRadius: 8
         }}>

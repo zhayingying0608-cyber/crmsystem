@@ -53,6 +53,31 @@ const orderSchema = new mongoose.Schema({
     enum: ['现金', '银行转账', '信用证', '其他']
   },
   notes: String,
+  // 汽车销售相关字段
+  vehicleInfo: {
+    manufacturer: String,        // 制造商 (Manufacturer)
+    model: String,               // 车型 (Model)
+    modelType: String,           // 车型类型 (Model Type: Sedan, Hatchback, Jeep等)
+    year: Number,                // 年份 (Year)
+    miles: String,               // 里程数 (Miles) - 原始字符串格式
+    milesNumber: Number,          // 里程数（数字格式，用于排序和筛选）
+    fuelTank: String,            // 油箱容量 (Fuel tank) - 原始字符串格式
+    fuelTankCapacity: Number,    // 油箱容量（升，数字格式）
+    color: String,               // 颜色 (Color)
+    gearBox: String,             // 变速箱类型 (Gear box)
+    fuelType: String,            // 燃料类型 (Fuel type)
+    airbags: Number,             // 安全气囊数量 (Airbags)
+    cylinders: Number,           // 气缸数 (Cylinders)
+    owner: Number,               // 车主数量 (Owner)
+    services: Number,            // 服务次数 (Services)
+    // 计算字段
+    vehicleAge: Number,          // 车辆年龄（年）
+    priceRange: String,          // 价格范围分类（低/中/高）
+    condition: String,           // 车辆状况（Excellent/Good/Fair/Poor）
+    averageMilesPerYear: Number, // 年均里程数
+    isNewVehicle: Boolean,        // 是否新车（年龄<3年）
+    isHighMileage: Boolean       // 是否高里程（>150000 miles）
+  },
   createdAt: {
     type: Date,
     default: Date.now
@@ -64,7 +89,7 @@ const orderSchema = new mongoose.Schema({
 });
 
 // 计算小计
-orderSchema.pre('save', function(next) {
+orderSchema.pre('save', function (next) {
   this.products.forEach(product => {
     product.subtotal = product.quantity * product.unitPrice;
   });

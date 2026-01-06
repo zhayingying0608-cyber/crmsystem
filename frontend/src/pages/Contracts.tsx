@@ -214,18 +214,18 @@ const Contracts: React.FC = () => {
       message.warning('请选择要导入的文件');
       return;
     }
-    
+
     setImportLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', importFile);
-      
+
       const response = await api.post('/contracts/import', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       message.success(response.data.message);
       setImportVisible(false);
       setImportFile(null);
@@ -262,7 +262,7 @@ const Contracts: React.FC = () => {
       title: '合同金额',
       dataIndex: 'amount',
       key: 'amount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
       title: '开始日期',
@@ -333,49 +333,58 @@ const Contracts: React.FC = () => {
     <div>
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Input
-            placeholder="搜索合同编号、名称或客户"
-            prefix={<SearchOutlined />}
-            style={{ width: 300 }}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-            allowClear
-          />
-          <Select
-            placeholder="合同状态"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.status}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, status: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="草稿">草稿</Option>
-            <Option value="待审核">待审核</Option>
-            <Option value="已签署">已签署</Option>
-            <Option value="执行中">执行中</Option>
-            <Option value="已完成">已完成</Option>
-            <Option value="已终止">已终止</Option>
-          </Select>
-          <Select
-            placeholder="合同类型"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.type}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, type: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="销售合同">销售合同</Option>
-            <Option value="服务合同">服务合同</Option>
-            <Option value="框架合同">框架合同</Option>
-            <Option value="其他">其他</Option>
-          </Select>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>关键词：</span>
+            <Input
+              placeholder="搜索合同编号、名称或客户"
+              prefix={<SearchOutlined />}
+              style={{ width: 300 }}
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+            />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>合同状态：</span>
+            <Select
+              placeholder="合同状态"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.status}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, status: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="草稿">草稿</Option>
+              <Option value="待审核">待审核</Option>
+              <Option value="已签署">已签署</Option>
+              <Option value="执行中">执行中</Option>
+              <Option value="已完成">已完成</Option>
+              <Option value="已终止">已终止</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>合同类型：</span>
+            <Select
+              placeholder="合同类型"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.type}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, type: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="销售合同">销售合同</Option>
+              <Option value="服务合同">服务合同</Option>
+              <Option value="框架合同">框架合同</Option>
+              <Option value="其他">其他</Option>
+            </Select>
+          </div>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Popconfirm
@@ -535,7 +544,7 @@ const Contracts: React.FC = () => {
             <Descriptions.Item label="合同名称">{selectedContract.title}</Descriptions.Item>
             <Descriptions.Item label="客户">{selectedContract.customerName}</Descriptions.Item>
             <Descriptions.Item label="合同类型">{selectedContract.type}</Descriptions.Item>
-            <Descriptions.Item label="合同金额">¥{selectedContract.amount?.toLocaleString()}</Descriptions.Item>
+            <Descriptions.Item label="合同金额">${selectedContract.amount?.toLocaleString()}</Descriptions.Item>
             <Descriptions.Item label="状态">
               <Tag>{selectedContract.status}</Tag>
             </Descriptions.Item>

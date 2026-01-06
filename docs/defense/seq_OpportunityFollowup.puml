@@ -1,0 +1,30 @@
+@startuml
+title 商机跟进 - 创建商机顺序图
+
+actor 销售 as Sales
+participant "前端\nOpportunities.tsx" as Frontend
+participant "API\n/api/opportunities" as API
+participant "Controller" as Controller
+participant "Customer Model" as CustomerModel
+participant "Opportunity Model" as OppModel
+database "MongoDB" as DB
+
+Sales -> Frontend: 点击"新建商机"
+Frontend -> Frontend: 弹出表单
+Sales -> Frontend: 选择客户、填写信息并提交
+Frontend -> API: POST /api/opportunities\n{customerId, title, expectedAmount...}
+API -> Controller: createOpportunity(req.body)
+Controller -> CustomerModel: findById(customerId)
+CustomerModel -> DB: findOne({_id})
+DB --> CustomerModel: customer
+CustomerModel --> Controller: 返回客户信息
+Controller -> Controller: 生成 opportunityNumber
+Controller -> OppModel: new Opportunity(data)
+OppModel -> DB: insertOne(document)
+DB --> OppModel: 返回插入结果
+OppModel --> Controller: 保存成功
+Controller --> API: 201 {opportunity}
+API --> Frontend: 201 {opportunity}
+Frontend --> Sales: 显示成功提示
+
+@enduml

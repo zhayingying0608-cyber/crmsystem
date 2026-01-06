@@ -212,18 +212,18 @@ const Opportunities: React.FC = () => {
       message.warning('请选择要导入的文件');
       return;
     }
-    
+
     setImportLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', importFile);
-      
+
       const response = await api.post('/opportunities/import', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       message.success(response.data.message);
       setImportVisible(false);
       setImportFile(null);
@@ -268,7 +268,7 @@ const Opportunities: React.FC = () => {
       title: '预期金额',
       dataIndex: 'expectedAmount',
       key: 'expectedAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
       title: '阶段',
@@ -336,35 +336,41 @@ const Opportunities: React.FC = () => {
     <div>
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Input
-            placeholder="搜索机会编号、名称或客户"
-            prefix={<SearchOutlined />}
-            style={{ width: 300 }}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-            allowClear
-          />
-          <Select
-            placeholder="销售阶段"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.stage}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, stage: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="初步接触">初步接触</Option>
-            <Option value="需求分析">需求分析</Option>
-            <Option value="方案报价">方案报价</Option>
-            <Option value="商务谈判">商务谈判</Option>
-            <Option value="合同签署">合同签署</Option>
-            <Option value="已成交">已成交</Option>
-            <Option value="已丢失">已丢失</Option>
-          </Select>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>关键词：</span>
+            <Input
+              placeholder="搜索机会编号、名称或客户"
+              prefix={<SearchOutlined />}
+              style={{ width: 300 }}
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+            />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>销售阶段：</span>
+            <Select
+              placeholder="销售阶段"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.stage}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, stage: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="初步接触">初步接触</Option>
+              <Option value="需求分析">需求分析</Option>
+              <Option value="方案报价">方案报价</Option>
+              <Option value="商务谈判">商务谈判</Option>
+              <Option value="合同签署">合同签署</Option>
+              <Option value="已成交">已成交</Option>
+              <Option value="已丢失">已丢失</Option>
+            </Select>
+          </div>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Popconfirm
@@ -518,7 +524,7 @@ const Opportunities: React.FC = () => {
             <Descriptions.Item label="机会编号">{selectedOpportunity.opportunityNumber}</Descriptions.Item>
             <Descriptions.Item label="机会名称">{selectedOpportunity.title}</Descriptions.Item>
             <Descriptions.Item label="客户">{selectedOpportunity.customerName}</Descriptions.Item>
-            <Descriptions.Item label="预期金额">¥{selectedOpportunity.expectedAmount?.toLocaleString()}</Descriptions.Item>
+            <Descriptions.Item label="预期金额">${selectedOpportunity.expectedAmount?.toLocaleString()}</Descriptions.Item>
             <Descriptions.Item label="销售阶段">
               <Tag color={getStageColor(selectedOpportunity.stage)}>{selectedOpportunity.stage}</Tag>
             </Descriptions.Item>

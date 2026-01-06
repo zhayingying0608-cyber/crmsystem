@@ -7,6 +7,114 @@ const Opportunity = require('../models/Opportunity');
 const Task = require('../models/Task');
 const auth = require('../middleware/auth');
 
+// 综合统计（用于大屏/数据分析页）
+router.get('/summary', auth, async (req, res) => {
+  try {
+    const [ordersCount, customers, contracts, opportunities] = await Promise.all([
+      Order.countDocuments(),
+      Customer.countDocuments(),
+      require('../models/Contract').countDocuments(),
+      Opportunity.countDocuments()
+    ]);
+
+    const totalAgg = await Order.aggregate([
+      { $group: { _id: null, total: { $sum: '$totalAmount' }, avg: { $avg: '$totalAmount' } } }
+    ]);
+
+    const priceRange = await Order.aggregate([
+      { $group: { _id: '$vehicleInfo.priceRange', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+
+    const condition = await Order.aggregate([
+      { $group: { _id: '$vehicleInfo.condition', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+
+    const fuelType = await Order.aggregate([
+      { $group: { _id: '$vehicleInfo.fuelType', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+
+    const color = await Order.aggregate([
+      { $group: { _id: '$vehicleInfo.color', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+
+    const topManufacturer = await Order.aggregate([
+      { $group: { _id: '$vehicleInfo.manufacturer', count: { $sum: 1 }, amt: { $sum: '$totalAmount' } } },
+      { $sort: { count: -1 } },
+      { $limit: 5 }
+    ]);
+
+    const mileage = await Order.aggregate([
+      {
+        $group: {
+          _id: null,
+          avgMiles: { $avg: '$vehicleInfo.milesNumber' },
+          maxMiles: { $max: '$vehicleInfo.milesNumber' },
+          minMiles: { $min: '$vehicleInfo.milesNumber' }
+        }
+      }
+    ]);
+
+    const highMileage = await Order.countDocuments({ 'vehicleInfo.isHighMileage': true });
+    const newVehicle = await Order.countDocuments({ 'vehicleInfo.isNewVehicle': true });
+
+    // 车型Top10（按订单数）
+    const topModels = await Order.aggregate([
+      { $match: { 'vehicleInfo.model': { $exists: true, $ne: null } } },
+      {
+        $group: {
+          _id: {
+            manufacturer: '$vehicleInfo.manufacturer',
+            model: '$vehicleInfo.model'
+          },
+          count: { $sum: 1 },
+          totalAmount: { $sum: '$totalAmount' }
+        }
+      },
+      { $sort: { count: -1 } },
+      { $limit: 10 },
+      {
+        $project: {
+          _id: 0,
+          name: { $concat: ['$_id.manufacturer', ' ', '$_id.model'] },
+          count: 1,
+          totalAmount: 1
+        }
+      }
+    ]);
+
+    // 年份分布
+    const yearDistribution = await Order.aggregate([
+      { $match: { 'vehicleInfo.year': { $exists: true, $ne: null } } },
+      { $group: { _id: '$vehicleInfo.year', count: { $sum: 1 } } },
+      { $sort: { _id: 1 } }
+    ]);
+
+    res.json({
+      ordersCount,
+      customers,
+      contracts,
+      opportunities,
+      total: totalAgg[0] || {},
+      priceRange,
+      condition,
+      fuelType,
+      color,
+      topManufacturer,
+      topModels,
+      yearDistribution,
+      mileage: mileage[0] || {},
+      highMileage,
+      newVehicle
+    });
+  } catch (error) {
+    res.status(500).json({ message: '获取综合统计失败', error: error.message });
+  }
+});
+
 // 获取仪表盘数据
 router.get('/dashboard', auth, async (req, res) => {
   try {
@@ -26,19 +134,15 @@ router.get('/dashboard', auth, async (req, res) => {
       { $group: { _id: null, total: { $sum: '$totalAmount' } } }
     ]);
 
-    // 客户增长趋势
+    // 客户增长趋势（按年份聚合）
     const customerGrowth = await Customer.aggregate([
       {
         $group: {
-          _id: {
-            year: { $year: '$createdAt' },
-            month: { $month: '$createdAt' }
-          },
+          _id: { year: { $year: '$createdAt' } },
           count: { $sum: 1 }
         }
       },
-      { $sort: { '_id.year': 1, '_id.month': 1 } },
-      { $limit: 12 }
+      { $sort: { '_id.year': 1 } }
     ]);
 
     // 销售趋势
@@ -247,7 +351,7 @@ router.get('/customer-segmentation', auth, async (req, res) => {
   try {
     // RFM分析（最近购买时间、购买频率、购买金额）
     const customers = await Customer.find().select('name company totalOrders totalAmount lastOrderDate');
-    
+
     const now = new Date();
     const segments = {
       '重要价值客户': [],
@@ -261,14 +365,14 @@ router.get('/customer-segmentation', auth, async (req, res) => {
     };
 
     customers.forEach(customer => {
-      const daysSinceLastOrder = customer.lastOrderDate 
+      const daysSinceLastOrder = customer.lastOrderDate
         ? Math.floor((now - customer.lastOrderDate) / (1000 * 60 * 60 * 24))
         : 999;
-      
+
       const recency = daysSinceLastOrder <= 30 ? 'R高' : daysSinceLastOrder <= 90 ? 'R中' : 'R低';
       const frequency = customer.totalOrders >= 10 ? 'F高' : customer.totalOrders >= 5 ? 'F中' : 'F低';
       const monetary = customer.totalAmount >= 100000 ? 'M高' : customer.totalAmount >= 50000 ? 'M中' : 'M低';
-      
+
       let segment = '';
       if (recency === 'R高' && frequency === 'F高' && monetary === 'M高') segment = '重要价值客户';
       else if (recency === 'R高' && frequency === 'F低' && monetary === 'M高') segment = '重要发展客户';

@@ -1,0 +1,34 @@
+@startuml
+title 订单管理 - 创建订单顺序图
+
+actor 销售 as Sales
+participant "前端\nOrders.tsx" as Frontend
+participant "API\n/api/orders" as API
+participant "Controller" as Controller
+participant "Customer Model" as CustModel
+participant "Product Model" as ProdModel
+participant "Order Model" as OrderModel
+database "MongoDB" as DB
+
+Sales -> Frontend: 点击"新建订单"
+Frontend -> Frontend: 弹出表单
+Sales -> Frontend: 选择客户、产品、填写车辆信息
+Frontend -> API: POST /api/orders\n{customerId, products[], vehicleInfo}
+API -> Controller: createOrder(req.body)
+Controller -> CustModel: findById(customerId)
+CustModel -> DB: findOne
+DB --> CustModel: customer
+Controller -> ProdModel: findById(productId) [循环]
+ProdModel -> DB: findOne
+DB --> ProdModel: product
+Controller -> Controller: 计算 totalAmount
+Controller -> OrderModel: new Order(data)
+OrderModel -> DB: insertOne
+DB --> OrderModel: order
+Controller -> CustModel: 更新客户统计
+Controller -> ProdModel: 更新销量
+Controller --> API: 201 {order}
+API --> Frontend: 201 {message, order}
+Frontend --> Sales: 显示订单创建成功
+
+@enduml

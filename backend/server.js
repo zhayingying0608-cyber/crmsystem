@@ -26,14 +26,14 @@ const originalError = console.error.bind(console);
 const log = (message, type = 'info') => {
   const timestamp = new Date().toISOString();
   const logMessage = `[${timestamp}] [${type.toUpperCase()}] ${message}\n`;
-  
+
   // 输出到控制台（使用原始方法避免递归）
   if (type === 'error') {
     originalError(logMessage.trim());
   } else {
     originalLog(logMessage.trim());
   }
-  
+
   // 写入文件
   fs.appendFileSync(logFile, logMessage);
 };
@@ -66,20 +66,28 @@ app.use('/api/tasks', require('./routes/tasks'));
 app.use('/api/inventory', require('./routes/inventory'));
 app.use('/api/audit-logs', require('./routes/auditLogs'));
 app.use('/api/reports', require('./routes/reports'));
+app.use('/api/contacts', require('./routes/contacts'));
+app.use('/api/follow-ups', require('./routes/followUps'));
+app.use('/api/payments', require('./routes/payments'));
+app.use('/api/invoices', require('./routes/invoices'));
+app.use('/api/employees', require('./routes/employees'));
+app.use('/api/departments', require('./routes/departments'));
+app.use('/api/roles', require('./routes/roles'));
+app.use('/api/approvals', require('./routes/approvals'));
 
 // 数据库连接
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/crm_system', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
-.then(() => {
-  console.log('MongoDB连接成功');
-  log('MongoDB连接成功', 'info');
-})
-.catch(err => {
-  console.error('MongoDB连接失败:', err);
-  log(`MongoDB连接失败: ${err.message}`, 'error');
-});
+  .then(() => {
+    console.log('MongoDB连接成功');
+    log('MongoDB连接成功', 'info');
+  })
+  .catch(err => {
+    console.error('MongoDB连接失败:', err);
+    log(`MongoDB连接失败: ${err.message}`, 'error');
+  });
 
 // 错误处理中间件（必须放在所有路由之后）
 app.use((err, req, res, next) => {

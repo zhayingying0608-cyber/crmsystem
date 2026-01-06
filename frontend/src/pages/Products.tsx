@@ -1,3 +1,4 @@
+//产品管理
 import React, { useEffect, useState } from 'react';
 import {
   Table,
@@ -208,18 +209,18 @@ const Products: React.FC = () => {
       message.warning('请选择要导入的文件');
       return;
     }
-    
+
     setImportLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', importFile);
-      
+
       const response = await api.post('/products/import', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       message.success(response.data.message);
       setImportVisible(false);
       setImportFile(null);
@@ -261,7 +262,7 @@ const Products: React.FC = () => {
       title: '单价',
       dataIndex: 'price',
       key: 'price',
-      render: (price: number) => `¥${price?.toLocaleString() || 0}`
+      render: (price: number) => `$${price?.toLocaleString() || 0}`
     },
     {
       title: '库存',
@@ -276,11 +277,11 @@ const Products: React.FC = () => {
         </Space>
       )
     },
-    {
-      title: '销量',
-      dataIndex: 'salesCount',
-      key: 'salesCount'
-    },
+    // {
+    //   title: '销量',
+    //   dataIndex: 'salesCount',
+    //   key: 'salesCount'
+    // },
     {
       title: '状态',
       dataIndex: 'status',
@@ -503,9 +504,9 @@ const Products: React.FC = () => {
           <Form.Item label="产品名称">
             <Input value={stockProduct?.name} disabled />
           </Form.Item>
-          <Form.Item 
-            name="stock" 
-            label="库存数量" 
+          <Form.Item
+            name="stock"
+            label="库存数量"
             rules={[{ required: true, message: '请输入库存数量' }]}
           >
             <InputNumber min={0} style={{ width: '100%' }} />

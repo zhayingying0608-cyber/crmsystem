@@ -1,0 +1,47 @@
+@startuml
+title 审批审计 - 提交审批与查看审计日志顺序图
+
+actor 申请人 as Requester
+actor 审批人 as Approver
+participant "前端\nApprovals.tsx" as Frontend
+participant "API\n/api/approvals" as AppAPI
+participant "API\n/api/audit-logs" as AuditAPI
+participant "Controller" as Controller
+participant "Approval Model" as AppModel
+participant "AuditLog Model" as AuditModel
+database "MongoDB" as DB
+
+== 提交审批 ==
+Requester -> Frontend: 点击"提交审批"
+Requester -> Frontend: 填写审批类型与原因
+Frontend -> AppAPI: POST /api/approvals\n{type, referenceId, reason}
+AppAPI -> Controller: createApproval(req.body)
+Controller -> AppModel: new Approval(data)
+AppModel -> DB: insertOne
+DB --> AppModel: approval
+Controller -> AuditModel: 记录审计日志
+AuditModel -> DB: insertOne
+Controller --> AppAPI: 201 {approval}
+AppAPI --> Frontend: 显示审批已提交
+
+== 审批处理 ==
+Approver -> Frontend: 查看待审批列表
+Approver -> Frontend: 点击"通过"或"拒绝"
+Frontend -> AppAPI: PUT /api/approvals/:id\n{status: "approved"}
+AppAPI -> Controller: updateApproval(id, status)
+Controller -> AppModel: findByIdAndUpdate
+Controller -> AuditModel: 记录审计日志
+Controller --> AppAPI: 200 {approval}
+AppAPI --> Frontend: 显示审批完成
+
+== 查看审计日志 ==
+Approver -> Frontend: 查看审计日志
+Frontend -> AuditAPI: GET /api/audit-logs?referenceId=xxx
+AuditAPI -> Controller: getAuditLogs(query)
+Controller -> AuditModel: find(query)
+AuditModel -> DB: find
+DB --> AuditModel: logs[]
+Controller --> AuditAPI: 200 [logs]
+AuditAPI --> Frontend: 显示操作记录
+
+@enduml

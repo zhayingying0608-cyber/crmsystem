@@ -1,3 +1,4 @@
+//登录
 import React from 'react';
 import { Form, Input, Button, Card, Typography } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
@@ -112,14 +113,15 @@ const Login: React.FC = () => {
       >
         <Card
           style={{
-            width: 400,
-            maxWidth: '100%',
-            borderRadius: 18,
+            width: 420,
+            background: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(20px)',
+            borderRadius: 16,
             boxShadow:
               '0 24px 60px rgba(15,23,42,0.5), 0 0 0 1px rgba(148,163,184,0.25)',
             border: 'none',
           }}
-          bodyStyle={{ padding: '32px 32px 24px' }}
+          styles={{ body: { padding: '32px 32px 24px' } }}
         >
           <div style={{ marginBottom: 24, textAlign: 'center' }}>
             <div

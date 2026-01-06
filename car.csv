@@ -1,0 +1,1039 @@
+Customer_Id,Owner,Manufacturer,Model,Miles ,Services,Model Type,Year,Fuel tank,Color,Gear box,Fuel type,Airbags,Cylinders,Price
+25122221,3,TOYOTA,Camry,151514 miles,1,Sedan,2019,2.5 liters,White,Automatic,Diesel,3,2,1129
+25794522,1,FORD,Fusion,132500 miles,2,Sedan,2009,2.5 liters,Matt Black,Both,Diesel,1,2,1429
+25794293,2,AUDI,A1 Premium,172225 miles,1,Sedan,2013,2 liters,Matt Black,Tiptronic,Petrol,4,2,7329
+25773717,1,TOYOTA,Prius,2326 miles,3,Sedan,2011,1.4 liters,Matt Black,Automatic,Diesel,0,2,7299
+25571795,1,NISSAN,March,92000 miles,1,Hatchback,2003,1.2 liters,Silver,Automatic,Petrol,2,2,7799
+25743999,2,HYUNDAI,Elantra,22500 miles,2,Sedan,2013,1.4 liters,Carnelian red,Tiptronic,Petrol,3,2,7299
+23991191,1,TOYOTA,Sienna,1600 miles,2,Minivan,2011,3.5 liters,White,Automatic,Petrol,4,1,7999
+25402532,1,HYUNDAI,Tucson,232401 miles,1,Jeep,2016,2 liters,Green,Automatic,Diesel,2,2,4229
+25791254,1,OPEL,Zafira,290000 miles,2,Minivan,2005,2 liters,Silver,Manual,Diesel,1,2,4929
+25742013,1,BMW,324,111111 miles,3,Sedan,2000,2.4 liters,Green,Manual,Petrol,1,1,9529
+25741759,1,BMW,X5 3.5,19600 miles,1,Jeep,2013,2 liters,Matt Black,Tiptronic,Petrol,3,1,13299
+25751523,1,CHEVROLET,Equinox,111149 miles,0,Jeep,2015,2.2 liters,Matt Black,Automatic,Petrol,3,2,3399
+25401971,2,HYUNDAI,Elantra,3601 miles,1,Sedan,2011,1.1 litres,White,Automatic,CNG,2,2,13299
+25729990,2,SSANGYONG,REXTON,34225 miles,1,Jeep,2013,2 liters,Silver,Automatic,Diesel,2,2,17199
+25297122,3,NISSAN,X-Trail,154000 miles,2,Jeep,2002,2 liters,Silver,Automatic,CNG,5,2,19199
+2574134,2,SUBARU,B9 Tribeca,45000 miles,1,Jeep,2001,3 litres,White,Tiptronic,Petrol,4,1,14399
+25403273,1,HYUNDAI,Sonata,129150 miles,0,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,11900
+2574431,1,MINI,Cooper,151423 miles,1,Coupe,2005,1.1 litres,Green,Tiptronic,Petrol,1,1,13200
+25714777,2,TOYOTA,Prius,204997 miles,0,Jeep,2016,1.4 liters,White,Automatic,Diesel,3,2,3220
+25742024,2,VOLKSWAGEN,Golf,175000 miles,0,Hatchback,2005,1.1 litres,Matt Black,Automatic,Petrol,6,2,1346
+25713974,3,HYUNDAI,Elantra,242251 miles,1,Jeep,2017,2 liters,Green,Automatic,Petrol,3,2,15540
+25405007,3,HYUNDAI,Tucson,237111 miles,0,Jeep,2016,2 liters,Green,Automatic,Diesel,2,2,11900
+25793559,1,CHEVROLET,Captiva,57122 miles,1,Jeep,2007,2 liters,Silver,Automatic,Diesel,2,2,11195
+25127315,1,SUBARU,XV,32211 miles,0,Sedan,2013,2 liters,Matt Black,Automatic,Petrol,0,2,17075
+25413594,2,FORD,Transit,600 miles,3,Universal,1991,2.5 liters,Red,Manual,Diesel,0,2,11130
+25725917,1,HYUNDAI,Elantra,55000 miles,1,Sedan,2011,2 liters,Matt Black,Tiptronic,Petrol,0,2,17950
+25703253,2,HYUNDAI,Elantra,57000 miles,1,Sedan,2013,2 liters,Green,Tiptronic,Petrol,0,2,14150
+25403505,2,HYUNDAI,Sonata,55976 miles,2,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,5572
+25401254,1,HYUNDAI,Genesis,39139 miles,1,Coupe,2013,3 litres.4,Matt Black,Automatic,Petrol,3,1,7957
+2569115,2,LEXUS,HS 250h,72000 miles,0,Sedan,2009,2.2 liters,Green,Both,Diesel,4,2,1229
+2543152,2,MERCEDES-BENZ,E 200,332000 miles,2,Sedan,2002,2 liters,Green,Manual,Diesel,1,2,1192
+2532321,3,TOYOTA,Prius,16000 miles,0,Hatchback,2009,1.4 liters,Matt Black,Automatic,Diesel,4,2,769
+25759231,1,HYUNDAI,Sonata,204127 miles,2,Sedan,2019,2.2 liters,Matt Black,Automatic,Diesel,0,2,4921
+2546324,2,HYUNDAI,Sonata,119347 miles,1,Sedan,2015,2.2 liters,Navy Blue,Automatic,Petrol,3,2,3712
+25792071,1,KIA,Optima,119420 miles,1,Sedan,2013,2.2 liters,Matt Black,Automatic,Petrol,3,2,22014
+25232915,1,HONDA,Cr-v,242099 miles,1,Jeep,1994,2 liters,Matt Black,Automatic,Petrol,0,2,32524
+25404717,2,FORD,Fusion,152000 miles,1,Sedan,2013,1.5 litres,White,Tiptronic,Petrol,3,2,32024
+2543979,1,LEXUS,CT 200h,17261 miles,2,Hatchback,2019,1.4 liters,White,Automatic,Diesel,3,2,37024
+25121193,1,TOYOTA,Camry,130274 miles,2,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,3300.5
+25401324,1,VOLKSWAGEN,Tiguan,16000 miles,2,Jeep,2016,2 liters,Matt Black,Tiptronic,Petrol,0,2,9295
+25155257,1,MERCEDES-BENZ,ML 350,13291 miles,1,Jeep,2013,3 litres,White,Automatic,Diesel,3,1,9495
+25151204,1,BMW,X5,291395 miles,0,Jeep,2019,3 litres,Green,Automatic,Diesel,0,1,11450
+25415941,1,OPEL,Astra,200000 miles,3,Sedan,2019,2 liters,White,Manual,Diesel,2,2,3170
+25401202,2,VOLKSWAGEN,Jetta,153211 miles,2,Sedan,2015,1.4 liters,Navy Blue,Automatic,Petrol,3,2,15020
+25721543,2,SSANGYONG,Korando,65421 miles,1,Jeep,2013,2 liters,Green,Automatic,Diesel,2,2,1556
+25725034,3,SSANGYONG,Actyon,172232 miles,0,Jeep,2016,2 liters,Matt Black,Automatic,Diesel,2,2,14150
+25403051,2,HYUNDAI,Santa FE,113195 miles,3,Jeep,2017,2 liters,Navy Blue,Automatic,Diesel,2,2,14120
+25797031,1,HYUNDAI,H1,37241 miles,1,Minivan,2013,2.5 liters,Silver,Automatic,Diesel,2,2,5114
+2523537,1,TOYOTA,CHR,1620 miles,1,Jeep,2017,2 liters,Green,Automatic,Petrol,4,2,7053
+2574265,2,TOYOTA,Aqua G PAKETI,65000 miles,0,Hatchback,2013,1.5 litres,Red,Both,Diesel,5,2,763
+25121975,2,TOYOTA,Camry,37515 miles,2,Sedan,2014,2.5 liters,Matt Black,Automatic,Diesel,3,2,731
+25771592,3,MERCEDES-BENZ,E 320,10220 miles,2,Sedan,2000,3 litres.2 liters,Silver,Tiptronic,Petrol,4,1,7775
+25252274,3,FORD,Transit Connect,204000 miles,0,Minivan,2001,1.5 litres,White,Manual,Diesel,4,1,996
+25742139,1,MERCEDES-BENZ,E 26,259000 miles,1,Sedan,2003,2 liters.1,Silver,Tiptronic,Petrol,1,1,9233
+2514926,1,HONDA,FIT,16000 miles,2,Hatchback,2001,1.3 litres,Matt Black,Both,Petrol,2,2,1359
+25334400,2,BMW,320,6000 miles,1,Sedan,2011,2 liters,Matt Black,Tiptronic,Petrol,3,1,7213
+2232270,1,TOYOTA,Prius,23000 miles,3,Hatchback,2009,1.5 litres,Silver,Both,Diesel,1,2,6194
+2546095,2,HONDA,Civic,12124 miles,1,Sedan,2013,1.4 liters,Green,Automatic,Petrol,2,2,4013
+25752029,2,GMC,Sierra,31142 miles,2,Sedan,2015,5.3 litres,White,Automatic,Petrol,3,4,11192
+25747249,1,CHEVROLET,Cruze,52000 miles,2,Sedan,2013,2 liters,Brown,Tiptronic,Diesel,2,2,5324
+25713911,2,HYUNDAI,Elantra,25135 miles,1,Sedan,2017,1.1 litres,Matt Black,Automatic,Petrol,3,2,1334
+25775721,2,BMW,314,239000 miles,2,Sedan,2002,2 liters,Green,Manual,Petrol,5,2,1244
+25772711,3,MERCEDES-BENZ,E 350,273141 miles,3,Sedan,2011,3 litres,White,Automatic,Diesel,3,1,1914
+25415471,1,BUICK,Encore,27000 miles,1,Jeep,2011,1.5 litres,Silver,Tiptronic,Petrol,3,2,7494
+25400202,2,BMW,524,220000 miles,0,Sedan,2009,3 litres,Matt Black,Tiptronic,Petrol,3,1,4774
+25124153,1,MERCEDES-BENZ,ML 350,0 miles,1,Jeep,2011,3 litres,Matt Black,Automatic,Diesel,3,1,1934
+25733021,1,HYUNDAI,Sonata,227733 miles,1,Sedan,2015,2 liters,Silver,Automatic,CNG,2,2,7194
+2539226,2,HONDA,FIT,54000 miles,2,Hatchback,2013,1.3 litres,Silver,Both,Diesel,2,2,7494
+25415423,1,SUBARU,Crosstrek,2600 miles,1,Jeep,2014,2 liters,Matt Black,Tiptronic,Petrol,4,2,7744
+22991304,1,HONDA,FIT,55000 miles,0,Hatchback,2019,1.3 litres,Red,Automatic,Diesel,6,2,7734
+25772290,1,CHEVROLET,Cruze,295000 miles,1,Sedan,2019,1.5 litres,Navy Blue,Automatic,Petrol,4,2,4354
+25290315,1,TOYOTA,Prius,275000 miles,0,Hatchback,2004,1.5 litres,Matt Black,Both,CNG,1,2,9254
+25791232,1,TOYOTA,Prius,1700 miles,0,Sedan,2004,1.5 litres,White,Both,Diesel,2,2,4054
+2576515,1,VOLKSWAGEN,Jetta,149700 miles,1,Sedan,2019,2 liters,Matt Black,Manual,Petrol,3,2,4234
+25713593,2,MAZDA,CX-9,271902 miles,0,Sedan,2011,3 litres.7,Silver,Automatic,Petrol,3,1,9294
+25403299,2,HYUNDAI,Sonata,64792 miles,1,Sedan,2013,2 liters,Silver,Automatic,CNG,2,2,9534
+25732722,3,HYUNDAI,Sonata,30313 miles,0,Sedan,2015,2 liters,Silver,Automatic,CNG,2,2,4229
+22994242,2,HONDA,Insight TOURING,2392 miles,3,Sedan,2012,1.5 litres,White,Automatic,Diesel,4,2,9139
+25791973,1,MERCEDES-BENZ,E 300,32622 miles,1,Sedan,1999,2 liters,Navy Blue,Automatic,Diesel,2,1,9949
+25749422,1,CHEVROLET,Captiva,5237 miles,1,Jeep,2007,2 liters,Silver,Automatic,Diesel,2,2,11199
+25151732,2,LEXUS,RX 250,117222 miles,2,Jeep,2016,3.5 litres,Matt Black,Automatic,Diesel,3,1,11529
+25404990,2,DAEWOO,Lacetti,14305 miles,1,Sedan,2016,1.1 litres,Green,Automatic,Petrol,2,2,17119
+25730541,3,SSANGYONG,Actyon,1331 miles,0,Jeep,2011,1.1 litres,Matt Black,Automatic,Petrol,2,2,4924
+22515211,3,HONDA,Civic coupe,29000 miles,2,Coupe,2019,1.4 liters,Navy Blue,Automatic,Petrol,1,2,6194
+2575607,1,TOYOTA,Corolla,11556 miles,0,Sedan,2016,1.4 liters,Matt Black,Automatic,Petrol,3,2,9944
+25402153,1,TOYOTA,Prius,17600 miles,2,Hatchback,2007,1.5 litres,Red,Both,Diesel,3,2,6494
+25715720,2,TOYOTA,Tundra,0 miles,1,Sedan,2013,5.7 litres,White,Automatic,Petrol,3,4,1324
+25151925,1,NISSAN,Juke,16000 miles,1,Jeep,2011,1.5 litres,Matt Black,Tiptronic,Petrol,3,2,11554
+23459119,2,HYUNDAI,Sonata,34000 miles,1,Sedan,2011,2.2 liters,Red,Tiptronic,Diesel,3,2,15994
+25732141,2,HYUNDAI,Sonata,324753 miles,1,Sedan,2015,2 liters,Silver,Automatic,CNG,2,2,15190
+25112114,1,HONDA,Civic,32472 miles,2,Sedan,2013,1.5 litres,White,Automatic,Diesel,0,2,15750
+25714242,2,TOYOTA,Prius,251911 miles,2,Jeep,2016,1.4 liters,Navy Blue,Automatic,Diesel,3,2,7775
+25402140,2,HYUNDAI,Tucson,72247 miles,2,Jeep,2011,2 liters,White,Automatic,Diesel,2,2,7975
+25503139,3,MERCEDES-BENZ,C 250,65000 miles,1,Sedan,2019,1.5 litres,Matt Black,Tiptronic,Petrol,3,2,7995
+25711514,1,SUBARU,XV,33272 miles,0,Jeep,2013,2 liters,White,Automatic,Diesel,0,2,4195
+25411592,2,MERCEDES-BENZ,GL 550,39217 miles,3,Jeep,2019,5.5 litres,Matt Black,Automatic,Petrol,3,4,4295
+22207293,1,TOYOTA,Camry,9760 miles,2,Sedan,2019,2.5 liters,Silver,Automatic,Diesel,3,2,9295
+25713472,1,HYUNDAI,Elantra,20761 miles,1,Jeep,2013,1.4 liters,Green,Automatic,Petrol,3,2,9995
+2571651,2,MERCEDES-BENZ,E 350,21611 miles,0,Sedan,2009,3.5 litres,Matt Black,Automatic,Diesel,3,1,11595
+25151731,1,TOYOTA,Prius,151923 miles,3,Hatchback,2013,1.4 liters,White,Automatic,Diesel,3,2,9940
+25770293,1,LEXUS,GX 26,302000 miles,1,Jeep,2003,2 liters.7,Silver,Automatic,CNG,2,4,13295
+25745441,1,OPEL,Corsa,220000 miles,1,Hatchback,1997,1.2 liters,Carnelian red,Manual,Petrol,2,2,13425
+22251272,1,MITSUBISHI,Outlander Sport,3217 miles,0,Jeep,2017,2 liters,Green,Automatic,Petrol,4,2,3290
+25199704,1,MERCEDES-BENZ,C 140,230000 miles,2,Sedan,1999,1.4 liters,Silver,Manual,LPG,2,2,3920
+25403115,1,HYUNDAI,H1,25301 miles,2,Minivan,2011,2.5 liters,Silver,Automatic,Diesel,2,2,13215
+25744743,2,LEXUS,GX 26,95000 miles,1,Jeep,2019,2 liters.1,White,Tiptronic,Petrol,3,4,15945
+25797257,2,HYUNDAI,H1,31970 miles,2,Minivan,2013,2.5 liters,Silver,Automatic,Diesel,2,2,11515
+25797773,3,GAZ,21,0 miles,1,Sedan,1911,2 liters,Green,Manual,Petrol,0,2,14220
+25793329,2,VAZ,261,33134 miles,3,Sedan,1944,1.1 litres,Beige,Manual,Petrol,0,2,14950
+25711703,1,HONDA,Vamos,130000 miles,1,Minivan,2016,1.1 litres,White,Automatic,Petrol,2,3,11425
+25403029,1,HYUNDAI,Santa FE,15713 miles,2,Jeep,2013,2 liters,Matt Black,Automatic,Diesel,2,2,19025
+25403115,2,HYUNDAI,Sonata,311950 miles,2,Sedan,2011,2 liters,Orange,Automatic,CNG,2,2,2345
+25711307,2,TOYOTA,Ipsum,36000 miles,1,Minivan,2003,2.2 liters,Green,Automatic,Petrol,0,2,22270
+25792200,3,RENAULT,Master,145000 miles,2,Microbus,2003,2.2 liters,Yellow,Manual,Diesel,0,2,22125
+25235511,3,JEEP,Grand Cherokee,255000 miles,3,Jeep,2005,5.7 litres,Navy Blue,Automatic,LPG,3,4,7799
+2540611,1,MITSUBISHI,Delica,13000 miles,1,Jeep,2002,3 litres,White,Automatic,Petrol,2,1,7299
+25415341,1,LEXUS,GX 26,150909 miles,0,Jeep,2019,2 liters.1,Matt Black,Automatic,Petrol,3,4,7999
+25233022,2,HONDA,Pilot,17000 miles,1,Jeep,2016,3.5 litres,Matt Black,Automatic,Petrol,6,1,4229
+25730497,1,SSANGYONG,Actyon,6000 miles,1,Jeep,2017,1.1 litres,White,Automatic,Petrol,2,2,4929
+25122791,2,TOYOTA,Highlander,157211 miles,2,Jeep,2019,3.5 litres,White,Automatic,Diesel,3,1,9529
+22230291,2,TOYOTA,Ractis,3600 miles,1,Hatchback,2019,1.5 litres,White,Automatic,Petrol,2,2,13299
+25792701,1,FORD,Transit,250000 miles,0,Microbus,2000,2.5 liters,White,Manual,Diesel,2,2,3399
+25535451,2,TOYOTA,Prius,19760 miles,1,Sedan,2019,1.4 liters,White,Automatic,Diesel,3,2,13299
+25770211,2,OPEL,Astra,0 miles,0,Sedan,1997,1.1 litres,Red,Automatic,Petrol,2,2,17199
+25730402,3,HYUNDAI,Elantra,33091 miles,0,Sedan,2011,1.1 litres,Silver,Automatic,CNG,2,2,19199
+25793532,1,NISSAN,Qashqai,215000 miles,1,Jeep,2004,2 liters,Brown,Both,Petrol,1,2,14399
+23041921,2,HONDA,FIT,14000 miles,0,Hatchback,2019,1.5 litres,Silver,Automatic,Petrol,5,2,11900
+25792901,1,HYUNDAI,Tucson,49000 miles,1,Jeep,2019,2.2 liters,Green,Automatic,Petrol,3,2,13200
+25409092,1,DAEWOO,Lacetti,6735 miles,0,Sedan,2009,1.1 litres,Matt Black,Automatic,Petrol,2,2,3220
+25135197,2,VOLKSWAGEN,Jetta,74429 miles,3,Sedan,2011,1.2 liters,White,Automatic,Diesel,3,2,1346
+25713323,1,HYUNDAI,Tucson,177040 miles,1,Jeep,2019,2.2 liters,Silver,Automatic,Petrol,0,2,15540
+25409122,1,HONDA,Civic,15944 miles,1,Sedan,2012,1.5 litres,White,Automatic,Petrol,2,2,11900
+25797532,1,HYUNDAI,H1,141274 miles,2,Universal,2015,2.5 liters,White,Automatic,Diesel,2,2,11195
+25749147,1,FORD,Transit,200000 miles,1,Microbus,1991,2.2 liters,White,Manual,Diesel,0,2,17075
+2524615,1,FORD,Fiesta,140000 miles,0,Hatchback,2011,1.1 litres,Silver,Tiptronic,Petrol,4,2,11130
+25772501,1,MERCEDES-BENZ,E 350,205914 miles,2,Sedan,2016,3.5 litres,White,Automatic,Petrol,3,1,17950
+25409199,2,HONDA,FIT,69992 miles,0,Hatchback,2015,1.5 litres,Silver,Automatic,Diesel,2,2,14150
+25401554,2,VOLKSWAGEN,Passat,5993 miles,2,Sedan,2015,2 liters,Green,Automatic,Diesel,3,2,5572
+25122399,3,TOYOTA,Camry,2320132 miles,1,Sedan,2013,2.5 liters,Silver,Automatic,Diesel,3,2,7957
+25714522,2,TOYOTA,Highlander,322122 miles,1,Jeep,2011,3.5 litres,Matt Black,Automatic,Diesel,3,1,1229
+25772531,1,TOYOTA,Highlander,220550 miles,1,Sedan,2009,3 litres.3 litres,Navy Blue,Automatic,Diesel,3,1,1192
+25401494,1,MERCEDES-BENZ,GL 550,222000 miles,1,Jeep,2016,2 liters.7,Matt Black,Manual,Petrol,3,4,769
+25021225,2,CHEVROLET,Malibu LT,22242 miles,2,Sedan,2011,3 litres,White,Automatic,Petrol,4,2,4921
+25732420,2,HYUNDAI,Sonata,19044 miles,2,Sedan,2011,2 liters,White,Automatic,Petrol,2,2,3712
+25732595,3,HYUNDAI,Santa FE,60720 miles,2,Jeep,2013,2.2 liters,White,Automatic,Diesel,2,2,22014
+25754094,3,LEXUS,GX 26,26771 miles,1,Jeep,2016,2 liters.1,Matt Black,Automatic,Petrol,0,4,32524
+2573176,1,HYUNDAI,H1,64599 miles,0,Universal,2015,2.5 liters,Matt Black,Automatic,Diesel,2,2,32024
+25409451,1,HONDA,Civic,39121 miles,3,Hatchback,2017,1.5 litres,Navy Blue,Automatic,Petrol,2,2,37024
+25115531,2,NISSAN,Juke,234995 miles,2,Jeep,2011,1.1 litres,Navy Blue,Automatic,Petrol,0,2,3300.5
+2572461,1,TOYOTA,Camry,204000 miles,1,Sedan,2019,2.5 liters,Silver,Automatic,Diesel,4,2,9295
+25742115,2,BMW,X5,11311 miles,0,Jeep,2019,2 liters,Matt Black,Tiptronic,Diesel,3,2,9495
+25732901,2,TOYOTA,Camry,2260 miles,3,Sedan,2013,2.5 liters,Green,Automatic,Diesel,3,2,11450
+25743194,1,CHEVROLET,Niva,111111 miles,1,Jeep,2001,1.7 litres litres,Silver,Manual,Petrol,2,2,3170
+25722991,2,SSANGYONG,Actyon,117121 miles,1,Jeep,2011,2 liters,Silver,Automatic,Diesel,2,2,15020
+25534437,2,FORD,Fiesta,27000 miles,0,Sedan,2015,1.1 litres,Silver,Automatic,Petrol,1,2,1556
+25742370,3,OPEL,Corsa,44992 miles,2,Hatchback,2011,2.5 liters,White,Manual,Diesel,6,2,14150
+25017734,1,HONDA,Cr-v,11600 miles,2,Jeep,2007,2.2 liters,Navy Blue,Automatic,Petrol,6,2,14120
+25404932,2,FORD,Explorer,44511 miles,0,Jeep,2011,2 liters.3 litres,Navy Blue,Automatic,Petrol,2,2,5114
+25771270,1,MERCEDES-BENZ,E 200,200000 miles,1,Sedan,1992,2 liters,Matt Black,Manual,LPG,2,2,7053
+25571921,1,AUDI,Q5,17000 miles,2,Jeep,2017,2 liters,Matt Black,Tiptronic,Petrol,3,1,763
+2540239,2,HYUNDAI,H1,2322 miles,1,Minivan,2012,2.5 liters,White,Automatic,Diesel,2,2,731
+25415314,1,HONDA,Stream,0 miles,3,Minivan,2002,1.7 litres litres,Silver,Automatic,Petrol,2,2,7775
+2572231,1,TOYOTA,Prius,32500 miles,1,Sedan,2019,1.4 liters,Silver,Automatic,Diesel,3,2,996
+25747240,1,MERCEDES-BENZ,Viano,33224 miles,2,Minivan,2002,3 litres.2 liters,Navy Blue,Tiptronic,CNG,2,1,9233
+25790130,1,OPEL,Zafira 3,140000 miles,2,Minivan,2002,2.2 liters,Matt Black,Manual,Petrol,6,2,1359
+25137920,1,TOYOTA,Prius,200000 miles,1,Hatchback,2019,1.4 liters,Silver,Automatic,Diesel,2,2,7213
+25415359,1,LEXUS,RX 350,15941 miles,2,Jeep,2011,3.5 litres,Matt Black,Automatic,Petrol,3,1,6194
+2576170,2,LEXUS,GX 26,255201 miles,3,Jeep,2019,2 liters.1,Matt Black,Automatic,Petrol,0,4,4013
+25401194,2,HYUNDAI,Elantra,114520 miles,1,Sedan,2019,1.1 litres,White,Automatic,Petrol,2,2,11192
+25711475,3,TOYOTA,Avalon,0 miles,0,Sedan,2011,2.5 liters,Navy Blue,Automatic,Diesel,3,2,5324
+2574753,2,TOYOTA,Prius,194200 miles,1,Hatchback,2019,1.4 liters,Green,Both,Diesel,5,2,1334
+25711513,1,MERCEDES-BENZ,C 220,244000 miles,1,Sedan,2002,2 liters.1,Matt Black,Tiptronic,Petrol,1,1,1244
+2543992,1,VOLKSWAGEN,Jetta,151324 miles,2,Sedan,2015,0.2 liters,Matt Black,Automatic,Petrol,3,2,1914
+22020129,1,VOLKSWAGEN,Golf,0 miles,1,Hatchback,2019,2 liters,Green,Manual,CNG,6,2,6295
+25742794,1,HYUNDAI,Sonata,2600 miles,0,Sedan,2019,2.2 liters,Green,Tiptronic,Petrol,6,2,3925
+25400257,2,NISSAN,Tiida,114000 miles,1,Sedan,2005,1.5 litres,Sky Navy Blue,Automatic,CNG,4,2,6325
+25797941,1,VOLVO,XC90,33000 miles,0,Jeep,2019,3 litres.2 liters,Navy Blue,Automatic,Diesel,3,1,1745
+2543303,2,OPEL,Astra,200000 miles,0,Hatchback,1993,1.1 litres,Matt Black,Manual,Petrol,0,2,4911.5
+2543290,2,BMW,320,59733 miles,1,Sedan,2013,2 liters,Matt Black,Tiptronic,CNG,3,2,4911.5
+25772399,1,LEXUS,GX 26,62907 miles,0,Jeep,2015,2 liters.1,Matt Black,Automatic,Petrol,0,4,1624
+25711222,2,MERCEDES-BENZ,E 350,12291 miles,1,Sedan,2011,3.5 litres,Navy Blue,Automatic,Diesel,3,1,32250
+25403312,2,HYUNDAI,Sonata,300232 miles,0,Sedan,2011,2 liters,Silver,Automatic,CNG,2,2,35550
+25409002,3,DAEWOO,Lacetti,170000 miles,3,Sedan,2011,1.4 liters,White,Automatic,Petrol,2,2,3600
+2512126,1,TOYOTA,Camry,37515 miles,1,Sedan,2014,2.5 liters,Matt Black,Automatic,Diesel,3,2,5195
+25732471,2,HYUNDAI,Sonata,20791 miles,1,Sedan,2015,1.7 litres litres,White,Automatic,Diesel,2,2,695
+25155129,1,TOYOTA,Prius,197324 miles,2,Hatchback,2011,1.4 liters,White,Automatic,Diesel,3,2,1795
+25722947,1,HYUNDAI,Sonata Diesel,95000 miles,1,Sedan,2019,2.5 liters,Brown,Tiptronic,Diesel,6,2,1195
+25403257,2,HYUNDAI,Sonata,5331 miles,0,Sedan,2015,2 liters,White,Automatic,CNG,2,2,7395
+25714709,1,LEXUS,CT 200h,0 miles,2,Sedan,2013,1.4 liters,Red,Automatic,Diesel,0,2,6925
+25772515,1,MERCEDES-BENZ,E 220,21600 miles,0,Sedan,1999,2.2 liters,Silver,Tiptronic,LPG,2,1,11425
+25402932,1,MERCEDES-BENZ,E 220,14600 miles,2,Sedan,2013,2.2 liters,Matt Black,Tiptronic,Diesel,3,2,13125
+2571621,1,NISSAN,Juke,173571 miles,1,Jeep,2019,1.1 litres,Red,Automatic,Petrol,0,2,15125
+25732724,1,HYUNDAI,Sonata,119592 miles,1,Sedan,2011,2 liters,Silver,Automatic,CNG,2,2,4425
+25131177,1,NISSAN,Juke,33114 miles,1,Jeep,2013,1.1 litres,Matt Black,Automatic,Petrol,0,2,4295
+25771797,2,MERCEDES-BENZ,GLA 250 2Matic,15000 miles,1,Jeep,2015,2 liters,Matt Black,Tiptronic,Petrol,3,1,6595
+25255723,2,TOYOTA,Camry,13000 miles,2,Sedan,2013,2.5 liters,Navy Blue,Tiptronic,Diesel,4,2,6225
+25413177,3,TOYOTA,Prius,220131 miles,2,Hatchback,2019,1.4 liters,Silver,Automatic,Diesel,0,2,6795
+25773454,2,MERCEDES-BENZ,E 350,39241 miles,2,Sedan,2013,3.5 litres,Silver,Automatic,CNG,3,1,1325
+25772519,1,MERCEDES-BENZ,E 350,39241 miles,1,Sedan,2013,3.5 litres,Silver,Automatic,Diesel,3,1,7459
+25711425,1,FORD,Mustang,11360 miles,0,Coupe,2015,3 litres.1,Silver,Tiptronic,Petrol,1,2,9415
+2571276,2,TOYOTA,Tacoma,0 miles,3,Sedan,2013,2 liters,Silver,Automatic,Petrol,3,1,9145
+25413174,2,TOYOTA,Camry XLE Diesel,39000 miles,2,Sedan,2019,2.5 liters,Golden,Automatic,Diesel,3,2,21315
+25732914,3,HYUNDAI,Sonata,1304 miles,1,Sedan,2011,2 liters,White,Automatic,CNG,2,2,31440
+2579364,3,MERCEDES-BENZ,C 220,0 miles,0,Sedan,2001,2.2 liters,Silver,Tiptronic,Diesel,4,2,5151
+25112220,1,HONDA,Insight,244702 miles,3,Hatchback,2011,1.3 litres,White,Automatic,Diesel,0,2,1295
+25403251,1,HYUNDAI,Sonata,2235 miles,1,Sedan,2015,2 liters,Silver,Automatic,CNG,2,2,1575
+25124291,2,BMW,X5,229911 miles,1,Jeep,2019,3 litres,Matt Black,Automatic,Diesel,0,1,5572
+23559749,1,TOYOTA,Aqua,3600 miles,0,Hatchback,2013,1.5 litres,Silver,Both,Diesel,0,2,1377
+25772014,2,MERCEDES-BENZ,E 350,32472 miles,2,Sedan,2004,3.5 litres,Matt Black,Automatic,Diesel,3,1,7957
+25402943,2,HYUNDAI,Santa FE,33000 miles,2,Jeep,2015,2 liters,Silver,Automatic,Diesel,2,2,1229
+25415727,1,TOYOTA,Ist,134000 miles,1,Sedan,2002,1.3 litres,Silver,Automatic,CNG,2,2,1192
+25717221,2,MITSUBISHI,Pajero,319500 miles,2,Jeep,1997,3 litres,Navy Blue,Automatic,Diesel,1,1,769
+25771172,2,HYUNDAI,Elantra,95000 miles,1,Sedan,2013,1.4 liters,Green,Automatic,Petrol,1,2,4554
+25402423,3,HYUNDAI,Tucson,90351 miles,3,Jeep,2016,2 liters,White,Automatic,Diesel,2,2,4921
+25730540,1,SSANGYONG,Actyon,65939 miles,1,Jeep,2011,1.1 litres,Green,Automatic,Diesel,2,2,3912
+25715252,2,HONDA,FIT,117154 miles,2,Sedan,2019,1.5 litres,Green,Automatic,Petrol,0,2,1279
+25413031,1,HYUNDAI,Elantra,39241 miles,2,Sedan,2015,1.4 liters,Silver,Automatic,Petrol,3,2,1455
+25117273,1,FIAT,500,70000 miles,1,Coupe,2013,1.5 litres,Matt Black,Manual,Petrol,3,2,5399
+2540737,2,MERCEDES-BENZ,GLE 350,32423 miles,2,Jeep,2017,3.5 litres,White,Automatic,Petrol,3,1,1529
+2543020,1,FORD,Fiesta,34400 miles,3,Hatchback,2011,1.1 litres,Matt Black,Automatic,Petrol,1,2,739
+25754901,1,KIA,Optima,150000 miles,1,Sedan,2013,2.2 liters,Matt Black,Tiptronic,Diesel,5,1,7295
+2573373,1,HYUNDAI,Sonata,42022 miles,0,Sedan,2015,2 liters,Matt Black,Automatic,Petrol,2,2,7295
+25712239,1,CHEVROLET,Volt,52012 miles,1,Hatchback,2017,1.5 litres,Navy Blue,Automatic,Diesel,0,2,7495
+25409330,1,TOYOTA,Aqua,17071 miles,1,Universal,2013,1.5 litres,Silver,Automatic,Diesel,2,2,9095
+25321507,1,TOYOTA,Prius,137000 miles,2,Sedan,2019,1.4 liters,White,Automatic,Plug-in Diesel,4,2,4425
+2577326,2,TOYOTA,Camry,214143 miles,1,Jeep,2019,2.5 liters,Navy Blue,Automatic,Diesel,3,2,6295
+25717013,2,NISSAN,Versa,142223 miles,0,Hatchback,2019,1.4 liters,Matt Black,Automatic,Petrol,3,2,3925
+25749955,3,KIA,Sorento,13931 miles,1,Jeep,2011,2.2 liters,Silver,Automatic,Diesel,2,2,6325
+25409792,2,TOYOTA,Aqua,115000 miles,0,Hatchback,2013,1.5 litres,Matt Black,Automatic,Petrol,2,2,1745
+2572164,1,SSANGYONG,Korando,35000 miles,0,Jeep,2013,2 liters,White,Automatic,Diesel,2,2,4911.5
+25502275,1,TOYOTA,Prius,195000 miles,1,Sedan,2016,1.4 liters,White,Both,Diesel,1,2,4911.5
+25742339,2,TOYOTA,Prius,224400 miles,0,Sedan,2016,1.4 liters,Silver,Automatic,Diesel,1,2,1624
+25409459,2,HONDA,Civic,33290 miles,1,Sedan,2017,2 liters,Green,Automatic,Petrol,2,2,32250
+25122217,3,FORD,Fusion,172119 miles,0,Sedan,2013,2 liters,Green,Automatic,Diesel,0,2,35550
+25525213,3,TOYOTA,CHR,14950 miles,3,Jeep,2012,2 liters,Matt Black,Automatic,Petrol,3,2,3600
+25402020,1,HYUNDAI,Genesis,170320 miles,1,Coupe,2016,2 liters,Matt Black,Automatic,Petrol,2,2,5195
+25403297,1,HYUNDAI,Sonata,143411 miles,1,Sedan,2011,2 liters,Green,Automatic,Petrol,2,2,695
+25740305,2,BMW,X1,95000 miles,2,Jeep,2019,2 liters,White,Automatic,Petrol,3,1,1795
+25151452,1,LEXUS,RX 200,222129 miles,1,Jeep,2004,3 litres.3 litres,Silver,Automatic,Diesel,3,1,1195
+25730423,2,SSANGYONG,Actyon,19174 miles,0,Jeep,2017,1.1 litres,Green,Automatic,Diesel,2,2,7395
+25402299,2,HYUNDAI,H1,91117 miles,2,Universal,2017,2.5 liters,Silver,Automatic,Diesel,2,2,6925
+2543941,1,HONDA,Insight,211454 miles,0,Hatchback,2011,1.3 litres,Green,Automatic,Diesel,3,2,11425
+25402011,2,HYUNDAI,Genesis,1394 miles,2,Coupe,2015,2 liters,Green,Automatic,Petrol,2,2,13125
+2576200,2,TOYOTA,CHR,9000 miles,1,Jeep,2014,2 liters,Green,Tiptronic,Petrol,6,2,15125
+25403275,3,HYUNDAI,Sonata,202507 miles,1,Sedan,2013,2 liters,Silver,Automatic,CNG,2,2,4425
+25730493,1,SSANGYONG,Actyon,71121 miles,1,Jeep,2011,1.1 litres,White,Automatic,Diesel,2,2,4295
+25792014,2,MERCEDES-BENZ,Sprinter,0 miles,1,Microbus,1994,2.5 liters,White,Manual,Diesel,1,5,6595
+25730139,1,HYUNDAI,Elantra,62121 miles,2,Sedan,2011,1.1 litres,Green,Automatic,Diesel,2,2,6225
+25733241,1,HYUNDAI,Sonata,533733 miles,2,Sedan,2013,2 liters,Silver,Automatic,CNG,2,2,6795
+2516712,2,LEXUS,RX 250,232357 miles,2,Jeep,2019,3.5 litres,Matt Black,Automatic,Diesel,3,1,1325
+25242173,1,VOLKSWAGEN,Jetta,12000 miles,1,Sedan,2011,1.5 litres,Matt Black,Tiptronic,Petrol,4,2,14240
+25793325,1,OPEL,Vectra,30000 miles,0,Hatchback,1999,1.4 liters,Silver,Manual,LPG,2,2,14322
+2529732,1,FORD,Fiesta,3000 miles,3,Jeep,2011,1.1 litres,White,Manual,Petrol,1,2,25552
+25717355,1,CHEVROLET,Volt,131493 miles,2,Hatchback,2013,1.2 liters,Brown,Automatic,Diesel,0,2,24224
+3072153,1,MERCEDES-BENZ,Sprinter ქირავდება,600 miles,1,Microbus,2019,2.5 liters,White,Automatic,Diesel,5,1,24171
+25772077,1,MERCEDES-BENZ,E 300,35472 miles,0,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,3160
+25747527,2,SUBARU,Impreza,15500 miles,3,Hatchback,2019,2 liters,Matt Black,Tiptronic,Petrol,4,2,32142
+25770237,2,MERCEDES-BENZ,E 300,160 miles,1,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,35051
+25773445,3,BMW,325,0 miles,1,Sedan,1947,2.5 liters,Brown,Automatic,Petrol,2,1,2096
+25719912,2,LAND ROVER,Land Rover Sport,13000 miles,0,Jeep,2011,3 litres,Matt Black,Tiptronic,Petrol,4,1,25200
+25757240,1,LEXUS,GX 26,155971 miles,2,Jeep,2011,2 liters.1,White,Automatic,Petrol,0,4,11503
+25240293,1,BMW,X5,222222 miles,2,Jeep,2005,2.4 liters,Matt Black,Tiptronic,Petrol,3,4,5349
+25315201,2,FORD,F150,7000 miles,0,Pickup,2014,3 litres.3 litres,Green,Automatic,Petrol,1,1,1149
+25401421,2,LEXUS,RX 350,23152 miles,1,Jeep,2011,3.5 litres,Matt Black,Automatic,Petrol,3,1,1119
+25732790,3,HYUNDAI,Sonata,17413 miles,2,Sedan,2016,2 liters,Green,Automatic,Petrol,2,2,7149
+2543229,3,NISSAN,Gloria,30000 miles,1,Sedan,2003,3 litres,White,Automatic,Petrol,2,1,9959
+2543242,1,FORD,Transit,600 miles,3,Microbus,2002,2 liters,White,Manual,Diesel,2,2,4299
+25792391,1,JEEP,Grand Cherokee,250423 miles,1,Jeep,2013,3 litres.1,Matt Black,Automatic,Petrol,3,1,3129
+25730551,2,SSANGYONG,Actyon,37925 miles,2,Jeep,2011,1.1 litres,Silver,Automatic,Diesel,2,2,3419
+25411237,1,SUBARU,Outback,150000 miles,2,Jeep,2019,2.5 liters,Matt Black,Automatic,Petrol,6,2,5572
+25273255,2,CHEVROLET,Cruze,11600 miles,1,Sedan,2011,1.5 litres,Golden,Automatic,Petrol,0,2,1377
+25409517,2,HONDA,Civic,25191 miles,2,Sedan,2013,1.4 liters,White,Automatic,Petrol,2,2,7957
+25749450,1,SSANGYONG,Actyon,74922 miles,3,Jeep,2004,2 liters,Matt Black,Automatic,Diesel,2,2,1229
+25145723,2,MERCEDES-BENZ,Sprinter,250000 miles,1,Microbus,2001,2.2 liters,White,Manual,Diesel,2,2,1192
+25377219,2,BMW,X5,26000 miles,0,Jeep,2011,2 liters,Matt Black,Tiptronic,Diesel,2,4,769
+25403123,3,HYUNDAI,Tucson,20574 miles,1,Jeep,2019,2 liters,Red,Automatic,Diesel,2,2,4554
+2574960,1,VOLKSWAGEN,Golf 2,175000 miles,1,Sedan,2003,2 liters,Silver,Automatic,LPG,2,2,4921
+25797132,2,HYUNDAI,Genesis,93234 miles,2,Coupe,2016,2 liters,White,Automatic,Petrol,2,2,3912
+22472355,1,TOYOTA,Prius,64000 miles,1,Hatchback,2011,1.4 liters,Silver,Automatic,Diesel,3,2,1279
+25402304,1,HYUNDAI,Tucson,159113 miles,0,Jeep,2016,2 liters,Green,Automatic,Diesel,2,2,1455
+25141552,2,TOYOTA,Camry,16000 miles,1,Sedan,2011,2.2 liters,White,Automatic,Diesel,5,2,9152
+25759117,1,SUBARU,Forester,232741 miles,0,Jeep,2013,2.5 liters,Matt Black,Automatic,Petrol,0,2,4595
+2540393,1,OPEL,Astra,6000 miles,0,Hatchback,1992,1.1 litres,Carnelian red,Manual,LPG,0,2,7542
+25151955,1,LEXUS,RX 250,315270 miles,1,Jeep,2016,3.5 litres,Green,Automatic,Diesel,3,1,9452
+25712150,1,TOYOTA,Tacoma,92212 miles,0,Jeep,2017,2 liters.7,White,Automatic,Petrol,3,2,7254
+25020202,1,VOLKSWAGEN,Passat,171390 miles,1,Sedan,2013,1.5 litres,Matt Black,Tiptronic,Petrol,1,2,21315
+22513332,1,CHEVROLET,Volt,33000 miles,0,Sedan,2019,1.2 liters,White,Tiptronic,Plug-in Diesel,6,1,31440
+25792905,2,CHEVROLET,Cruze,17235 miles,3,Sedan,2013,1.4 liters,Silver,Automatic,Petrol,2,2,5151
+2296911,2,FORD,Fusion SE Diesel,37019 miles,1,Sedan,2013,2 liters,Navy Blue,Automatic,Diesel,4,2,1295
+25120471,3,BMW,X5,21526 miles,1,Jeep,2016,3 litres,Matt Black,Automatic,Diesel,0,1,1575
+25797032,2,FORD,Focus,75000 miles,2,Sedan,2013,2 liters,White,Tiptronic,Petrol,3,2,5572
+25793334,1,CHEVROLET,Spark,21312 miles,1,Sedan,2017,1,White,Automatic,Petrol,2,2,1377
+2540233,1,HYUNDAI,H1,50212 miles,0,Universal,2011,2.5 liters,White,Automatic,Diesel,2,2,7957
+25790221,2,BMW,324,79700 miles,2,Sedan,2013,2 liters,Matt Black,Tiptronic,Petrol,3,2,1229
+25192192,2,NISSAN,Micra,114000 miles,0,Sedan,1993,1,Sky Navy Blue,Manual,Petrol,2,2,1192
+2137126,3,LEXUS,ES 300,15920 miles,2,Sedan,2017,3 litres,White,Tiptronic,Diesel,3,2,769
+25121229,3,MERCEDES-BENZ,Sprinter,0 miles,1,Microbus,2007,2.5 liters,Green,Manual,Diesel,2,5,4554
+25119249,1,MERCEDES-BENZ,E 350,134342 miles,1,Sedan,2009,3.5 litres,Matt Black,Automatic,Diesel,3,1,4921
+25415041,1,TOYOTA,Camry,7216 miles,1,Sedan,2016,2.5 liters,Navy Blue,Automatic,Petrol,3,2,3912
+25152157,2,MERCEDES-BENZ,ML 350,222114 miles,1,Jeep,2019,3.5 litres,White,Automatic,Diesel,3,1,1279
+25729123,1,HYUNDAI,Elantra,92201 miles,2,Sedan,2011,1.1 litres,White,Automatic,Petrol,2,2,1455
+2575726,2,TOYOTA,Camry,131224 miles,2,Sedan,2013,2.5 liters,Green,Automatic,Petrol,0,2,5399
+25759321,2,AUDI,A7,30507 miles,2,Hatchback,2013,3 litres,Silver,Automatic,Petrol,0,1,1529
+25242142,1,FORD,Fusion,60000 miles,1,Sedan,2013,3 litres,Matt Black,Tiptronic,Petrol,6,2,739
+25057349,2,TOYOTA,Prius C,61192 miles,0,Sedan,2019,1.5 litres,Matt Black,Tiptronic,Diesel,3,2,7295
+25401153,2,TOYOTA,RAV 2,170125 miles,3,Jeep,2019,3.5 litres,Red,Automatic,Petrol,3,1,7295
+25725234,3,TOYOTA,Prius,115000 miles,2,Hatchback,2016,1.5 litres,White,Both,Diesel,4,2,7495
+25719522,1,MERCEDES-BENZ,E 300,50930 miles,1,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,9095
+2571164,2,TOYOTA,Camry,39194 miles,0,Sedan,2012,2.5 liters,Silver,Automatic,Petrol,3,2,4425
+23742331,1,FORD,Transit,222000 miles,3,Microbus,2003,3 litres,White,Manual,Diesel,2,2,6295
+25404291,1,SUBARU,Outback,111154 miles,1,Jeep,2016,2.5 liters,Matt Black,Automatic,Petrol,3,2,3925
+2327706,2,MERCEDES-BENZ,GL 250,19000 miles,1,Jeep,2019,2 liters.1,Matt Black,Tiptronic,Petrol,3,4,6325
+25539335,1,HYUNDAI,Sonata,67000 miles,0,Sedan,2013,2 liters,Silver,Tiptronic,Petrol,4,2,1745
+2577193,1,VOLKSWAGEN,Passat,150000 miles,2,Sedan,2019,2.5 liters,Navy Blue,Tiptronic,Petrol,4,5,4911.5
+25405749,1,TOYOTA,Camry,55371 miles,2,Sedan,2019,2.5 liters,Matt Black,Tiptronic,Petrol,6,2,4911.5
+25415227,1,TOYOTA,Corolla,223032 miles,1,Sedan,2009,1.4 liters,Silver,Automatic,Petrol,3,2,1624
+25745522,1,AUDI,A3,140000 miles,2,Coupe,2003,2 liters,Matt Black,Tiptronic,Petrol,11,2,32250
+25793217,1,CHEVROLET,Cruze,502013 miles,1,Sedan,2009,2 liters,Silver,Automatic,Diesel,2,2,35550
+25409029,2,CHEVROLET,Captiva,31592 miles,3,Jeep,2011,2 liters,Green,Automatic,Diesel,2,2,3600
+25759522,2,CHEVROLET,Trax,90000 miles,1,Jeep,2015,1.5 litres,White,Automatic,Petrol,1,2,5195
+23137315,3,FORD,Transit,157200 miles,2,Microbus,2007,2.2 liters,Navy Blue,Manual,Diesel,2,2,695
+254020133,2,SUBARU,Forester,6000 miles,2,Universal,2000,2 liters,Silver,Automatic,Petrol,2,2,1795
+25790373,1,MERCEDES-BENZ,C 250,113200 miles,1,Coupe,2019,1.5 litres,Red,Tiptronic,Petrol,4,2,1195
+22242559,1,MITSUBISHI,Outlander sport,90000 miles,2,Jeep,2019,2 liters,Navy Blue,Automatic,Petrol,0,2,7395
+2571569,2,TOYOTA,Tacoma,92212 miles,3,Jeep,2017,2 liters.7,White,Automatic,Petrol,3,2,6925
+25121227,2,TOYOTA,Camry,9121 miles,1,Sedan,2012,2.5 liters,Matt Black,Automatic,Diesel,3,2,11425
+25741401,3,DAIHATSU,Mira,6600 miles,0,Hatchback,2019,0.7,White,Both,Petrol,2,3,13125
+22544211,3,MERCEDES-BENZ,Viano CD 3.0,222000 miles,1,Minivan,2004,2 liters,Navy Blue,Tiptronic,Diesel,0,1,15125
+25204522,1,TOYOTA,Prius,150000 miles,1,Sedan,2019,1.4 liters,Green,Both,Diesel,3,2,4425
+25732041,1,HYUNDAI,Santa FE,23415 miles,2,Jeep,2020,2 liters,Green,Automatic,Diesel,2,2,4295
+25719377,2,TOYOTA,Highlander,245141 miles,1,Sedan,2019,3.5 litres,Green,Automatic,Petrol,3,1,6595
+25773130,1,TOYOTA,RAV 2,12000 miles,0,Jeep,2015,2.5 liters,Navy Blue,Automatic,Petrol,0,1,6225
+25715214,2,FIAT,500,3132 miles,1,Sedan,2019,1.2 liters,White,Automatic,Petrol,3,2,6795
+25403511,2,HYUNDAI,Sonata,357150 miles,0,Sedan,2013,2 liters,Silver,Automatic,CNG,2,2,1325
+25715191,1,CHEVROLET,Volt,4320 miles,0,Hatchback,2017,1.5 litres,Matt Black,Automatic,Diesel,0,2,14240
+25152011,2,LEXUS,RX 250,31163 miles,1,Jeep,2013,3.5 litres,Matt Black,Automatic,Diesel,3,1,14322
+2579231,2,MERCEDES-BENZ,Sprinter,0 miles,0,Microbus,2000,2.2 liters,Carnelian red,Manual,Diesel,2,2,25552
+25709043,3,MERCEDES-BENZ,Sprinter,157000 miles,1,Microbus,2019,2.2 liters,White,Manual,Diesel,2,2,24224
+25753072,1,VOLKSWAGEN,Jetta,17400 miles,0,Sedan,2011,1.5 litres,Navy Blue,Automatic,Petrol,5,2,24171
+25413199,2,LAND ROVER,Range Rover,1135 miles,3,Jeep,2011,3 litres,Green,Automatic,Diesel,3,1,3160
+25401530,1,HYUNDAI,Elantra,34940 miles,1,Sedan,2011,1.1 litres,Silver,Automatic,Petrol,2,2,32142
+25415232,1,TOYOTA,Corolla,52307 miles,1,Sedan,2012,1.4 liters,Matt Black,Automatic,Petrol,3,2,35051
+25792571,2,CHEVROLET,Camaro,27000 miles,2,Cabriolet,2013,3 litres.1,White,Tiptronic,Petrol,2,1,2096
+25114913,1,MERCEDES-BENZ,E 350,234521 miles,1,Sedan,2013,3.5 litres,Matt Black,Automatic,Diesel,3,1,25200
+25402131,1,HYUNDAI,H1,144000 miles,0,Universal,2017,2.5 liters,Silver,Automatic,Diesel,2,2,11503
+25411572,1,HYUNDAI,Elantra,173723 miles,2,Sedan,2013,1.4 liters,White,Automatic,Petrol,3,2,5349
+25773015,1,MERCEDES-BENZ,GLE 13 AMG,17542 miles,0,Jeep,2011,5.5 litres,Matt Black,Automatic,Petrol,0,4,1149
+25401452,1,HONDA,Edix,197000 miles,2,Minivan,2005,2 liters,White,Automatic,CNG,2,2,1119
+2543471,1,FORD,Transit Connect,25607 miles,1,Goods wagon,2001,1.5 litres,Navy Blue,Manual,Diesel,2,2,7149
+25792177,2,FORD,Focus,34000 miles,1,Sedan,2013,2 liters,Silver,Tiptronic,Petrol,4,2,9959
+25402140,2,HYUNDAI,H1,37241 miles,1,Minivan,2013,2.5 liters,Silver,Automatic,Diesel,2,2,4299
+25773291,3,CHEVROLET,Volt,134291 miles,1,Hatchback,2013,1.2 liters,Matt Black,Automatic,Diesel,0,2,3129
+25234414,2,LEXUS,NX 200 200t,1600 miles,2,Jeep,2011,2 liters,Green,Automatic,Petrol,3,2,3419
+25415315,1,MAZDA,Demio evropuli,145000 miles,2,Hatchback,2003,1.2 liters,Navy Blue,Manual,LPG,2,2,4911.5
+25793015,1,OPEL,Astra,155177 miles,2,Hatchback,2002,2 liters,Silver,Manual,Diesel,1,2,1624
+25413445,2,LEXUS,LS 26,152254 miles,1,Sedan,2013,2 liters.1,White,Automatic,Petrol,3,4,32250
+25415292,2,BMW,335,140000 miles,0,Sedan,2009,2 liters,Matt Black,Manual,Petrol,4,1,35550
+25744722,3,NISSAN,Serena,200000 miles,3,Minivan,2005,2 liters,White,Both,LPG,0,2,3600
+3961771,3,MERCEDES-BENZ,Viano,150000 miles,2,Minivan,2007,2.2 liters,Silver,Automatic,Diesel,2,2,5195
+25791432,1,CHEVROLET,Cruze,153900 miles,1,Sedan,2011,1.5 litres,Silver,Tiptronic,Petrol,11,2,695
+2513611,1,TOYOTA,Prius ჯბლ და ჰედაპი,17600 miles,0,Hatchback,2019,1.4 liters,Carnelian red,Automatic,Petrol,3,2,1795
+25771152,2,HYUNDAI,Sonata,135521 miles,3,Sedan,2011,2.2 liters,Navy Blue,Automatic,Petrol,3,2,1195
+25411503,1,FORD,Transit Dublkabina,237000 miles,1,Universal,2002,2 liters,Matt Black,Manual,Diesel,4,2,7395
+2577196,2,BMW,125,32000 miles,1,Coupe,2002,2.2 liters,Green,Tiptronic,Petrol,4,4,6925
+25722911,2,MERCEDES-BENZ,C 250,12000 miles,0,Sedan,2019,1.5 litres,White,Tiptronic,Petrol,3,2,11425
+25249744,1,TOYOTA,Aqua,13000 miles,2,Hatchback,2019,1.5 litres,White,Automatic,Diesel,2,2,13125
+25729402,2,SSANGYONG,REXTON,7273 miles,2,Jeep,2015,2 liters,Matt Black,Automatic,Diesel,2,2,15125
+25794045,2,HYUNDAI,Elantra,3311 miles,0,Sedan,2009,1.1 litres,Silver,Automatic,Petrol,2,2,4425
+25127990,3,MERCEDES-BENZ,ML 350,0 miles,1,Jeep,2011,3 litres,Matt Black,Automatic,Diesel,3,1,4295
+25712417,1,HONDA,FIT,277451 miles,2,Jeep,2019,1.5 litres,White,Automatic,Petrol,0,2,6595
+25794047,2,BMW,314,222000 miles,1,Coupe,2002,2 liters,Silver,Manual,Petrol,1,2,6225
+25794001,1,LEXUS,GX 270,200000 miles,3,Jeep,2002,2 liters.7,Sky Navy Blue,Automatic,Petrol,6,4,6795
+25772172,1,HYUNDAI,Sonata,0 miles,1,Sedan,2011,2.2 liters,Silver,Automatic,Diesel,0,2,1325
+25772597,2,TOYOTA,Highlander,142022 miles,2,Coupe,2004,3 litres.3 litres,Matt Black,Automatic,Diesel,3,1,14240
+25400430,1,CHEVROLET,Cruze,17000 miles,2,Sedan,2014,1.2 liters,Green,Automatic,Petrol,3,2,14322
+25413225,1,TOYOTA,Camry,21502 miles,1,Sedan,2012,2.5 liters,White,Automatic,Petrol,3,2,25552
+25111151,1,MERCEDES-BENZ,ML 350,141522 miles,2,Jeep,2011,3.5 litres,White,Automatic,Diesel,3,1,24224
+25151425,1,LEXUS,RX 250,27034 miles,3,Jeep,2011,3.5 litres,White,Automatic,Diesel,3,1,24171
+2572996,1,SSANGYONG,Actyon,2416 miles,1,Jeep,2011,1.1 litres,Red,Automatic,Petrol,2,2,3160
+25271711,1,KIA,Sorento 2012,47000 miles,0,Jeep,2013,2.2 liters,Matt Black,Tiptronic,Petrol,1,2,32142
+2579314,2,MERCEDES-BENZ,CL 500,0 miles,1,Coupe,2001,5,Matt Black,Tiptronic,Petrol,4,4,35051
+25721231,2,TOYOTA,Camry,69000 miles,1,Sedan,2019,2.5 liters,Green,Tiptronic,Diesel,4,2,2096
+25722703,3,DAEWOO,Lacetti,52020 miles,2,Sedan,2009,1.1 litres,White,Automatic,Petrol,2,2,25200
+2543925,2,VOLKSWAGEN,Jetta,94775 miles,1,Sedan,2015,1.4 liters,Matt Black,Automatic,Petrol,3,2,11503
+25712112,1,MERCEDES-BENZ,E 300,160 miles,0,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,5349
+2322526,1,TOYOTA,Prius,201600 miles,1,Hatchback,2019,1.4 liters,Matt Black,Automatic,Diesel,4,2,1149
+25715451,2,HYUNDAI,Sonata,211924 miles,0,Sedan,2015,2.2 liters,Matt Black,Automatic,Diesel,0,2,1119
+2533972,2,HYUNDAI,Elantra,6000 miles,0,Sedan,2013,1.4 liters,Silver,Tiptronic,Petrol,2,2,7149
+25711444,3,TOYOTA,Prius,145000 miles,1,Sedan,2004,1.5 litres,Matt Black,Automatic,Diesel,4,2,9959
+25770143,3,MERCEDES-BENZ,E 350,229902 miles,0,Sedan,2016,3.5 litres,Matt Black,Automatic,Petrol,3,1,4299
+2570403,1,OPEL,Combo,222000 miles,1,Goods wagon,2003,2 liters,White,Manual,Diesel,2,2,3129
+25411445,1,VOLKSWAGEN,Golf,170000 miles,0,Hatchback,2000,2 liters,Matt Black,Automatic,Petrol,2,2,3419
+25732411,2,HYUNDAI,Sonata,15416 miles,3,Sedan,2011,2 liters,Matt Black,Automatic,Petrol,2,2,3249
+25754142,1,FORD,Escape,114911 miles,1,Jeep,2011,2.5 liters,White,Automatic,Diesel,0,2,1949
+25773525,2,TOYOTA,Camry,39721 miles,1,Jeep,2011,2.5 liters,Matt Black,Automatic,Diesel,3,2,4149
+2579624,2,FORD,Escape,217000 miles,2,Jeep,2001,3 litres,Green,Automatic,LPG,3,1,9279
+25403240,1,HYUNDAI,Sonata,112111 miles,1,Sedan,2011,2 liters,Matt Black,Automatic,Petrol,2,2,9279
+255066,2,LEXUS,RX 200,43324 miles,0,Jeep,2007,3 litres.3 litres,Silver,Tiptronic,Diesel,3,1,5299
+25411592,2,HYUNDAI,Elantra,117541 miles,2,Sedan,2019,1.4 liters,Navy Blue,Automatic,Petrol,3,2,7099
+25521479,2,HYUNDAI,Elantra Limited,90021 miles,0,Sedan,2013,1.4 liters,Green,Automatic,Petrol,4,2,4295
+25732150,1,HYUNDAI,Sonata,242099 miles,2,Sedan,2011,2 liters,White,Automatic,CNG,2,2,9295
+25749204,2,TOYOTA,Camry,252200 miles,1,Sedan,2004,2.2 liters,Golden,Both,Diesel,3,2,9995
+22793112,2,HONDA,Insight,11600 miles,1,Sedan,2016,1.3 litres,Silver,Tiptronic,Diesel,4,2,11595
+25413273,1,HYUNDAI,Sonata,141923 miles,1,Sedan,2019,2.2 liters,White,Automatic,Diesel,3,2,9940
+25793074,2,OPEL,Zafira 1.9 TDI,231713 miles,1,Universal,2001,1.5 litres,Silver,Manual,Diesel,6,2,13295
+25791929,2,TOYOTA,Camry,9231 miles,2,Sedan,2019,2.5 liters,Matt Black,Tiptronic,Petrol,3,2,13425
+25402139,3,HYUNDAI,H1,231332 miles,2,Universal,2019,2.5 liters,Silver,Automatic,Diesel,2,2,3290
+2546447,1,LINCOLN,Navigator,254932 miles,2,Jeep,2002,5.7 litres,Matt Black,Automatic,LPG,3,4,3920
+2576321,2,SUBARU,XV,65523 miles,1,Jeep,2013,2 liters,Navy Blue,Automatic,Petrol,0,2,13215
+2576032,1,CHEVROLET,Volt,1333 miles,0,Hatchback,2013,1.2 liters,Silver,Automatic,Diesel,0,2,15945
+25775322,1,MERCEDES-BENZ,ML 500,115000 miles,3,Jeep,2002,5,Silver,Tiptronic,LPG,6,4,11515
+25123529,2,MERCEDES-BENZ,GLE 350,1600 miles,2,Jeep,2011,3.5 litres,Matt Black,Tiptronic,Petrol,4,1,14220
+25797500,1,TOYOTA,Aqua,154000 miles,1,Hatchback,2013,1.5 litres,Red,Automatic,Diesel,2,2,14950
+2573307,1,HYUNDAI,H1,9256 miles,0,Minivan,2013,2.5 liters,Green,Automatic,Diesel,2,2,11425
+25749504,1,KIA,Optima,25000 miles,3,Sedan,2011,2.2 liters,Matt Black,Tiptronic,Petrol,4,5,19025
+25793254,1,TOYOTA,Prius,90000 miles,1,Sedan,2016,1.4 liters,White,Automatic,Petrol,3,2,2345
+2577319,1,DODGE,Ramcharger,160 miles,1,Sedan,2017,1.2 liters,Matt Black,Automatic,Petrol,3,4,13200
+25122973,1,HONDA,Insight,14733 miles,0,Hatchback,2016,1.3 litres,Navy Blue,Automatic,Diesel,0,2,3220
+25744139,1,NISSAN,Armada,250000 miles,2,Jeep,2003,5.1,Silver,Automatic,Petrol,0,4,1346
+22113232,1,TOYOTA,Camry,49000 miles,2,Sedan,2011,2.2 liters,Silver,Tiptronic,Diesel,4,2,15540
+22471315,2,SKODA,Octavia,600 miles,1,Sedan,2007,2 liters,Silver,Manual,Petrol,2,2,11900
+25401132,2,TOYOTA,Vitz,33000 miles,2,Hatchback,2019,1,White,Both,Petrol,2,3,11195
+25770915,3,MERCEDES-BENZ,E 350,34202 miles,1,Sedan,2019,3.5 litres,Matt Black,Automatic,Diesel,3,1,17075
+25719241,2,MERCEDES-BENZ,E 350,205914 miles,3,Sedan,2016,3.5 litres,White,Automatic,Petrol,3,1,11130
+25711201,1,TOYOTA,Tundra,0 miles,1,Sedan,2013,5.7 litres,White,Automatic,Petrol,3,4,17950
+2576014,1,OPEL,Combo,132000 miles,2,Goods wagon,2013,1.5 litres,White,Manual,Diesel,1,2,14150
+25741911,2,TOYOTA,Prius,114000 miles,2,Sedan,2016,1.4 liters,White,Both,Diesel,6,2,5572
+25403119,2,HYUNDAI,Sonata,12300 miles,1,Sedan,2015,2 liters,Silver,Automatic,CNG,2,2,6194
+25153112,1,HYUNDAI,Elantra,3600 miles,2,Sedan,2013,1.4 liters,Navy Blue,Automatic,Petrol,0,2,9944
+25409114,2,CHEVROLET,Captiva,177457 miles,3,Jeep,2013,2 liters,White,Automatic,Diesel,2,2,6494
+25714521,2,FORD,Mustang,79721 miles,1,Coupe,2015,3 litres.7,White,Automatic,Petrol,3,1,1324
+25404414,1,FORD,Explorer,12421 miles,0,Jeep,2013,3.5 litres,White,Automatic,Petrol,2,2,11554
+25121141,2,TOYOTA,Camry,151514 miles,1,Sedan,2019,2.5 liters,White,Automatic,Diesel,3,2,15994
+25413442,2,FORD,Fusion,200132 miles,1,Sedan,2013,1.1 litres,Green,Automatic,Petrol,3,2,15190
+25403524,3,HYUNDAI,Sonata,312414 miles,2,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,15750
+25712507,1,TOYOTA,Highlander,314217 miles,1,Jeep,2004,3 litres.3 litres,Navy Blue,Automatic,Diesel,3,1,7775
+25732171,2,HYUNDAI,Sonata,93415 miles,0,Sedan,2016,2 liters,Golden,Automatic,Petrol,2,2,7975
+2540423,1,LEXUS,GX 270,314000 miles,1,Jeep,2003,2 liters.7,Beige,Automatic,LPG,0,4,7995
+25402111,1,HYUNDAI,H1,67000 miles,0,Universal,2015,2.5 liters,Silver,Automatic,Diesel,2,2,4195
+2577262,2,TOYOTA,Tacoma,239322 miles,0,Jeep,2013,2 liters,Silver,Automatic,Petrol,3,1,4295
+25714235,1,MERCEDES-BENZ,GLA 250,55702 miles,1,Jeep,2017,2 liters,Matt Black,Automatic,Petrol,0,2,9295
+2540237,1,HYUNDAI,H1,25521 miles,0,Minivan,2012,2.5 liters,Matt Black,Automatic,Diesel,2,2,9995
+25151111,1,MERCEDES-BENZ,ML 350,35227 miles,1,Jeep,2019,3 litres,Green,Automatic,Diesel,3,1,11595
+25749991,1,KIA,Sportage,3344 miles,0,Jeep,2011,2 liters,Matt Black,Automatic,Diesel,2,2,9940
+25401141,1,KIA,Optima,53052 miles,3,Sedan,2015,2.2 liters,Matt Black,Automatic,Petrol,3,2,13295
+25401745,1,TOYOTA,Prius C,170000 miles,1,Hatchback,2019,1.5 litres,Navy Blue,Both,Diesel,1,2,13425
+25409712,2,CHEVROLET,Cruze,50000 miles,1,Sedan,2019,1.4 liters,Red,Automatic,CNG,2,2,3290
+25712342,2,LEXUS,CT 200h,111419 miles,2,Hatchback,2011,1.4 liters,Matt Black,Automatic,Diesel,0,2,3920
+25773400,3,FORD,Taurus,132244 miles,1,Sedan,2011,3.5 litres,Navy Blue,Automatic,Petrol,3,1,13215
+2540332,2,HYUNDAI,Accent,69471 miles,0,Sedan,2017,1.2 liters,White,Automatic,Petrol,2,2,15945
+25712425,1,MERCEDES-BENZ,E 350,223272 miles,2,Sedan,2011,3.5 litres,Matt Black,Automatic,Diesel,3,1,11515
+25741241,1,NISSAN,Juke,5026 miles,0,Jeep,2015,1.5 litres,Red,Tiptronic,Petrol,1,2,14220
+25402202,2,HYUNDAI,Tucson,45727 miles,2,Jeep,2011,2 liters,Green,Automatic,Diesel,2,2,14950
+25401294,2,BMW,X5 2/2turbo,33200 miles,1,Jeep,2019,2.2 liters,Silver,Tiptronic,Petrol,6,4,11425
+2541333,3,CHEVROLET,Volt,62379 miles,1,Hatchback,2017,1.5 litres,Navy Blue,Automatic,Plug-in Diesel,3,2,19025
+25791225,3,MERCEDES-BENZ,C 140,0 miles,1,Sedan,1994,1.4 liters,Silver,Manual,Petrol,0,2,2345
+25154725,1,FORD,Transit,0 miles,1,Microbus,2009,2.5 liters,Red,Manual,Diesel,2,1,22270
+25112231,1,BMW,X5,213195 miles,2,Jeep,2011,3 litres,Brown,Automatic,Diesel,0,1,22125
+25403993,2,HONDA,FIT,30000 miles,2,Hatchback,2007,1.3 litres,Matt Black,Automatic,Petrol,2,2,21315
+25401504,1,LINCOLN,MKZ,40240 miles,2,Sedan,2011,2 liters,White,Automatic,Petrol,3,2,31440
+25711991,2,VOLKSWAGEN,Golf,3251 miles,1,Hatchback,1995,1.1 litres,Matt Black,Manual,Petrol,0,2,5151
+25772201,2,LEXUS,GX 270,213190 miles,0,Jeep,2004,2 liters.7,White,Automatic,CNG,0,4,1295
+25125011,1,TOYOTA,Camry,60000 miles,3,Sedan,2019,2.5 liters,White,Tiptronic,Petrol,6,2,1575
+22902779,2,HYUNDAI,Sonata ECO,15522 miles,2,Sedan,2014,1.5 litres,Green,Automatic,Petrol,6,2,5572
+25172092,2,MERCEDES-BENZ,C 220,170000 miles,1,Sedan,1994,2.2 liters,Navy Blue,Automatic,Petrol,3,1,1377
+25792752,3,CHEVROLET,Aveo,177527 miles,0,Sedan,2013,1.1 litres,Navy Blue,Automatic,Petrol,2,2,7957
+25405991,1,HONDA,FIT,114000 miles,3,Sedan,2016,1.3 litres,Navy Blue,Automatic,Petrol,2,2,1229
+2540313,2,NISSAN,Versa,30000 miles,1,Sedan,2013,1.1 litres,Navy Blue,Automatic,Petrol,3,2,1192
+25730179,1,HYUNDAI,Elantra,53273 miles,1,Sedan,2013,1.1 litres,Matt Black,Automatic,Petrol,2,2,769
+25733171,1,HYUNDAI,Sonata,23011 miles,0,Sedan,2011,2 liters,White,Automatic,Petrol,2,2,4554
+22025223,2,TOYOTA,Aqua,147000 miles,2,Hatchback,2013,1.5 litres,White,Automatic,Diesel,2,2,4921
+25791974,1,HYUNDAI,H1,13219 miles,2,Minivan,2016,2.5 liters,Silver,Automatic,Diesel,2,2,3912
+25757573,1,TOYOTA,Camry,0 miles,0,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,1279
+25771349,1,TOYOTA,Prius,321733 miles,1,Jeep,2016,1.4 liters,Silver,Automatic,Diesel,3,2,1455
+25152794,1,LEXUS,ES 350,75229 miles,2,Sedan,2012,2.5 liters,Matt Black,Automatic,Diesel,3,2,5399
+2543921,1,MERCEDES-BENZ,ML 350,145441 miles,1,Jeep,2016,3.5 litres,Silver,Tiptronic,LPG,4,1,1529
+25754524,1,HYUNDAI,Sonata,33412 miles,3,Jeep,2019,2.2 liters,White,Automatic,Diesel,0,2,739
+25159449,2,LEXUS,GX 26,275220 miles,1,Jeep,2016,2 liters.1,Silver,Automatic,Petrol,0,4,7295
+25759213,2,LEXUS,GX 270,357221 miles,2,Jeep,2016,2 liters.1,Green,Automatic,Petrol,0,4,7295
+25155713,3,LEXUS,RX 250,61411 miles,2,Jeep,2011,3.5 litres,Matt Black,Automatic,Diesel,3,1,7495
+25719519,2,TOYOTA,Tacoma,154470 miles,1,Jeep,2013,2 liters.7,White,Automatic,Petrol,3,2,9095
+25729401,1,SSANGYONG,Actyon,23012 miles,2,Jeep,2017,1.1 litres,White,Automatic,Petrol,2,2,4425
+25127525,1,SUZUKI,SX2,151357 miles,3,Sedan,2011,2 liters,White,Automatic,Petrol,0,2,6295
+2579773,2,HONDA,FIT,95000 miles,1,Hatchback,2009,1.3 litres,Red,Automatic,Petrol,5,2,3925
+25411211,2,TOYOTA,Land Cruiser,22164 miles,0,Jeep,2003,2.2 liters,White,Manual,Diesel,2,1,6325
+25401424,3,HYUNDAI,Elantra,131291 miles,1,Sedan,2016,1.1 litres,Silver,Automatic,Petrol,2,2,1745
+2543732,3,NISSAN,Sentra,140411 miles,1,Sedan,2013,1.4 liters,White,Automatic,Petrol,3,2,4911.5
+25793177,1,CHEVROLET,Captiva,13994 miles,2,Jeep,2007,2 liters,White,Automatic,Diesel,2,2,4911.5
+2543914,1,MERCEDES-BENZ,190,247000 miles,1,Sedan,1991,1.4 liters,Matt Black,Manual,LPG,0,2,1624
+25793497,2,TOYOTA,Land Cruiser Prado,214000 miles,0,Jeep,2016,2 liters.7,Matt Black,Tiptronic,Petrol,4,1,32250
+25403053,1,HYUNDAI,Santa FE,39272 miles,1,Jeep,2017,2 liters,Green,Automatic,Diesel,2,2,35550
+25729542,2,HYUNDAI,Elantra,114000 miles,0,Sedan,2011,1.1 litres,White,Automatic,Petrol,2,2,3600
+25403140,2,HYUNDAI,Sonata,195512 miles,0,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,5195
+25741150,1,OPEL,Omega,11111111 miles,1,Sedan,1991,2 liters,Matt Black,Manual,LPG,2,4,695
+25719749,2,TOYOTA,Prius,31142 miles,0,Jeep,2011,1.4 liters,White,Automatic,Diesel,3,2,1795
+25502751,2,VOLKSWAGEN,Jetta,5600 miles,1,Sedan,2015,1.5 litres,Navy Blue,Tiptronic,Petrol,1,2,1195
+25411511,3,TOYOTA,Land Cruiser,142000 miles,0,Jeep,2001,3 litres,Matt Black,Automatic,Diesel,0,1,7395
+25741729,1,NISSAN,Skyline 250gt,114000 miles,3,Sedan,2001,2.5 liters,Golden,Tiptronic,Petrol,2,1,6925
+25745512,2,MERCEDES-BENZ,Sprinter,323000 miles,1,Microbus,2002,2.2 liters,White,Manual,Diesel,2,2,11425
+25147409,1,HONDA,FIT,139000 miles,1,Hatchback,2016,1.3 litres,Matt Black,Automatic,Petrol,1,2,13125
+25771913,1,OPEL,Astra,174000 miles,2,Hatchback,2005,1.2 liters,Golden,Manual,Petrol,1,2,15125
+25404394,2,FORD,Escape,222450 miles,1,Jeep,2011,2.5 liters,Navy Blue,Automatic,Petrol,3,2,4425
+25730731,1,SSANGYONG,Actyon,4311 miles,0,Jeep,2011,1.1 litres,White,Automatic,Petrol,2,2,4295
+25121271,1,LEXUS,GX 26,223217 miles,2,Jeep,2013,2 liters.1,White,Automatic,Petrol,0,4,6595
+25524931,1,TOYOTA,Aqua,4600 miles,0,Hatchback,2013,1.5 litres,Silver,Both,Diesel,2,2,6225
+25712194,1,LEXUS,CT 200h,92929 miles,2,Hatchback,2015,1.4 liters,White,Automatic,Diesel,0,2,6795
+25773291,1,CHEVROLET,Volt,244774 miles,1,Hatchback,2011,1.2 liters,Matt Black,Automatic,Diesel,0,2,1325
+25151221,1,HYUNDAI,Sonata,0 miles,1,Sedan,2011,2.2 liters,Silver,Automatic,Diesel,0,2,14240
+25742073,2,PEUGEOT,207,214000 miles,1,Hatchback,2009,1.5 litres,White,Manual,Diesel,1,2,14322
+25711422,2,NISSAN,Pathfinder,14343 miles,1,Jeep,2013,3.5 litres,Matt Black,Automatic,Petrol,3,1,25552
+25130252,3,MERCEDES-BENZ,Sprinter,33000 miles,2,Microbus,2013,2 liters.1,White,Automatic,Diesel,2,2,24224
+25522579,2,TOYOTA,Land Cruiser Prado,59942 miles,2,Jeep,2014,2 liters,Matt Black,Automatic,Diesel,3,2,24171
+25153229,1,MERCEDES-BENZ,CLS 350,34000 miles,2,Sedan,2001,3.5 litres,Matt Black,Tiptronic,Petrol,3,1,3160
+25320431,1,HONDA,Life,12000 miles,1,Hatchback,2011,0.7,White,Automatic,Petrol,2,3,32142
+25712912,2,MERCEDES-BENZ,E 350,17321 miles,0,Sedan,2019,3 litres,Matt Black,Automatic,Diesel,3,1,35051
+25413431,2,DODGE,Ramcharger,99952 miles,3,Sedan,2015,3 litres.1,White,Automatic,Petrol,3,1,2096
+25402329,3,HYUNDAI,H1,23222 miles,2,Jeep,2011,2.5 liters,Navy Blue,Automatic,Diesel,2,2,25200
+25771421,3,MERCEDES-BENZ,E 350,69139 miles,1,Sedan,2009,3.5 litres,Matt Black,Automatic,Diesel,3,1,11503
+25797131,1,HYUNDAI,H1,11943 miles,0,Sedan,2009,2.5 liters,Matt Black,Automatic,Diesel,2,2,5349
+25409424,1,CHEVROLET,Cruze,77000 miles,3,Sedan,2013,1.4 liters,Red,Automatic,Petrol,2,2,1149
+25715451,2,HONDA,FIT,3600 miles,1,Hatchback,2011,1.3 litres,Silver,Automatic,Diesel,1,2,1119
+25404471,1,CHEVROLET,Aveo,22000 miles,1,Hatchback,2011,1.1 litres,Matt Black,Automatic,Petrol,2,2,7149
+25409149,2,HONDA,FIT,92711 miles,0,Hatchback,2013,1.3 litres,White,Automatic,Petrol,2,2,9959
+25402902,2,HYUNDAI,Santa FE,30923 miles,2,Jeep,2011,2 liters,White,Automatic,Diesel,2,2,4299
+25744493,1,HONDA,Civic,26000 miles,2,Sedan,2004,1.3 litres,Brown,Both,Diesel,4,2,3129
+25403113,2,HYUNDAI,Elantra,195200 miles,1,Sedan,2011,1.4 liters,Green,Tiptronic,Petrol,6,2,3419
+25714292,2,HYUNDAI,Sonata,72000 miles,2,Sedan,2019,2 liters,Silver,Tiptronic,CNG,0,2,5399
+25751197,3,MERCEDES-BENZ,S 550,14600 miles,1,Sedan,2004,5.5 litres,Matt Black,Tiptronic,Petrol,3,4,1529
+25745541,1,FORD,C-MAX,63000 miles,3,Hatchback,2013,2 liters,White,Both,Diesel,4,2,739
+34197039,2,MITSUBISHI,Eclipse,22960 miles,1,Coupe,2005,3 litres.4,Orange,Manual,Petrol,4,1,7295
+25403224,1,HYUNDAI,Sonata,153111 miles,2,Sedan,2011,3 litres,Silver,Automatic,CNG,2,2,7295
+2574655,1,TOYOTA,Land Cruiser Prado,215000 miles,2,Jeep,2004,2 liters,Matt Black,Tiptronic,LPG,3,4,7495
+25759247,2,LEXUS,GX 26,19914 miles,1,Jeep,2017,2 liters.1,White,Automatic,Petrol,0,4,9095
+2579330,1,KIA,RIO,22400 miles,2,Hatchback,2013,1.2 liters,Red,Tiptronic,Petrol,2,2,4425
+25292944,2,NISSAN,Versa,72000 miles,3,Sedan,2013,1.1 litres,Navy Blue,Automatic,Petrol,3,2,7494
+2546342,2,CHEVROLET,Orlando,15629 miles,1,Jeep,2011,1.1 litres,Matt Black,Automatic,Diesel,2,2,4774
+25402522,3,HYUNDAI,Santa FE,7744 miles,0,Minivan,2012,3 litres.4,White,Automatic,Petrol,2,2,1934
+25122417,3,HONDA,Insight,211454 miles,1,Hatchback,2011,1.3 litres,Green,Automatic,Diesel,0,2,7194
+25122252,1,TOYOTA,Camry,190529 miles,1,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,7494
+25757222,1,LEXUS,ES 350,21164 miles,2,Sedan,2011,2.5 liters,Matt Black,Automatic,Diesel,3,2,7744
+25742924,2,BMW,330,111111 miles,1,Coupe,1999,3 litres,Navy Blue,Manual,Petrol,1,1,7734
+25094001,1,TOYOTA,Camry,145000 miles,0,Sedan,2007,2.2 liters,Silver,Tiptronic,LPG,2,2,4354
+25411311,2,BMW,X5,204341 miles,1,Jeep,2013,3 litres,Matt Black,Automatic,Petrol,3,1,9254
+25413799,2,DODGE,Ramcharger,231232 miles,0,Sedan,2013,3 litres.1,White,Automatic,Petrol,3,1,4054
+25122779,1,TOYOTA,Camry,2320132 miles,0,Sedan,2013,2.5 liters,Silver,Automatic,Diesel,3,2,4234
+25759022,2,MITSUBISHI,Lancer,30000 miles,1,Sedan,2016,2 liters,Matt Black,Tiptronic,Petrol,6,2,9294
+2213111,2,CHEVROLET,Volt,42000 miles,0,Hatchback,2011,1.5 litres,Silver,Automatic,Plug-in Diesel,3,2,9534
+25403117,3,HYUNDAI,H1,12309 miles,1,Minivan,2019,2.5 liters,Silver,Automatic,Diesel,2,2,4229
+25134199,1,NISSAN,Juke,33114 miles,0,Jeep,2013,1.1 litres,Matt Black,Automatic,Petrol,0,2,9139
+25730424,2,SSANGYONG,Actyon,11131 miles,3,Jeep,2017,1.1 litres,Green,Automatic,Diesel,2,2,9949
+25402419,1,HYUNDAI,Tucson,119201 miles,1,Jeep,2013,2 liters,White,Automatic,Diesel,2,2,11199
+25714072,1,CHEVROLET,Volt,244774 miles,1,Hatchback,2011,1.2 liters,Matt Black,Automatic,Diesel,0,2,11529
+25725157,2,SSANGYONG,Actyon,171120 miles,2,Jeep,2016,2 liters,Green,Automatic,Diesel,2,2,17119
+25074202,1,TOYOTA,Prius,32000 miles,1,Sedan,2007,1.5 litres,Matt Black,Both,Diesel,6,2,4924
+2275621,1,TOYOTA,Camry,2340 miles,0,Sedan,2017,2.5 liters,Red,Automatic,Petrol,1,2,6194
+25401501,1,HYUNDAI,Elantra,9133 miles,2,Sedan,2011,1.1 litres,Green,Automatic,Diesel,2,2,9944
+22524011,1,FIAT,500 Lounge,3600 miles,0,Coupe,2019,1.2 liters,Matt Black,Manual,Petrol,2,2,6494
+25797005,1,HYUNDAI,Genesis,13032 miles,2,Coupe,2011,2 liters,White,Automatic,Petrol,2,2,1324
+25155223,1,LEXUS,RX 250,59454 miles,1,Jeep,2011,3.5 litres,Silver,Automatic,Diesel,3,1,11554
+25744721,2,TOYOTA,Prius,21300 miles,1,Hatchback,2007,1.5 litres,Golden,Automatic,Diesel,4,2,15994
+25759200,2,LEXUS,CT 200h,99000 miles,1,Hatchback,2013,1.4 liters,White,Both,Diesel,3,2,15190
+25413211,3,INFINITI,FX35,190000 miles,1,Jeep,2002,3.5 litres,Matt Black,Tiptronic,Petrol,1,1,15750
+25717904,2,TOYOTA,Prius,32221 miles,2,Sedan,2009,1.5 litres,White,Automatic,Diesel,3,2,7775
+25721774,1,SSANGYONG,Korando,32544 miles,2,Jeep,2019,2 liters,Silver,Automatic,Diesel,2,2,7975
+25715094,1,TOYOTA,Prius,15133 miles,2,Hatchback,2013,1.4 liters,Green,Automatic,Diesel,0,2,7995
+25413979,2,MERCEDES-BENZ,E 350,14000 miles,1,Sedan,2011,2 liters,Golden,Tiptronic,Diesel,3,1,4195
+25404731,2,NISSAN,Sentra,41522 miles,0,Hatchback,2013,1.4 liters,Matt Black,Automatic,Petrol,4,2,4295
+25402301,3,HYUNDAI,Tucson,30000 miles,3,Jeep,2016,2 liters,White,Automatic,Diesel,2,2,9295
+25717722,3,TOYOTA,Highlander,31193 miles,2,Sedan,2016,3 litres.3 litres,Navy Blue,Automatic,Diesel,3,1,9995
+25794501,1,KIA,Optima,119000 miles,1,Sedan,2013,2.2 liters,Matt Black,Tiptronic,Diesel,4,1,11595
+25732502,1,TOYOTA,Camry,15000 miles,0,Sedan,2017,2.5 liters,Green,Automatic,Petrol,3,2,9940
+25719134,2,TOYOTA,Tundra,357933 miles,3,Jeep,2013,5.7 litres,Green,Automatic,Petrol,3,4,13295
+25404131,1,BMW,524,147955 miles,1,Sedan,2013,2 liters,Green,Automatic,Petrol,3,2,13425
+25120472,2,MERCEDES-BENZ,E 350,134342 miles,1,Sedan,2009,3.5 litres,Matt Black,Automatic,Diesel,3,1,3290
+25152702,2,MERCEDES-BENZ,GLE 350,95521 miles,0,Jeep,2017,3.5 litres,Matt Black,Automatic,Petrol,0,1,3920
+25793094,1,MERCEDES-BENZ,CLS 550,175000 miles,2,Sedan,2013,2.5 liters,Green,Tiptronic,Petrol,3,4,13215
+25740932,2,MERCEDES-BENZ,ML 500,15600 miles,2,Jeep,2001,5,Silver,Tiptronic,Petrol,4,4,15945
+2297537,2,BMW,324,15313 miles,0,Sedan,2019,2 liters,Red,Automatic,Petrol,4,2,11515
+25770531,3,TOYOTA,Aqua,13600 miles,1,Hatchback,2013,1.5 litres,Red,Automatic,Diesel,4,2,14220
+25124243,1,TOYOTA,Camry,35054 miles,2,Sedan,2014,2.5 liters,White,Automatic,Diesel,3,2,14950
+25791399,2,SUBARU,XV limited,62000 miles,1,Jeep,2013,2 liters,Matt Black,Tiptronic,Petrol,4,2,11425
+25402791,1,HYUNDAI,Santa FE,15460 miles,3,Jeep,2013,2 liters,Silver,Automatic,Diesel,2,2,19025
+25733239,1,HYUNDAI,Sonata,221471 miles,1,Sedan,2011,2 liters,Silver,Automatic,CNG,2,2,2345
+25127740,2,TOYOTA,Camry,69794 miles,2,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,22270
+2530137,1,VOLKSWAGEN,Passat,152000 miles,2,Sedan,2019,2.5 liters,Silver,Tiptronic,Petrol,6,5,22125
+25719532,1,TOYOTA,Tacoma,92212 miles,1,Jeep,2017,2 liters.7,White,Automatic,Petrol,3,2,4911.5
+25405491,1,LEXUS,GX 270,16000 miles,2,Jeep,2007,2 liters.7,Silver,Tiptronic,Petrol,3,4,1624
+25220720,1,LAND ROVER,Discovery,9600 miles,3,Jeep,2015,2 liters,White,Tiptronic,Diesel,3,1,32250
+25251711,1,NISSAN,Versa,114000 miles,1,Sedan,2013,1.1 litres,Silver,Automatic,Petrol,1,2,35550
+25730501,1,SSANGYONG,Actyon,29444 miles,0,Jeep,2017,1.1 litres,White,Automatic,Diesel,2,2,3600
+25404129,2,BMW,324,141315 miles,1,Sedan,2011,3 litres,Matt Black,Automatic,Petrol,3,1,5195
+2516177,2,LEXUS,RX 250,315270 miles,1,Jeep,2016,3.5 litres,Green,Automatic,Diesel,3,1,695
+25741335,3,KIA,Optima lx,92000 miles,2,Sedan,2011,2.2 liters,Matt Black,Automatic,Petrol,4,2,1795
+22449200,2,CHEVROLET,Malibu,3029 miles,1,Sedan,2014,3 litres,Matt Black,Automatic,Petrol,4,2,1195
+25741744,1,SUBARU,Forester,23233 miles,0,Universal,2000,2 liters,White,Automatic,LPG,1,2,7395
+25715401,1,MAZDA,CX-9,55454 miles,1,Sedan,2013,3 litres.7,Green,Automatic,Petrol,3,1,6925
+25770929,2,MERCEDES-BENZ,GLE 200 AMG,34000 miles,0,Jeep,2015,2 liters,Matt Black,Tiptronic,Petrol,3,1,11425
+2293939,2,HYUNDAI,Tucson,3600 miles,0,Jeep,2011,2.2 liters,White,Tiptronic,Petrol,3,2,13125
+25721391,3,HONDA,Insight,114000 miles,1,Sedan,2016,1.3 litres,Green,Both,Diesel,4,2,15125
+25792390,3,TOYOTA,Avensis,140000 miles,0,Sedan,2009,2.2 liters,Green,Automatic,Diesel,6,1,4425
+2543451,1,TOYOTA,Camry,22556 miles,1,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,4295
+25797931,1,KIA,Optima,7200 miles,0,Sedan,2013,2 liters,White,Tiptronic,Petrol,3,2,6595
+25729557,2,HYUNDAI,Elantra,74555 miles,3,Sedan,2013,1.1 litres,White,Automatic,Petrol,2,2,6225
+25712940,1,TOYOTA,Highlander,322122 miles,1,Jeep,2011,3.5 litres,Matt Black,Automatic,Diesel,3,1,6795
+25409913,2,TOYOTA,Aqua,59000 miles,1,Hatchback,2013,1.5 litres,Red,Automatic,Petrol,2,2,1325
+2575464,2,LEXUS,GX 26,155421 miles,2,Jeep,2016,2 liters.1,Matt Black,Automatic,Petrol,0,4,14240
+25590224,1,OPEL,Frontera,145000 miles,1,Jeep,2000,2.2 liters,Silver,Manual,Diesel,1,2,14322
+25253291,2,HONDA,Civic,34000 miles,0,Sedan,2019,1.5 litres,Navy Blue,Tiptronic,Diesel,3,2,25552
+25242213,2,TOYOTA,Prius C,32400 miles,2,Hatchback,2013,1.5 litres,Silver,Automatic,Diesel,7,2,24224
+25403293,3,HYUNDAI,Sonata,39117 miles,0,Sedan,2016,2 liters,Silver,Automatic,Petrol,2,2,24171
+25322272,1,MERCEDES-BENZ,Sprinter,234999 miles,2,Microbus,2013,2.5 liters,Navy Blue,Manual,Diesel,2,1,3160
+25403222,2,HYUNDAI,Sonata,223247 miles,1,Sedan,2011,2 liters,Orange,Automatic,CNG,2,2,32142
+25717502,1,TOYOTA,Highlander,22692 miles,1,Sedan,2004,3 litres.3 litres,White,Automatic,Diesel,3,1,35051
+2540253,1,CHEVROLET,Cruze,3376 miles,1,Universal,2011,1.5 litres,Matt Black,Manual,Petrol,4,2,2096
+25749470,2,AUDI,A2,26000 miles,1,Sedan,2002,1.5 litres,Matt Black,Manual,Petrol,4,2,25200
+25404724,1,CHEVROLET,Colorado,79093 miles,2,Sedan,2017,3 litres.1,Navy Blue,Automatic,Petrol,3,1,11503
+25715713,1,MERCEDES-BENZ,E 350,132130 miles,2,Sedan,2011,3.5 litres,Silver,Automatic,Diesel,3,1,5349
+25771252,1,OPEL,Astra H,26000 miles,2,Sedan,2001,1.1 litres,Navy Blue,Manual,Petrol,0,2,1149
+25732190,1,HYUNDAI,Sonata,731799 miles,1,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,1119
+25792241,1,TOYOTA,Camry SE,50000 miles,0,Sedan,2017,2.5 liters,Matt Black,Tiptronic,Petrol,3,2,7149
+25121111,1,MERCEDES-BENZ,E 350,15030 miles,3,Sedan,2011,3.5 litres,Green,Automatic,Petrol,3,1,9959
+25401473,2,HYUNDAI,Elantra,172173 miles,2,Sedan,2016,1.1 litres,Silver,Automatic,Petrol,2,2,4299
+2543915,2,TOYOTA,RAV 2,117514 miles,1,Jeep,2011,2.5 liters,Matt Black,Automatic,Petrol,3,2,3129
+25727511,3,SSANGYONG,Korando,117000 miles,0,Jeep,2019,2 liters,Silver,Automatic,Diesel,2,2,3419
+25773519,2,HYUNDAI,Sonata,4756 miles,3,Sedan,2019,2.2 liters,Navy Blue,Automatic,Petrol,0,2,3249
+25792009,1,VOLKSWAGEN,Golf,170000 miles,1,Universal,1994,2 liters,Matt Black,Automatic,Petrol,2,2,1949
+25722349,1,FORD,Transit,311 miles,1,Microbus,1997,2.5 liters,Navy Blue,Manual,Diesel,2,2,4149
+25730205,2,SSANGYONG,REXTON,34294 miles,0,Jeep,2013,2 liters,Matt Black,Automatic,Diesel,2,2,9279
+25703779,2,ALFA ROMEO,37,224521 miles,2,Hatchback,2001,2 liters,Silver,Manual,CNG,2,2,9279
+25124727,3,TOYOTA,Camry,33373 miles,2,Sedan,2019,2.5 liters,Green,Automatic,Diesel,3,2,5299
+25402992,3,HYUNDAI,Tucson,35221 miles,1,Jeep,2011,2 liters,Matt Black,Automatic,Diesel,2,2,7099
+25092353,1,TOYOTA,Prius,244000 miles,2,Sedan,2011,1.4 liters,Matt Black,Automatic,Diesel,3,2,1129
+25415440,1,HYUNDAI,Sonata,234533 miles,1,Sedan,2013,2.2 liters,Silver,Automatic,Petrol,3,2,1429
+25402421,2,HYUNDAI,Santa FE,3254 miles,3,Jeep,2020,2.2 liters,Silver,Automatic,Diesel,2,2,7329
+22957235,1,AUDI,Q7,140000 miles,1,Jeep,2011,2 liters,Navy Blue,Tiptronic,Petrol,0,1,7299
+2562427,2,NISSAN,Tiida,15232 miles,2,Hatchback,2019,1.5 litres,Matt Black,Both,Petrol,2,2,7799
+25151123,2,MERCEDES-BENZ,ML 350,225712 miles,2,Jeep,2019,3.5 litres,Matt Black,Automatic,Diesel,3,1,7299
+25730219,1,SSANGYONG,REXTON,92349 miles,1,Jeep,2011,2 liters.7,Matt Black,Automatic,Diesel,2,2,7999
+23904525,2,TOYOTA,Prius ჰიბრიდი,34000 miles,2,Hatchback,2013,1.4 liters,Silver,Both,Diesel,3,2,4229
+25409519,2,TOYOTA,Aqua,11370 miles,3,Universal,2019,1.5 litres,Orange,Automatic,Diesel,2,2,4929
+25202171,3,LAND ROVER,Range Rover Evoque,137000 miles,1,Jeep,2015,2.2 liters,Matt Black,Tiptronic,Diesel,3,2,9529
+25770275,1,TOYOTA,Prius ახალი,3700 miles,0,Hatchback,2012,1.4 liters,Green,Automatic,Diesel,3,3,13299
+25402402,2,HYUNDAI,Tucson,12521 miles,1,Jeep,2013,2 liters,White,Automatic,Diesel,2,2,3399
+25121927,1,TOYOTA,Camry,2320132 miles,1,Sedan,2013,2.5 liters,Silver,Automatic,Diesel,3,2,13299
+25794395,1,KIA,Forte,9600 miles,2,Sedan,2015,1.4 liters,White,Automatic,Petrol,3,2,17199
+25411409,2,TOYOTA,Prius,217200 miles,1,Hatchback,2004,1.5 litres,Matt Black,Both,Diesel,3,2,19199
+25715209,1,MERCEDES-BENZ,E 350,39241 miles,0,Sedan,2013,3.5 litres,Silver,Automatic,Diesel,3,1,14399
+2543112,1,BMW,525,220000 miles,1,Sedan,1997,2.5 liters,Silver,Automatic,Petrol,1,1,11900
+22401502,2,CHEVROLET,Cruze,24000 miles,0,Sedan,2017,1.5 litres,White,Automatic,Petrol,3,2,7957
+25742042,3,BMW,320 320,147000 miles,0,Coupe,2001,2 liters,Matt Black,Manual,Petrol,6,6,1229
+22704224,3,FORD,Fusion,175000 miles,1,Sedan,2013,2.5 liters,Silver,Automatic,Petrol,3,2,1192
+25741427,1,HONDA,FIT,115000 miles,0,Hatchback,2011,1.3 litres,Navy Blue,Tiptronic,Diesel,1,2,769
+25711935,1,MERCEDES-BENZ,C 300,99242 miles,1,Sedan,2016,3 litres,Matt Black,Tiptronic,Petrol,11,1,4921
+2540231,2,HYUNDAI,H1,193441 miles,0,Universal,2013,2.5 liters,Silver,Automatic,Diesel,2,2,3712
+25714492,1,AUDI,A2,1120132 miles,3,Sedan,2013,2 liters,Matt Black,Automatic,Petrol,0,2,22014
+2539629,2,MERCEDES-BENZ,E 220,112000 miles,1,Sedan,2019,2.2 liters,Matt Black,Tiptronic,Diesel,3,2,32524
+25732977,2,HYUNDAI,Sonata,294415 miles,1,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,32024
+25773552,1,TOYOTA,Camry,70290 miles,2,Jeep,2015,2.5 liters,Matt Black,Automatic,Diesel,3,2,37024
+25402142,2,HYUNDAI,Tucson,13523 miles,1,Jeep,2011,1.7 litres litres,Matt Black,Automatic,Diesel,2,2,3300.5
+2540913,2,CHEVROLET,Captiva,22705 miles,0,Jeep,2015,2.2 liters,Silver,Automatic,Diesel,2,2,9295
+25409750,3,HONDA,Civic,15991 miles,2,Sedan,2011,2 liters,Green,Automatic,Petrol,2,2,9495
+25404225,1,BMW,524,34000 miles,0,Sedan,2019,2 liters,Green,Automatic,Petrol,4,2,11450
+25120134,2,TOYOTA,Camry,200000 miles,2,Sedan,2013,2.5 liters,Brown,Tiptronic,Diesel,6,2,3170
+25415151,1,MERCEDES-BENZ,E 320,290000 miles,1,Sedan,2001,3 litres.2 liters,Matt Black,Tiptronic,Petrol,0,1,15020
+25772004,1,BMW,X5,35443 miles,1,Jeep,2014,2.2 liters,Matt Black,Automatic,Petrol,0,4,1556
+25792190,2,TOYOTA,Prius,175000 miles,1,Sedan,2009,1.5 litres,White,Automatic,Diesel,1,2,14150
+25725172,1,SSANGYONG,Actyon,22600 miles,1,Jeep,2011,2 liters,Matt Black,Automatic,Diesel,2,2,14120
+25711511,1,HYUNDAI,Elantra gt,40000 miles,2,Hatchback,2013,2 liters,Matt Black,Manual,Petrol,0,5,5114
+2577461,1,BMW,320 Gran Turismo,55000 miles,2,Sedan,1999,2.2 liters,Navy Blue,Manual,Petrol,2,1,7053
+25403251,1,HYUNDAI,Sonata,241920 miles,2,Sedan,2013,2 liters,Matt Black,Automatic,CNG,2,2,763
+2543721,1,ACURA,RDX,51150 miles,1,Sedan,2014,3.5 litres,Green,Automatic,Petrol,3,1,731
+25732513,1,HYUNDAI,Santa FE,51905 miles,0,Jeep,2013,2.2 liters,White,Automatic,Diesel,2,2,7775
+25744290,2,HONDA,FIT,190000 miles,3,Hatchback,2001,1.3 litres,Silver,Automatic,Petrol,0,2,996
+25415375,2,LEXUS,RX 300,201600 miles,2,Jeep,2002,2 liters,Silver,Automatic,Petrol,4,1,9233
+2543250,3,FORD,C-MAX,64000 miles,1,Hatchback,2019,2 liters,Navy Blue,Automatic,Diesel,9,2,1359
+25751712,2,TOYOTA,RAV 2,194522 miles,0,Jeep,2013,2.5 liters,Silver,Automatic,Petrol,3,2,7213
+25742455,1,TOYOTA,RAV 2,250000 miles,3,Jeep,2004,2.2 liters,Silver,Manual,Diesel,1,2,6194
+2546047,1,CHEVROLET,Impala,60515 miles,1,Sedan,2011,2.5 liters,White,Automatic,Petrol,2,2,4013
+25741324,2,MERCEDES-BENZ,E 350,111200 miles,1,Sedan,2011,3 litres,White,Tiptronic,Diesel,3,1,11192
+25771445,2,MERCEDES-BENZ,C 220,309000 miles,0,Sedan,2000,2 liters.1,Navy Blue,Tiptronic,Petrol,1,1,5324
+25749922,3,KIA,Picanto,20213 miles,2,Sedan,2015,1,White,Automatic,Petrol,2,3,1334
+22972351,3,FORD,Escape,22123 miles,2,Jeep,2011,3 litres,Matt Black,Automatic,Petrol,4,2,1244
+2577357,1,LEXUS,GX 26,144074 miles,0,Jeep,2015,2 liters.1,Matt Black,Automatic,Petrol,0,4,1914
+25401211,1,SUZUKI,Wagon R+,35000 miles,1,Hatchback,1999,1.2 liters,Silver,Manual,Petrol,2,2,7494
+2516133,2,MERCEDES-BENZ,E 350,3000 miles,2,Sedan,2013,3.5 litres,Matt Black,Tiptronic,Petrol,11,1,4774
+25402299,1,HYUNDAI,I30,74407 miles,1,Hatchback,2019,1.1 litres,Silver,Automatic,Diesel,2,2,1934
+32092530,2,BMW,735,60000 miles,3,Sedan,2003,3 litres.1,Matt Black,Automatic,Petrol,6,4,7194
+25411391,2,HYUNDAI,Sonata,31341 miles,1,Sedan,2011,2.2 liters,White,Automatic,Diesel,3,2,7494
+25152141,1,LEXUS,RX 350,59454 miles,2,Jeep,2011,3.5 litres,Silver,Automatic,Petrol,3,1,7744
+25754242,2,LEXUS,GX 26,62907 miles,2,Jeep,2015,2 liters.1,Matt Black,Automatic,Petrol,0,4,7734
+25729992,2,HYUNDAI,Elantra,33375 miles,1,Sedan,2015,1.1 litres,White,Automatic,Petrol,2,2,4354
+25409950,3,TOYOTA,Aqua,32170 miles,2,Hatchback,2019,1.5 litres,Matt Black,Automatic,Petrol,2,2,9254
+25732921,1,HYUNDAI,Sonata,71314 miles,3,Sedan,2019,2 liters,White,Automatic,CNG,2,2,4054
+25129499,2,LEXUS,RX 200,312523 miles,1,Jeep,2004,3.5 litres,Matt Black,Automatic,Diesel,3,1,4234
+25402234,1,KIA,Optima,92400 miles,0,Sedan,2011,1.5 litres,White,Automatic,Petrol,3,2,9294
+25415277,1,MERCEDES-BENZ,C 350,114122 miles,1,Coupe,2013,3.5 litres,White,Automatic,Petrol,3,1,9534
+25713043,2,TOYOTA,Highlander,245141 miles,1,Jeep,2019,3.5 litres,Green,Automatic,Petrol,3,1,4229
+25192902,1,HONDA,FIT RS,37290 miles,2,Hatchback,2004,1.5 litres,Silver,Automatic,Petrol,2,2,9139
+25151541,1,TOYOTA,Prius,3619 miles,1,Hatchback,2013,1.4 liters,White,Automatic,Diesel,3,2,9949
+25745521,1,FORD,Transit,250000 miles,0,Microbus,1994,2.5 liters,Navy Blue,Manual,Diesel,2,2,11199
+25797317,1,HYUNDAI,Elantra,37127 miles,1,Sedan,2007,1.1 litres,Matt Black,Automatic,Petrol,2,2,11529
+2573315,1,HYUNDAI,H1,149117 miles,0,Minivan,2013,2.5 liters,Green,Automatic,Diesel,2,2,17119
+25124995,1,MERCEDES-BENZ,GLA 250,159924 miles,0,Jeep,2015,2 liters,Matt Black,Automatic,Petrol,0,2,4924
+25129720,2,LEXUS,GX 26,62907 miles,1,Jeep,2015,2 liters.1,Matt Black,Automatic,Petrol,0,4,6194
+25415232,2,LEXUS,RX 350,52199 miles,0,Jeep,2016,3.5 litres,Green,Automatic,Petrol,3,1,9944
+25157111,3,TOYOTA,Camry,37700 miles,1,Sedan,2019,2.5 liters,Green,Automatic,Petrol,3,2,6494
+25597232,2,FORD,Transit,230000 miles,0,Microbus,2007,2.2 liters,Red,Manual,Diesel,0,2,1324
+22524551,1,HONDA,FIT,12000 miles,3,Sedan,2011,1.5 litres,Green,Automatic,Petrol,2,2,11554
+25117732,1,TOYOTA,Camry,22556 miles,1,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,15994
+2573231,2,HYUNDAI,Santa FE,145411 miles,1,Jeep,2015,2 liters,Matt Black,Automatic,Diesel,2,2,15190
+25745095,2,TOYOTA,Prius,3600 miles,2,Sedan,2005,1.5 litres,Silver,Automatic,Diesel,2,2,15750
+25730111,3,HYUNDAI,Elantra,99713 miles,1,Sedan,2019,1.1 litres,White,Automatic,Petrol,2,2,7775
+257201330,3,BMW,720,13600 miles,0,Jeep,2011,3 litres,Matt Black,Tiptronic,Petrol,3,1,7975
+25750504,1,NISSAN,Armada,223909 miles,2,Jeep,2009,5.1,Red,Automatic,Petrol,3,4,7995
+25402941,1,HYUNDAI,Santa FE,31929 miles,0,Jeep,2015,2 liters,Silver,Automatic,Diesel,2,2,4195
+25712347,1,LEXUS,CT 200h,92929 miles,2,Hatchback,2015,1.4 liters,White,Automatic,Diesel,0,2,22270
+25121474,1,TOYOTA,Camry,2320132 miles,1,Sedan,2013,2.5 liters,Silver,Automatic,Diesel,3,2,22125
+2546530,2,CHEVROLET,Orlando,3253 miles,1,Jeep,2019,2 liters,Red,Automatic,Diesel,2,2,15125
+2573239,2,HYUNDAI,Santa FE,30133 miles,1,Jeep,2011,2 liters,Navy Blue,Automatic,Diesel,2,2,4425
+25771411,3,SUBARU,Legacy,14000 miles,1,Universal,2005,2 liters,Matt Black,Automatic,Petrol,1,2,4295
+25747411,2,TOYOTA,BB,130000 miles,2,Sedan,2001,1.3 litres,White,Automatic,Petrol,2,2,6595
+25274929,1,HYUNDAI,Elantra,45400 miles,2,Sedan,2019,1.4 liters,White,Tiptronic,Petrol,1,2,6225
+25715140,1,TOYOTA,Tundra,232143 miles,2,Coupe,2013,5.7 litres,White,Automatic,Petrol,3,4,6795
+25725744,2,SSANGYONG,Actyon,37009 miles,1,Sedan,2016,2 liters,Silver,Automatic,Diesel,2,2,1325
+25791404,2,HYUNDAI,H1,94152 miles,0,Universal,2004,2.5 liters,Silver,Automatic,Diesel,2,2,14240
+25715513,3,TOYOTA,Tundra,0 miles,3,Sedan,2013,5.7 litres,White,Automatic,Petrol,3,4,14322
+25757349,3,HYUNDAI,Santa FE,113739 miles,2,Jeep,2017,3 litres.3 litres,Silver,Automatic,Petrol,3,1,25552
+2537273,1,FORD,Transit,0 miles,1,Microbus,2001,3 litres,Silver,Manual,Diesel,2,2,24224
+25742007,1,VOLKSWAGEN,Polo,13000 miles,0,Sedan,2002,1.2 liters,Silver,Automatic,Petrol,1,1,24171
+2571627,2,LEXUS,CT 200h,144192 miles,3,Hatchback,2013,1.4 liters,Matt Black,Automatic,Diesel,3,2,3160
+25751205,1,MITSUBISHI,Pajero IO,217000 miles,1,Jeep,2001,2 liters,Silver,Automatic,Petrol,0,2,32142
+2573026,2,SSANGYONG,REXTON,90322 miles,1,Jeep,2015,2 liters,Matt Black,Automatic,Diesel,2,2,35051
+25711334,2,FORD,Escape,19313 miles,0,Jeep,2009,2.5 liters,White,Automatic,Diesel,0,2,2096
+2515321,1,TOYOTA,Camry,37515 miles,2,Sedan,2014,2.5 liters,Matt Black,Automatic,Diesel,3,2,25200
+25772309,2,FORD,Escape,32115 miles,2,Jeep,2013,1.1 litres,Silver,Automatic,Petrol,3,2,11503
+25402339,2,LEXUS,ES 300,114920 miles,1,Sedan,2016,3.5 litres,Silver,Automatic,Petrol,2,2,5349
+25772011,3,TOYOTA,Tacoma,1119 miles,2,Sedan,2020,3.5 litres,Matt Black,Automatic,Petrol,3,1,1149
+25759232,1,LEXUS,GX 270,273293 miles,1,Jeep,2015,2 liters.1,Silver,Automatic,Petrol,0,4,1119
+22091175,2,TOYOTA,Prius,115000 miles,3,Hatchback,2016,1.5 litres,Matt Black,Tiptronic,Diesel,3,7,7149
+2540332,1,HYUNDAI,Sonata,95000 miles,1,Sedan,2013,2 liters,Matt Black,Automatic,CNG,2,2,9959
+22141171,1,FORD,Escape,37000 miles,2,Jeep,2013,1.5 litres,Green,Tiptronic,Petrol,6,2,4299
+25715572,2,MERCEDES-BENZ,C 220,290000 miles,2,Sedan,1991,2.2 liters,Green,Manual,Petrol,2,1,3129
+22512431,1,TOYOTA,Camry sport,42000 miles,1,Sedan,2013,2.5 liters,Matt Black,Automatic,Petrol,3,2,3419
+25400305,1,TOYOTA,RAV 2,14000 miles,2,Jeep,2013,2.5 liters,White,Automatic,Petrol,7,2,3249
+22492911,1,CHEVROLET,Cruze,65000 miles,3,Sedan,2013,1.5 litres,Brown,Automatic,Petrol,4,2,1949
+2579600,1,MERCEDES-BENZ,E 220,275925 miles,1,Sedan,1994,2.2 liters,Navy Blue,Manual,LPG,0,2,4149
+2571153,1,TOYOTA,Camry,396 miles,0,Sedan,2020,2.5 liters,Matt Black,Automatic,Petrol,3,2,9279
+25749271,1,MERCEDES-BENZ,C 300 300,14000 miles,1,Sedan,2016,3 litres,Silver,Tiptronic,Petrol,3,1,9279
+25731437,2,HYUNDAI,Grandeur,55171 miles,1,Sedan,2013,3 litres,Matt Black,Automatic,Petrol,2,2,5299
+25593005,2,HYUNDAI,Elantra,30400 miles,2,Sedan,2013,1.4 liters,Matt Black,Automatic,Petrol,4,2,7099
+25151413,3,FIAT,500,37200 miles,1,Sedan,2013,1.2 liters,Silver,Tiptronic,Petrol,4,2,1129
+25759133,2,LEXUS,GX 26,275220 miles,0,Jeep,2016,2 liters.1,Silver,Automatic,Petrol,0,4,1429
+25409300,1,CHEVROLET,Captiva,31122 miles,1,Jeep,2013,2 liters,Matt Black,Automatic,Diesel,2,2,7329
+2553612,1,KIA,Optima,222000 miles,0,Sedan,2013,2.2 liters,Matt Black,Automatic,Diesel,0,2,7299
+25402712,2,HYUNDAI,Santa FE,25300 miles,0,Jeep,2013,2 liters,Navy Blue,Automatic,Diesel,2,2,7799
+25409153,2,HONDA,FIT,91131 miles,1,Hatchback,2011,1.3 litres,Navy Blue,Automatic,Petrol,2,2,7299
+2540916,3,TOYOTA,Aqua,44500 miles,0,Hatchback,2013,1.5 litres,Red,Automatic,Petrol,2,2,7999
+25743254,3,FORD,Fusion Se ekoboost,6600 miles,1,Sedan,2013,1.5 litres,Silver,Tiptronic,Petrol,3,2,4229
+25719475,1,MERCEDES-BENZ,E 350,230191 miles,0,Sedan,2011,3.5 litres,Matt Black,Automatic,Diesel,3,1,4929
+25171433,1,TOYOTA,2Runner,244000 miles,3,Jeep,2001,3 litres.2 liters,Matt Black,Automatic,Petrol,2,1,9529
+2511630,2,BMW,X5,332223 miles,1,Sedan,2011,3 litres,Matt Black,Automatic,Diesel,0,1,13299
+25774032,1,HYUNDAI,Elantra,115222 miles,1,Sedan,2013,1.4 liters,Golden,Tiptronic,Petrol,1,2,3399
+25411220,2,HYUNDAI,Sonata,14921 miles,2,Sedan,2011,2.2 liters,Green,Automatic,Petrol,3,2,13299
+25770122,2,HONDA,Mobilio,140000 miles,1,Minivan,2001,1.5 litres,Matt Black,Both,Petrol,2,2,17199
+25403335,1,HYUNDAI,Sonata,590932 miles,0,Sedan,2011,2 liters,Orange,Automatic,CNG,2,2,19199
+25712971,2,LEXUS,GX 26,19914 miles,2,Jeep,2017,2 liters.1,White,Automatic,Petrol,0,4,14399
+25772535,2,TOYOTA,Highlander,33223 miles,0,Jeep,2004,3 litres.3 litres,White,Automatic,Diesel,3,1,11900
+2546529,3,CHEVROLET,Orlando,16459 miles,2,Jeep,2019,2 liters,White,Automatic,Diesel,2,2,13200
+25772127,1,TOYOTA,CHR,22000 miles,1,Jeep,2017,2 liters,Matt Black,Automatic,Petrol,4,2,3220
+25402172,2,HYUNDAI,Santa FE,191942 miles,1,Jeep,2015,2 liters,Green,Automatic,Diesel,2,2,1346
+25401391,1,NISSAN,Sentra,23420 miles,1,Sedan,2013,1.4 liters,Silver,Automatic,Petrol,3,2,15540
+25401271,1,FORD,Explorer,79517 miles,1,Sedan,2014,3.5 litres,Red,Automatic,Petrol,3,1,11900
+25040011,2,FORD,Focus se,54432 miles,2,Hatchback,2019,2 liters,White,Automatic,Petrol,2,2,11195
+25122751,1,HONDA,Elysion,113000 miles,2,Minivan,2011,2.2 liters,White,Automatic,Petrol,4,2,17075
+25712151,1,MERCEDES-BENZ,E 300,50930 miles,2,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,11130
+2569157,1,MERCEDES-BENZ,E 350 AMG Pack,15600 miles,1,Sedan,2019,3.5 litres,White,Tiptronic,Petrol,1,1,17950
+25401511,1,TOYOTA,Aqua,49000 miles,0,Hatchback,2019,1.5 litres,Silver,Automatic,Petrol,1,2,14150
+2540641,1,OPEL,Astra G,29600 miles,3,Hatchback,2001,1.7 litres litres,Silver,Manual,Diesel,0,2,5572
+25793211,1,NISSAN,LAFESTA,0 miles,2,Minivan,2005,2 liters,Silver,Automatic,Petrol,1,2,7957
+25409194,2,HONDA,FIT,37443 miles,1,Hatchback,2015,1.3 litres,Silver,Automatic,Petrol,2,2,1229
+25403240,2,HYUNDAI,Sonata,312414 miles,0,Sedan,2013,2 liters,Silver,Automatic,CNG,2,2,1192
+25733094,3,HYUNDAI,Sonata,341135 miles,3,Sedan,2011,2 liters,Orange,Automatic,CNG,2,2,769
+25742474,2,TOYOTA,Prius,32000 miles,1,Hatchback,2004,1.5 litres,Green,Automatic,Petrol,4,2,4921
+25407012,1,TOYOTA,Avalon,133011 miles,1,Sedan,2013,2.5 liters,Green,Automatic,Diesel,3,2,3712
+2576143,1,LEXUS,GX 270,0 miles,0,Jeep,2004,2 liters.7,White,Automatic,Petrol,0,4,22014
+25141430,2,FORD,Fusion,20960 miles,2,Sedan,2016,2.5 liters,White,Automatic,Diesel,6,2,32524
+25749150,2,BMW,324,62000 miles,2,Sedan,2013,2 liters,Red,Tiptronic,Petrol,3,2,32024
+25409709,3,FORD,Fusion,27746 miles,0,Sedan,2011,2.5 liters,Silver,Automatic,Petrol,3,2,37024
+25772232,3,VAZ,2699,60000 miles,1,Sedan,1997,1.5 litres,Brown,Manual,Petrol,0,2,3300.5
+25793574,1,LEXUS,RX 250 Diesel,34250 miles,2,Jeep,2016,3.5 litres,Matt Black,Tiptronic,Diesel,3,2,9295
+2574967,1,MERCEDES-BENZ,S 60,172400 miles,1,Sedan,2003,3.5 litres,Matt Black,Tiptronic,Petrol,3,3,9495
+25771549,2,LEXUS,GX 270,179902 miles,3,Jeep,2007,2 liters.7,Silver,Tiptronic,CNG,4,4,11450
+25779119,1,VAZ,231 (Niva) 2313,999999 miles,1,Jeep,1999,1.7 litres litres,White,Manual,Petrol,0,2,3170
+25122159,2,TOYOTA,Camry,179341 miles,2,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,15020
+25729570,2,HYUNDAI,Elantra,13000 miles,2,Sedan,2017,1.1 litres,White,Automatic,Petrol,2,2,1556
+25402279,1,JEEP,Compass,113214 miles,1,Jeep,2016,2.2 liters,Silver,Automatic,Petrol,2,2,14150
+25155513,2,TOYOTA,Prius,72434 miles,2,Hatchback,2013,1.4 liters,White,Automatic,Diesel,3,2,14120
+25711519,2,MERCEDES-BENZ,E 350,314245 miles,3,Sedan,2019,3.5 litres,Matt Black,Automatic,Diesel,3,1,5114
+25712140,3,MERCEDES-BENZ,E 300,21402 miles,1,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,7053
+22294917,1,MERCEDES-BENZ,C 250,92000 miles,0,Sedan,2009,2.5 liters,Silver,Tiptronic,Petrol,4,2,763
+25749730,2,BMW,324,22600 miles,1,Sedan,2005,3 litres,Matt Black,Tiptronic,Petrol,6,1,731
+25757325,1,LEXUS,GX 26,19914 miles,1,Jeep,2017,2 liters.1,White,Automatic,Petrol,0,4,7775
+25722541,1,MERCEDES-BENZ,Sprinter,132097 miles,2,Microbus,2002,2.2 liters,White,Automatic,Diesel,0,2,996
+25770023,2,TOYOTA,Highlander,220550 miles,1,Jeep,2009,3 litres.3 litres,Navy Blue,Automatic,Diesel,3,1,9233
+25797342,1,CHEVROLET,Impala,0 miles,0,Sedan,2013,3 litres.1,Green,Automatic,Petrol,3,1,1359
+2524439,1,TOYOTA,Camry SE,6560 miles,1,Sedan,2013,2.5 liters,Green,Tiptronic,Petrol,4,2,7213
+2540312,1,NISSAN,Rogue,113000 miles,0,Jeep,2019,2.5 liters,Green,Automatic,Petrol,1,2,6194
+25729535,1,TOYOTA,Highlander,21560 miles,0,Jeep,2013,3.5 litres,Silver,Automatic,Diesel,2,1,4013
+25401552,1,HONDA,Insight,134000 miles,1,Hatchback,2011,1.3 litres,Matt Black,Automatic,Diesel,0,2,11192
+2511406,1,TOYOTA,Prius,14300 miles,0,Hatchback,2009,1.7 litres litres,Silver,Automatic,Diesel,1,2,5324
+25117757,2,TOYOTA,Camry,62397 miles,1,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,1334
+25793141,2,HONDA,Cr-v,270000 miles,0,Sedan,2000,2 liters,Matt Black,Automatic,LPG,5,2,1244
+25409025,3,CHEVROLET,Captiva,135300 miles,3,Jeep,2013,2 liters,Green,Automatic,Diesel,2,2,1914
+25714970,2,TOYOTA,Prius,33976 miles,1,Jeep,2013,1.4 liters,White,Automatic,Diesel,3,2,7494
+2543027,1,CHEVROLET,Captiva,195947 miles,1,Jeep,2013,2.2 liters,Navy Blue,Automatic,Petrol,3,2,4774
+25730252,1,SSANGYONG,REXTON,75339 miles,2,Jeep,2019,2 liters,Matt Black,Automatic,Diesel,2,2,1934
+25153421,2,LEXUS,RX 250,222731 miles,1,Jeep,2004,3.5 litres,Matt Black,Automatic,Diesel,3,1,7194
+22994011,2,TOYOTA,Yaris IA,25244 miles,0,Sedan,2017,1.5 litres,Matt Black,Automatic,Petrol,1,2,7494
+25407549,3,FORD,Escape,111111 miles,2,Jeep,2004,2 liters.3 litres,Silver,Automatic,Diesel,7,2,7744
+22202149,3,TOYOTA,Prius,292000 miles,0,Hatchback,2005,1.5 litres,Silver,Automatic,Petrol,1,2,7734
+25791171,1,SUZUKI,Vitara GL+,0 miles,2,Jeep,2012,1.5 litres,Yellow,Automatic,Petrol,0,2,4354
+2574395,1,DODGE,Caliber,11600 miles,1,Jeep,2011,2 liters,Silver,Both,Petrol,2,2,9254
+25797222,2,NISSAN,Altima,294235 miles,1,Sedan,2019,2.5 liters,Green,Automatic,Petrol,3,2,4054
+25122117,1,HONDA,FIT,12000 miles,1,Hatchback,2019,1.3 litres,White,Tiptronic,Petrol,1,2,4234
+25730325,2,SSANGYONG,Actyon,95000 miles,1,Jeep,2011,1.1 litres,Navy Blue,Automatic,Diesel,2,2,9294
+25121341,2,TOYOTA,Camry,37515 miles,2,Sedan,2014,2.5 liters,Matt Black,Automatic,Diesel,3,2,9534
+23129235,1,OPEL,Astra,220000 miles,2,Goods wagon,2011,2 liters,Matt Black,Manual,Diesel,0,2,4229
+25754944,2,HYUNDAI,Sonata,19200 miles,2,Sedan,2019,2.2 liters,Carnelian red,Tiptronic,Diesel,4,2,9139
+25409111,2,CHEVROLET,Captiva,1243 miles,1,Jeep,2011,2 liters,Green,Automatic,Diesel,2,2,9949
+25404222,3,MERCEDES-BENZ,GLS 250,92000 miles,0,Jeep,2014,3 litres,Silver,Tiptronic,Petrol,3,1,11199
+25097130,1,OPEL,Zafira,220000 miles,3,Minivan,2005,1.1 litres,Silver,Manual,LPG,6,2,11529
+25742072,2,MERCEDES-BENZ,E 200,11111 miles,2,Sedan,1991,2 liters,Green,Manual,LPG,2,2,17119
+2574996,1,KIA,Optima,5325 miles,1,Sedan,2011,2 liters,Matt Black,Automatic,Petrol,2,2,4924
+25021294,1,MITSUBISHI,Eclipse SE,2212 miles,0,Jeep,2014,3 litres,White,Automatic,Petrol,6,2,6194
+25133450,2,BMW,X5,19113 miles,3,Jeep,2015,3 litres,Matt Black,Automatic,Diesel,0,1,9944
+25719441,1,MERCEDES-BENZ,E 350,77205 miles,1,Sedan,2011,3.5 litres,Green,Automatic,Diesel,3,1,6494
+25121212,1,LEXUS,GX 26,150909 miles,1,Jeep,2019,2 liters.1,Matt Black,Automatic,Petrol,0,4,1324
+2572324,1,HONDA,FIT,0 miles,0,Hatchback,2003,1.5 litres,White,Automatic,Petrol,2,2,11554
+25403553,1,HYUNDAI,Sonata,47221 miles,2,Sedan,2016,2 liters,Matt Black,Automatic,Petrol,2,2,15994
+25402177,1,HYUNDAI,H1,1332 miles,2,Minivan,2013,3 litres,Silver,Automatic,Diesel,2,2,15190
+2574670,1,NISSAN,Rogue,142000 miles,1,Jeep,2011,2.5 liters,Purple,Automatic,Petrol,3,2,15750
+25714922,2,KIA,Avella,22623 miles,2,Sedan,2016,2 liters,Green,Automatic,Petrol,3,2,7775
+25121312,2,MERCEDES-BENZ,ML 350,0 miles,1,Jeep,2011,3 litres,Matt Black,Automatic,Diesel,3,1,7975
+25772025,3,HONDA,Civic,32000 miles,3,Sedan,2019,1.5 litres,Silver,Automatic,Diesel,1,2,7995
+25291317,2,NISSAN,Juke,202400 miles,1,Jeep,2011,1.5 litres,Red,Automatic,Petrol,0,1,4195
+25793030,1,OPEL,Combo,0 miles,2,Goods wagon,1994,2 liters,White,Manual,Diesel,1,2,4295
+25712741,1,MERCEDES-BENZ,GLA 250,22277 miles,2,Jeep,2017,2 liters,Navy Blue,Automatic,Petrol,0,2,9295
+22179122,2,TOYOTA,Prius V,43000 miles,1,Universal,2019,1.4 liters,Green,Automatic,Diesel,3,2,9995
+25733749,2,AUDI,A1,225000 miles,2,Universal,2007,2 liters,Matt Black,Automatic,Diesel,4,1,11595
+2577677,3,FORD,Fusion,115000 miles,3,Sedan,2013,2 liters,Red,Tiptronic,Petrol,6,2,9940
+25775215,1,TOYOTA,Prius,43000 miles,1,Hatchback,2015,1.4 liters,White,Both,Plug-in Diesel,7,2,13295
+25727190,1,SSANGYONG,Korando,132257 miles,0,Jeep,2019,2 liters,Matt Black,Automatic,Diesel,2,2,13425
+25732040,2,HYUNDAI,Santa FE,3200 miles,1,Jeep,2020,2 liters,White,Automatic,Diesel,2,2,3290
+25237455,1,HONDA,FIT,13000 miles,1,Hatchback,2011,1.3 litres,Silver,Automatic,Petrol,2,2,3920
+25413207,2,FORD,Mondeo,600 miles,2,Sedan,1992,1.1 litres,Beige,Manual,Petrol,2,2,13215
+25409715,2,KIA,SOUL,3490 miles,1,Sedan,2012,2 liters,Matt Black,Automatic,Petrol,3,2,15945
+25157321,1,TOYOTA,Corolla YARIS IA,23000 miles,0,Sedan,2015,1.5 litres,Matt Black,Automatic,Petrol,5,2,11515
+2546525,2,CHEVROLET,Orlando,117502 miles,1,Jeep,2013,2 liters,White,Automatic,Diesel,2,2,14220
+2512923,2,TOYOTA,Camry,190529 miles,0,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,14950
+25752421,3,ACURA,MDX,35121 miles,0,Jeep,2013,3 litres.7,Navy Blue,Automatic,Petrol,3,1,11425
+25403951,1,HYUNDAI,Tucson,112000 miles,1,Jeep,2016,2 liters,Silver,Automatic,Diesel,2,2,19025
+25122224,2,TOYOTA,Camry,69794 miles,0,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,2345
+25522279,1,MERCEDES-BENZ,E 350,145000 miles,1,Sedan,2019,2 liters,Matt Black,Automatic,Diesel,3,1,22270
+25714177,1,LEXUS,CT 200h,222217 miles,0,Hatchback,2011,1.4 liters,Silver,Automatic,Diesel,0,2,22125
+25732552,2,HYUNDAI,Santa FE,130224 miles,3,Jeep,2011,2 liters,Silver,Automatic,Diesel,2,2,13295
+25401329,1,VOLKSWAGEN,Passat,19360 miles,1,Sedan,2019,2.5 liters,Carnelian red,Tiptronic,Petrol,3,5,11500
+25413007,1,DODGE,RAM,317053 miles,1,Pickup,2013,1.7 litres litres,White,Automatic,Diesel,3,1,11500
+2553591,1,HYUNDAI,Santa FE,200000 miles,2,Jeep,2019,2 liters,Matt Black,Tiptronic,Petrol,4,2,13950
+25575113,1,TATA,Indigo,95000 miles,1,Sedan,2016,1.2 liters,Navy Blue,Manual,Petrol,1,2,17250
+25402477,1,HYUNDAI,Santa FE,70302 miles,0,Jeep,2019,2.2 liters,Silver,Automatic,Diesel,2,2,15250
+25404292,1,MAZDA,111,240134 miles,2,Sedan,2019,2.5 liters,Green,Automatic,Petrol,3,2,1776
+25151227,2,TOYOTA,Prius,373132 miles,0,Hatchback,2019,1.4 liters,White,Automatic,Diesel,3,2,14920
+2577767,2,MERCEDES-BENZ,E 320 CDI,36000 miles,2,Sedan,2003,2.5 liters,Silver,Tiptronic,Diesel,4,1,23475
+25719522,3,MERCEDES-BENZ,E 300,35472 miles,1,Sedan,2017,2 liters,Matt Black,Automatic,Petrol,3,2,17459.117
+25114075,2,MERCEDES-BENZ,E 350,220947 miles,1,Sedan,2019,3.5 litres,Matt Black,Automatic,Diesel,3,1,11230
+25111952,1,LEXUS,RX 200,222129 miles,1,Jeep,2004,3 litres.3 litres,Silver,Automatic,Diesel,3,1,11925
+25192931,1,TOYOTA,Avalon,33000 miles,1,Sedan,2013,2.5 liters,Green,Tiptronic,Diesel,3,2,20970
+25772247,2,TOYOTA,Prius,21600 miles,2,Hatchback,2019,1.4 liters,White,Automatic,Diesel,4,2,2165
+22721591,2,BMW,X5 350d,250000 miles,2,Jeep,2019,2 liters,Green,Tiptronic,Diesel,3,1,22515
+25733225,3,HYUNDAI,Sonata,520433 miles,2,Sedan,2015,2 liters,Orange,Automatic,CNG,2,2,3076
+25794072,3,HYUNDAI,Elantra,16000 miles,1,Sedan,2016,1.1 litres,White,Automatic,Petrol,2,2,21315
+25713215,1,MAZDA,1300,3600 miles,0,Jeep,2011,2 liters,White,Automatic,Petrol,3,2,31440
+2540359,1,CHEVROLET,Malibu,0 miles,3,Sedan,2011,1.5 litres,White,Automatic,Petrol,3,3,5151
+25747044,2,SUBARU,Forester 2.0XT (TURBO),13000 miles,2,Jeep,2015,2 liters,Silver,Automatic,Petrol,6,2,1295
+25117731,1,MERCEDES-BENZ,E 350,32017 miles,1,Sedan,2011,3.5 litres,White,Automatic,Diesel,3,1,1575
+25124191,2,HYUNDAI,Sonata,93411 miles,0,Sedan,2019,2.2 liters,Matt Black,Automatic,Diesel,0,2,5572
+25715219,2,TOYOTA,Tundra,252405 miles,3,Jeep,2011,2 liters.1,White,Automatic,Petrol,3,4,1377
+25759141,1,FORD,Focus,154000 miles,1,Hatchback,2019,2 liters,Silver,Automatic,Petrol,1,1,7957
+25722231,2,MINI,Countryman One,224000 miles,1,Hatchback,2011,1.1 litres,Green,Manual,Petrol,3,2,1229
+25413492,2,MERCEDES-BENZ,E 350,3325 miles,0,Sedan,2011,3.5 litres,Silver,Automatic,Petrol,3,1,1192
+25713429,3,HYUNDAI,Elantra,27222 miles,2,Sedan,2011,1.4 liters,Matt Black,Automatic,Petrol,3,2,769
+25712231,1,CHEVROLET,Volt,134291 miles,2,Hatchback,2013,1.2 liters,Matt Black,Automatic,Diesel,0,2,4554
+2207513,2,LAND ROVER,Land Rover Sport,37000 miles,0,Jeep,2019,2 liters,Matt Black,Tiptronic,Diesel,3,1,4921
+25797425,1,HYUNDAI,H1,25233 miles,1,Minivan,2013,2.5 liters,Yellow,Automatic,Diesel,2,2,3912
+32413430,1,JEEP,Grand Cherokee OVERLAND,115304 miles,2,Jeep,2013,2 liters,Matt Black,Tiptronic,Diesel,4,1,1279
+25713534,2,FORD,Escape,329244 miles,1,Jeep,2004,0.2 liters,Navy Blue,Automatic,Diesel,0,2,1455
+2579233,1,KIA,Optima,24323 miles,3,Sedan,2011,2 liters,White,Automatic,Petrol,2,2,5399
+25712217,1,MERCEDES-BENZ,E 350,32472 miles,1,Sedan,2004,3.5 litres,Matt Black,Automatic,Diesel,3,1,1529
+25513224,1,TOYOTA,Prius,112400 miles,2,Hatchback,2009,1.4 liters,White,Automatic,Petrol,6,2,739
+25404212,1,TOYOTA,Camry,220162 miles,2,Sedan,2019,2.5 liters,Navy Blue,Automatic,Petrol,3,2,7295
+25717752,1,TOYOTA,Highlander,22692 miles,1,Sedan,2004,3 litres.3 litres,White,Automatic,Diesel,3,1,7295
+25413143,1,BMW,324,154792 miles,2,Sedan,2013,2 liters,White,Automatic,Petrol,3,2,7495
+2244652,2,MERCEDES-BENZ,GLE 23 AMG,1160 miles,3,Jeep,2017,2 liters,Matt Black,Tiptronic,Petrol,3,1,9095
+25771524,2,MERCEDES-BENZ,C 140,229000 miles,1,Sedan,1999,1.4 liters,Navy Blue,Manual,Petrol,2,2,4425
+25195024,3,MERCEDES-BENZ,ML 350 350,322400 miles,0,Jeep,2003,3.5 litres,Silver,Tiptronic,LPG,4,4,6295
+2546331,2,CHEVROLET,Malibu,6936 miles,1,Sedan,2013,2 liters,Matt Black,Automatic,Diesel,2,2,3925
+25772794,1,TOYOTA,Corolla,24343 miles,1,Sedan,2011,1.4 liters,Silver,Automatic,Petrol,3,2,6325
+2577304,1,MERCEDES-BENZ,E 350,6322 miles,2,Sedan,2013,5.5 litres,Green,Automatic,Petrol,3,4,1745
+25415311,2,FORD,Transit,33000 miles,1,Microbus,1991,2.5 liters,White,Manual,Diesel,2,2,4911.5
+25409215,2,FORD,Taurus,54034 miles,0,Sedan,2013,2 liters,Matt Black,Automatic,Petrol,2,2,4911.5
+25400527,3,NISSAN,Tiida,111111 miles,1,Hatchback,2005,1.5 litres,Silver,Automatic,Petrol,2,2,1624
+25749191,3,TOYOTA,Prius,243152 miles,0,Hatchback,2001,1.5 litres,Matt Black,Automatic,Petrol,0,1,32250
+2513972,1,SUBARU,Outback,99000 miles,0,Universal,2016,3 litres.1,Navy Blue,Automatic,Petrol,4,1,35550
+25793232,1,NISSAN,Tiida,3600 miles,1,Hatchback,2005,3 litres,Matt Black,Automatic,Petrol,2,2,3600
+25721234,2,MINI,Cooper,62500 miles,0,Hatchback,2003,1.1 litres,Green,Tiptronic,Petrol,1,2,5195
+25151711,1,HYUNDAI,Sonata,135730 miles,1,Sedan,2015,2.2 liters,Silver,Automatic,Diesel,0,2,695
+25793120,2,OPEL,Astra,0 miles,0,Hatchback,1991,1.1 litres,Navy Blue,Manual,Petrol,2,2,1795
+25741423,2,MAZDA,CX-5,9600 miles,3,Jeep,2013,2 liters,Matt Black,Tiptronic,Petrol,3,2,1195
+25754342,1,MERCEDES-BENZ,C 250,9273 miles,1,Sedan,2013,1.4 liters,Matt Black,Automatic,Petrol,0,2,7395
+25402331,2,HYUNDAI,Tucson,154000 miles,1,Jeep,2016,2 liters,Green,Automatic,Diesel,2,2,6925
+2573341,2,HYUNDAI,H1,22942 miles,2,Minivan,2011,2.5 liters,White,Automatic,Diesel,2,2,11425
+25402079,3,HYUNDAI,Tucson,20117 miles,1,Jeep,2011,1.7 litres litres,White,Automatic,Diesel,2,2,13125
+21153154,1,TOYOTA,Prius V,67000 miles,0,Hatchback,2013,1.4 liters,White,Automatic,Diesel,0,2,15125
+25409727,2,HONDA,FIT,13000 miles,2,Hatchback,2014,1.5 litres,Green,Automatic,Petrol,2,2,4425
+2513301,1,TOYOTA,Prius,17000 miles,0,Hatchback,2004,1.5 litres,Sky Navy Blue,Automatic,Diesel,2,2,4295
+25715375,1,TOYOTA,Tacoma,215554 miles,2,Jeep,2013,2 liters.7,White,Automatic,Petrol,3,2,6595
+23441197,2,MERCEDES-BENZ,CLS 350,13600 miles,1,Coupe,2011,3.5 litres,Matt Black,Tiptronic,Petrol,3,1,6225
+25725111,1,SSANGYONG,Actyon,47131 miles,1,Jeep,2011,2 liters,Matt Black,Automatic,Diesel,2,2,6795
+25713007,1,AUDI,A7,191373 miles,1,Hatchback,2013,3 litres,Green,Automatic,Petrol,0,1,1325
+25749950,1,KIA,Sorento,20025 miles,1,Jeep,2011,2.2 liters,Matt Black,Automatic,Diesel,2,2,14240
+25121153,1,MERCEDES-BENZ,E 350,273141 miles,2,Sedan,2011,3 litres,White,Automatic,Diesel,3,1,14322
+25411375,1,BMW,X5,132574 miles,2,Jeep,2013,3 litres,Brown,Automatic,Petrol,3,1,25552
+2516402,1,HYUNDAI,Sonata,0 miles,2,Sedan,2019,2.2 liters,Red,Automatic,Diesel,0,2,24224
+25409322,2,TOYOTA,Aqua,44714 miles,1,Hatchback,2013,1.5 litres,Navy Blue,Automatic,Petrol,2,2,24171
+25401113,2,NISSAN,Sentra,72170 miles,0,Sedan,2015,1.4 liters,Matt Black,Automatic,Petrol,3,2,3160
+2576323,3,SUBARU,XV,13672 miles,3,Jeep,2013,2 liters,Red,Automatic,Petrol,0,2,32142
+25757132,2,NISSAN,Pathfinder,13013 miles,2,Jeep,2011,3.5 litres,Matt Black,Automatic,Petrol,3,1,35051
+25151121,1,TOYOTA,Prius,92020 miles,1,Hatchback,2015,1.4 liters,Silver,Automatic,Diesel,3,2,2096
+22292222,1,BMW,X5,60000 miles,0,Jeep,2004,3 litres,White,Tiptronic,Petrol,4,1,25200
+25413732,2,BMW,X5,220792 miles,3,Jeep,2019,3 litres,Matt Black,Automatic,Diesel,0,1,11503
+2272446,2,FORD,Transit,1600 miles,1,Microbus,2007,2.2 liters,White,Manual,Diesel,2,2,5349
+25272347,3,LAND ROVER,Range Rover,67000 miles,1,Jeep,2013,3 litres,Matt Black,Tiptronic,Diesel,11,4,1149
+25415777,3,TOYOTA,Vitz,150000 miles,0,Hatchback,2001,1.5 litres,Beige,Automatic,Petrol,3,2,1119
+25550725,1,HONDA,FIT,6000 miles,2,Hatchback,2011,1.3 litres,Navy Blue,Automatic,Diesel,2,2,7149
+2546023,1,TOYOTA,Aqua,30000 miles,2,Hatchback,2013,1.5 litres,Silver,Automatic,Diesel,2,2,9959
+2543411,2,TOYOTA,RAV 2,43001 miles,1,Jeep,2013,2.5 liters,Navy Blue,Automatic,Petrol,3,2,4299
+25235711,1,MERCEDES-BENZ,CLA 250,25500 miles,2,Sedan,2013,2 liters,White,Automatic,Petrol,6,2,3129
+25770534,2,TOYOTA,Prius,275200 miles,1,Hatchback,2004,1.5 litres,Navy Blue,Both,Diesel,4,2,3419
+25744704,2,OPEL,Astra H,230732 miles,3,Goods wagon,2007,2 liters,Silver,Manual,Diesel,2,2,3249
+25117271,1,FIAT,500 Abarth,70000 miles,1,Coupe,2013,1.5 litres,Matt Black,Manual,Petrol,3,2,1949
+2576242,2,AUDI,Q7,212013 miles,2,Jeep,2015,3 litres,Matt Black,Automatic,Petrol,0,1,4149
+25712219,2,MITSUBISHI,Colt Lancer,170074 miles,2,Sedan,2011,2 liters,Matt Black,Automatic,Petrol,3,2,9279
+2573063,3,INFINITI,Q50,52379 miles,1,Sedan,2015,3.5 litres,Matt Black,Automatic,Diesel,3,1,9279
+2540359,1,HYUNDAI,Accent,32012 miles,2,Sedan,2019,1.1 litres,Navy Blue,Automatic,Diesel,2,2,5299
+23232349,2,TOYOTA,VOXY,600 miles,3,Minivan,2003,2 liters,Silver,Automatic,Petrol,2,2,7099
+25409139,1,HONDA,FIT,153341 miles,1,Hatchback,2013,1.5 litres,Green,Automatic,Petrol,2,2,1129
+25715143,1,TOYOTA,Camry,94441 miles,0,Sedan,2013,2.5 liters,White,Automatic,Petrol,0,2,1429
+25151921,2,FORD,Fusion,60727 miles,1,Sedan,2015,2 liters,Green,Automatic,Diesel,0,2,7329
+2541692,1,HYUNDAI,Elantra,93123 miles,1,Sedan,2011,1.4 liters,Matt Black,Automatic,Petrol,3,2,7299
+25714213,1,MERCEDES-BENZ,GLE 350,29299 miles,2,Jeep,2011,3 litres,Silver,Automatic,Petrol,0,1,7799
+25413121,1,MERCEDES-BENZ,E 350,17321 miles,1,Sedan,2019,3 litres,Matt Black,Automatic,Diesel,0,1,7299
+25403442,1,HYUNDAI,Tucson,3756 miles,0,Jeep,2011,2 liters,Green,Automatic,Diesel,2,2,7999
+25797272,1,HYUNDAI,I30,63000 miles,1,Hatchback,2016,1.1 litres,Green,Automatic,Petrol,2,2,4229
+25747019,1,FORD,Fusion,79000 miles,0,Sedan,2011,2.5 liters,Navy Blue,Automatic,Petrol,6,2,4929
+25797973,2,HYUNDAI,Elantra,77024 miles,0,Sedan,2011,1.1 litres,White,Automatic,Petrol,2,2,9529
+25411222,2,HYUNDAI,Sonata,192229 miles,1,Sedan,2011,2.2 liters,White,Automatic,Petrol,3,2,13299
+25120970,3,BMW,X5,332223 miles,0,Sedan,2011,3 litres,Matt Black,Automatic,Diesel,0,1,3399
+25409220,2,CHEVROLET,Captiva,135000 miles,1,Jeep,2011,2.2 liters,Silver,Automatic,Diesel,2,2,13299
+25771477,1,HYUNDAI,Elantra,191400 miles,0,Sedan,2019,1.4 liters,Silver,Tiptronic,Petrol,6,2,17199
+25125920,1,TOYOTA,Camry,69794 miles,3,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,19199
+22004079,2,TOYOTA,Aqua,11600 miles,1,Sedan,2013,1.5 litres,Red,Automatic,Diesel,5,2,14399
+25771519,2,CHRYSLER,Town and Country,13314 miles,1,Sedan,2013,3 litres.1,Green,Automatic,Petrol,3,1,11900
+25757299,3,LEXUS,GX 270,0 miles,2,Jeep,2004,2 liters.7,White,Automatic,Petrol,0,4,13200
+25771394,3,MERCEDES-BENZ,ML 270,240000 miles,1,Jeep,2003,2.5 liters,Silver,Tiptronic,Diesel,4,5,3220
+25745532,1,HYUNDAI,Galloper,33551 miles,0,Jeep,2001,2.5 liters,Green,Manual,Diesel,2,2,1346
+25125929,1,BMW,X5,272094 miles,2,Jeep,2019,3 litres,White,Automatic,Diesel,0,1,15540
+25770047,2,MERCEDES-BENZ,E 350,69139 miles,0,Sedan,2009,3.5 litres,Matt Black,Automatic,Diesel,3,1,11900
+25771323,1,NISSAN,Murano,6432 miles,2,Sedan,2017,3.5 litres,White,Automatic,Petrol,3,1,11195
+25792721,2,KIA,Sportage,152211 miles,1,Jeep,2019,2.2 liters,White,Automatic,Petrol,3,2,17075
+22422412,2,MERCEDES-BENZ,Vito,200000 miles,1,Minivan,2005,2.2 liters,White,Manual,Diesel,3,2,11130
+2577605,1,CHRYSLER,200,64400 miles,1,Sedan,2015,2.2 liters,White,Automatic,Petrol,4,2,17950
+2013219,2,MERCEDES-BENZ,ML 320,11960 miles,1,Jeep,2009,3 litres,Matt Black,Tiptronic,Diesel,4,1,14150
+25124732,2,TOYOTA,Camry,179341 miles,2,Sedan,2013,2.5 liters,Matt Black,Automatic,Diesel,3,2,5572
+257201317,3,CHEVROLET,Cruze,73000 miles,2,Sedan,2015,1.2 liters,White,Automatic,Petrol,2,2,7957
+25145170,1,NISSAN,Teana,112952 miles,2,Sedan,2007,2 liters.3 litres,Silver,Automatic,Petrol,1,1,1229
+25755779,2,MERCEDES-BENZ,E 320,16000 miles,1,Sedan,2003,3 litres.2 liters,White,Automatic,Petrol,3,1,1192
+25729991,1,SSANGYONG,Actyon,51400 miles,0,Jeep,2017,1.1 litres,Navy Blue,Automatic,Petrol,2,2,769
+25402112,1,HYUNDAI,Santa FE,55290 miles,3,Jeep,2012,2 liters,White,Automatic,Diesel,2,2,4921
+2543449,2,TOYOTA,RAV 2,45222 miles,2,Jeep,2017,2.5 liters,Silver,Automatic,Petrol,3,2,3712
+25747274,1,HYUNDAI,Elantra,9600 miles,1,Sedan,2013,1.1 litres,Navy Blue,Tiptronic,Petrol,0,2,22014
+25729743,1,SSANGYONG,Korando,23720 miles,0,Universal,2015,2 liters,White,Automatic,Diesel,2,2,32524
+25402149,1,MAZDA,Tribute,14600 miles,3,Jeep,2002,3 litres,Silver,Automatic,Petrol,0,1,32024
+22952117,1,LAND ROVER,Range Rover Velar,4200 miles,1,Jeep,2012,2 liters,Matt Black,Tiptronic,Petrol,3,2,37024
+25403311,1,HYUNDAI,Sonata,32500 miles,1,Sedan,2016,2 liters,White,Automatic,Petrol,2,2,3300.5
+25121240,1,LEXUS,GX 26,62907 miles,0,Jeep,2015,2 liters.1,Matt Black,Automatic,Petrol,0,4,9295
+25151551,2,TOYOTA,Prius,23556 miles,2,Hatchback,2019,1.4 liters,White,Automatic,Diesel,3,2,9495
+25407295,2,MERCEDES-BENZ,GLK 350,114112 miles,2,Jeep,2013,3.5 litres,Matt Black,Automatic,Petrol,3,1,11450
+25742253,3,MAZDA,MPV,170000 miles,0,Minivan,2001,2.5 liters,White,Automatic,Petrol,4,1,3170
+25792521,2,MERCEDES-BENZ,220,14330 miles,1,Sedan,2001,2.2 liters,Navy Blue,Tiptronic,Petrol,4,1,15020
+25719442,1,MERCEDES-BENZ,E 350,273141 miles,2,Sedan,2011,3 litres,White,Automatic,Diesel,3,1,1556
+25754745,1,BMW,X5,130000 miles,1,Jeep,2013,3 litres,Carnelian red,Tiptronic,Petrol,6,1,14150
+25409151,2,CHEVROLET,Cruze,60000 miles,3,Sedan,2019,1.4 liters,White,Automatic,Petrol,2,2,14120
+2546575,2,CHEVROLET,Orlando,199325 miles,1,Jeep,2019,2 liters,Green,Automatic,Diesel,2,2,5114
+2579303,3,HYUNDAI,Elantra,114000 miles,2,Sedan,2011,1.4 liters,Silver,Tiptronic,Petrol,3,2,7053
+25409221,3,HONDA,FIT,62200 miles,2,Hatchback,2013,1.3 litres,White,Automatic,Petrol,2,2,763
+2571531,1,FIAT,500,520130 miles,1,Sedan,2011,1.2 liters,Red,Automatic,Petrol,3,2,731
+25791492,1,HONDA,Step Wagon,16000 miles,2,Minivan,2016,2 liters,Matt Black,Automatic,Petrol,2,2,7775
+25770504,2,MERCEDES-BENZ,E 55,170000 miles,3,Sedan,2000,5.5 litres,Silver,Tiptronic,Petrol,4,4,996
+254664,1,HONDA,Civic,32412 miles,1,Sedan,2011,1.5 litres,Green,Automatic,Petrol,2,2,9233
+25727215,2,SSANGYONG,Korando,411142 miles,0,Jeep,2019,2 liters,Silver,Automatic,Diesel,2,2,1359
+25134729,2,NISSAN,Juke,4713 miles,1,Jeep,2015,1.1 litres,Matt Black,Automatic,Petrol,0,2,7213
+2543717,1,VOLKSWAGEN,Passat,142200 miles,1,Sedan,2011,1.5 litres,Matt Black,Tiptronic,Petrol,4,2,6194
+23923111,2,VOLKSWAGEN,Passat,114000 miles,2,Sedan,2013,1.4 liters,Silver,Automatic,Petrol,4,2,4013
+2579306,2,TOYOTA,Prius C,16000 miles,1,Hatchback,2019,1.5 litres,Matt Black,Automatic,Diesel,4,2,11192
+2574961,3,TOYOTA,Camry,130274 miles,0,Sedan,2013,2.5 liters,White,Automatic,Diesel,3,2,5324
+25772331,1,BUICK,Enclave,30707 miles,1,Jeep,2015,3 litres.1,Matt Black,Automatic,Petrol,3,1,1334
+25751402,2,TOYOTA,RAV 2,31329 miles,0,Sedan,2014,2.5 liters,Matt Black,Automatic,Petrol,3,2,1244
+25717192,1,SUBARU,Forester,4731 miles,0,Jeep,2015,2.5 liters,Matt Black,Automatic,Petrol,0,2,1914
+2577261,1,MERCEDES-BENZ,CLK 200,300000 miles,1,Sedan,1999,2 liters,Silver,Manual,LPG,4,2,7494
+22120922,2,MAZDA,MPV,0 miles,0,Minivan,2003,2 liters.3 litres,Green,Automatic,Petrol,2,2,4774
+25729003,1,TOYOTA,Aqua,60000 miles,1,Hatchback,2013,1.5 litres,Silver,Both,Diesel,4,2,1934
+25402309,1,JEEP,Compass,17300 miles,0,Jeep,2013,2.2 liters,Green,Automatic,Petrol,2,2,7194
+2575694,1,TOYOTA,Camry,35000 miles,3,Sedan,2011,2.5 liters,Navy Blue,Tiptronic,Petrol,7,2,7494
+22477254,1,MERCEDES-BENZ,SLK 200,50200 miles,1,Coupe,2001,1.5 litres,Silver,Tiptronic,Petrol,4,2,7744
+25402292,1,JEEP,Grand Cherokee,170000 miles,1,Jeep,2019,3 litres,Matt Black,Automatic,Diesel,2,2,7734
+25771170,1,TOYOTA,RAV 2,6560 miles,2,Jeep,2011,2.5 liters,White,Automatic,Petrol,5,2,4354
+25502350,2,MERCEDES-BENZ,E 220,220700 miles,1,Sedan,2002,2.2 liters,Silver,Tiptronic,Diesel,4,2,9254
+25212347,2,HYUNDAI,Sonata Limited,34390 miles,0,Sedan,2019,2.2 liters,Matt Black,Automatic,Diesel,4,2,4054
+25719190,3,MERCEDES-BENZ,E 350,132130 miles,2,Sedan,2011,3.5 litres,Silver,Automatic,Diesel,3,1,4234
+25741953,2,OPEL,Astra,1111111 miles,0,Universal,2000,1.1 litres,Navy Blue,Manual,Petrol,2,2,9294
+25732470,1,HYUNDAI,Sonata,31223 miles,2,Sedan,2015,2 liters,Silver,Automatic,Petrol,2,2,9534
+25125134,1,TOYOTA,Camry,2320132 miles,1,Sedan,2013,2.5 liters,Silver,Automatic,Diesel,3,2,4229
+25727572,2,SSANGYONG,Korando,14140 miles,1,Pickup,2015,2 liters,Silver,Automatic,Diesel,2,2,9139
+25404751,2,HONDA,FIT,15321 miles,1,Hatchback,2015,1.5 litres,Matt Black,Automatic,Petrol,3,2,9949
+25715140,3,CHEVROLET,Volt,1333 miles,1,Hatchback,2013,1.2 liters,Silver,Automatic,Diesel,0,2,11199
+2573333,3,HYUNDAI,Sonata,322943 miles,2,Sedan,2011,2 liters,Silver,Automatic,CNG,2,2,11529
+25757341,1,VOLKSWAGEN,Passat,240000 miles,2,Sedan,2002,1.4 liters,Green,Tiptronic,Petrol,4,2,17119
+25791422,1,HYUNDAI,H1,90000 miles,2,Universal,2011,2.5 liters,Silver,Automatic,Diesel,2,2,4924

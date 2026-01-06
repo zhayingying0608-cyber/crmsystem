@@ -9,7 +9,7 @@ const { RangePicker } = DatePicker;
 
 const Analytics: React.FC = () => {
   const [loading, setLoading] = useState(true);
-  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [summaryData, setSummaryData] = useState<any>(null);
   const [behaviorData, setBehaviorData] = useState<any>(null);
   const [forecastData, setForecastData] = useState<any>(null);
   const [segmentationData, setSegmentationData] = useState<any>(null);
@@ -18,24 +18,48 @@ const Analytics: React.FC = () => {
   const [funnelData, setFunnelData] = useState<any>(null);
   const [dateRange, setDateRange] = useState<[dayjs.Dayjs, dayjs.Dayjs] | null>(null);
 
+  // 统一的空数据占位图渲染
+  const renderChart = (hasData: boolean, option: any, height = 400) => {
+    if (!hasData) {
+      return (
+        <div
+          style={{
+            height,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#999'
+          }}
+        >
+          暂无数据
+        </div>
+      );
+    }
+    return (
+      <ReactECharts
+        option={option}
+        style={{ height }}
+        notMerge
+        lazyUpdate
+      />
+    );
+  };
+
   useEffect(() => {
-    // 首次进入以及筛选时间变化时，默认加载仪表盘和客户行为分析数据
-    fetchDashboardData();
+    // 首次进入以及筛选时间变化时，默认加载分析数据
+    fetchSummaryData();
     fetchBehaviorData();
   }, [dateRange]);
 
-  const fetchDashboardData = async () => {
+  const fetchSummaryData = async () => {
     try {
-      const params: any = {};
-      if (dateRange) {
-        params.startDate = dateRange[0].toISOString();
-        params.endDate = dateRange[1].toISOString();
-      }
-      const response = await api.get('/analytics/dashboard', { params });
-      setDashboardData(response.data);
+      setLoading(true);
+      const response = await api.get('/analytics/summary');
+      setSummaryData(response.data);
+      setLoading(false);
     } catch (error: any) {
-      message.error('获取仪表盘数据失败');
-    } finally {
+      console.error('获取综合统计失败:', error);
+      message.error(`获取综合统计失败: ${error.response?.status === 404 ? '接口不存在' : error.message || '未知错误'}`);
       setLoading(false);
     }
   };
@@ -50,7 +74,10 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/customer-behavior', { params });
       setBehaviorData(response.data);
     } catch (error: any) {
-      message.error('获取客户行为分析失败');
+      console.error('获取客户行为分析失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取客户行为分析失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
@@ -59,7 +86,10 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/sales-forecast');
       setForecastData(response.data);
     } catch (error: any) {
-      message.error('获取销售预测失败');
+      console.error('获取销售预测失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取销售预测失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
@@ -68,7 +98,10 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/customer-segmentation');
       setSegmentationData(response.data);
     } catch (error: any) {
-      message.error('获取客户细分失败');
+      console.error('获取客户细分失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取客户细分失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
@@ -82,7 +115,10 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/sales-kpi', { params });
       setSalesKpiData(response.data);
     } catch (error: any) {
-      message.error('获取销售KPI失败');
+      console.error('获取销售KPI失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取销售KPI失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
@@ -96,7 +132,10 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/follow-up-stats', { params });
       setFollowUpData(response.data);
     } catch (error: any) {
-      message.error('获取跟进统计失败');
+      console.error('获取跟进统计失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取跟进统计失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
@@ -105,13 +144,16 @@ const Analytics: React.FC = () => {
       const response = await api.get('/analytics/sales-funnel');
       setFunnelData(response.data);
     } catch (error: any) {
-      message.error('获取销售漏斗数据失败');
+      console.error('获取销售漏斗数据失败:', error);
+      if (error.response?.status !== 404) {
+        message.error(`获取销售漏斗数据失败: ${error.message || '未知错误'}`);
+      }
     }
   };
 
   const handleRefresh = () => {
     setLoading(true);
-    fetchDashboardData();
+    fetchSummaryData();
     if (behaviorData) fetchBehaviorData();
     if (forecastData) fetchForecastData();
     if (segmentationData) fetchSegmentationData();
@@ -121,7 +163,157 @@ const Analytics: React.FC = () => {
     return <Spin size="large" style={{ display: 'block', textAlign: 'center', marginTop: 100 }} />;
   }
 
+  // 概览卡片
+  const overviewCards = [
+    { title: '订单数', value: summaryData?.ordersCount || 0 },
+    { title: '总销售额', value: `$${(summaryData?.total?.total || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}` },
+    { title: '平均订单额', value: `$${(summaryData?.total?.avg || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}` },
+    { title: '客户数', value: summaryData?.customers || 0 },
+    { title: '合同数', value: summaryData?.contracts || 0 },
+    { title: '销售机会', value: summaryData?.opportunities || 0 },
+    { title: '高里程车辆', value: summaryData?.highMileage || 0 },
+    { title: '新车', value: summaryData?.newVehicle || 0 }
+  ];
+
+  const priceRangeOption = {
+    title: { text: '价格范围分布', left: 'center' },
+    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        data: summaryData?.priceRange?.map((i: any) => ({ name: i._id || '未知', value: i.count })) || []
+      }
+    ]
+  };
+
+  // 数据可用性判断
+  const hasPriceRangeData = (summaryData?.priceRange?.length || 0) > 0;
+  const hasConditionData = (summaryData?.condition?.length || 0) > 0;
+  const hasManufacturerData = (summaryData?.topManufacturer?.length || 0) > 0;
+  const hasFuelTypeData = (summaryData?.fuelType?.length || 0) > 0;
+  const hasColorData = (summaryData?.color?.length || 0) > 0;
+  const hasTopModelsData = (summaryData?.topModels?.length || 0) > 0;
+  const hasYearDistributionData = (summaryData?.yearDistribution?.length || 0) > 0;
+
+  const conditionOption = {
+    title: { text: '车辆状况分布', left: 'center' },
+    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        data: summaryData?.condition?.map((i: any) => ({ name: i._id || '未知', value: i.count })) || []
+      }
+    ]
+  };
+
+  const manufacturerOption = {
+    title: { text: '制造商 Top5（按订单数）', left: 'center' },
+    tooltip: { trigger: 'axis' },
+    xAxis: {
+      type: 'category',
+      data: summaryData?.topManufacturer?.map((i: any) => i._id) || []
+    },
+    yAxis: [
+      { type: 'value', name: '订单数' },
+      { type: 'value', name: '销售额' }
+    ],
+    series: [
+      {
+        name: '订单数',
+        type: 'bar',
+        data: summaryData?.topManufacturer?.map((i: any) => i.count) || []
+      },
+      {
+        name: '销售额',
+        type: 'line',
+        yAxisIndex: 1,
+        data: summaryData?.topManufacturer?.map((i: any) => (i.amt || 0).toFixed(0)) || []
+      }
+    ]
+  };
+
+  const fuelTypeOption = {
+    title: { text: '燃料类型占比', left: 'center' },
+    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        data: summaryData?.fuelType?.map((i: any) => ({ name: i._id || '未知', value: i.count })) || []
+      }
+    ]
+  };
+
+  const colorOption = {
+    title: { text: '颜色分布', left: 'center' },
+    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        data: summaryData?.color?.map((i: any) => ({ name: i._id || '未知', value: i.count })) || []
+      }
+    ]
+  };
+
+  const topModelsOption = {
+    title: { text: '车型 Top10（按订单数）', left: 'center' },
+    tooltip: { trigger: 'axis' },
+    xAxis: {
+      type: 'category',
+      data: summaryData?.topModels?.map((i: any) => i.name) || [],
+      axisLabel: { rotate: 45, interval: 0 }
+    },
+    yAxis: [
+      { type: 'value', name: '订单数' },
+      { type: 'value', name: '销售额' }
+    ],
+    series: [
+      {
+        name: '订单数',
+        type: 'bar',
+        data: summaryData?.topModels?.map((i: any) => i.count) || []
+      },
+      {
+        name: '销售额',
+        type: 'line',
+        yAxisIndex: 1,
+        data: summaryData?.topModels?.map((i: any) => (i.totalAmount || 0).toFixed(0)) || []
+      }
+    ]
+  };
+
+  const yearDistributionOption = {
+    title: { text: '年份分布', left: 'center' },
+    tooltip: { trigger: 'axis' },
+    xAxis: {
+      type: 'category',
+      data: summaryData?.yearDistribution?.map((i: any) => i._id) || []
+    },
+    yAxis: { type: 'value', name: '订单数' },
+    series: [
+      {
+        name: '订单数',
+        type: 'bar',
+        data: summaryData?.yearDistribution?.map((i: any) => i.count) || [],
+        itemStyle: {
+          color: (window as any).echarts?.graphic?.LinearGradient
+            ? new (window as any).echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: '#83bff6' },
+              { offset: 0.5, color: '#188df0' },
+              { offset: 1, color: '#188df0' }
+            ])
+            : '#188df0'
+        }
+      }
+    ]
+  };
+
   // 客户行为分析图表
+  const hasLifecycleData = (behaviorData?.lifecycle?.length || 0) > 0;
+  const hasValueAnalysisData = (behaviorData?.valueAnalysis?.length || 0) > 0;
   const lifecycleOption = {
     title: { text: '客户生命周期分析', left: 'center' },
     tooltip: { trigger: 'axis' },
@@ -204,6 +396,10 @@ const Analytics: React.FC = () => {
   };
 
   // 跟进趋势图
+  const hasFunnelData = (funnelData?.stages?.length || 0) > 0;
+  const hasFollowUpTrend = (followUpData?.trend?.length || 0) > 0;
+  const hasFollowUpStatus = (followUpData?.status?.length || 0) > 0;
+  const hasForecastData = ((forecastData?.historical?.length || 0) + (forecastData?.forecast?.length || 0)) > 0;
   const followUpTrendOption = {
     title: { text: '跟进任务趋势', left: 'center' },
     tooltip: { trigger: 'axis' },
@@ -261,7 +457,7 @@ const Analytics: React.FC = () => {
       title: '销售额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     }
   ];
 
@@ -280,7 +476,7 @@ const Analytics: React.FC = () => {
       title: '预计金额',
       dataIndex: 'totalExpectedAmount',
       key: 'totalExpectedAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     }
   ];
 
@@ -292,7 +488,7 @@ const Analytics: React.FC = () => {
     xAxis: {
       type: 'category',
       data: [
-        ...(forecastData?.historical?.map((item: any) => 
+        ...(forecastData?.historical?.map((item: any) =>
           `${item._id.year}-${String(item._id.month).padStart(2, '0')}`
         ) || []),
         ...(forecastData?.forecast?.map((item: any) => `预测${item.month}月`) || [])
@@ -340,13 +536,13 @@ const Analytics: React.FC = () => {
       title: '总金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
       title: '平均金额',
       key: 'avgAmount',
-      render: (_: any, record: any) => 
-        `¥${record.count > 0 ? (record.totalAmount / record.count).toFixed(2) : 0}`
+      render: (_: any, record: any) =>
+        `$${record.count > 0 ? (record.totalAmount / record.count).toFixed(2) : 0}`
     }
   ];
 
@@ -359,22 +555,12 @@ const Analytics: React.FC = () => {
           <Row gutter={16}>
             <Col span={12}>
               <Card>
-                <ReactECharts 
-                  option={lifecycleOption} 
-                  style={{ height: 400 }}
-                  notMerge={true}
-                  lazyUpdate={true}
-                />
+                {renderChart(hasLifecycleData, lifecycleOption, 400)}
               </Card>
             </Col>
             <Col span={12}>
               <Card>
-                <ReactECharts 
-                  option={valueAnalysisOption} 
-                  style={{ height: 400 }}
-                  notMerge={true}
-                  lazyUpdate={true}
-                />
+                {renderChart(hasValueAnalysisData, valueAnalysisOption, 400)}
               </Card>
             </Col>
           </Row>
@@ -387,17 +573,17 @@ const Analytics: React.FC = () => {
                     columns={[
                       { title: '客户价值', dataIndex: '_id', key: '_id' },
                       { title: '客户数', dataIndex: 'count', key: 'count' },
-                      { 
-                        title: '总营收', 
-                        dataIndex: 'totalRevenue', 
+                      {
+                        title: '总营收',
+                        dataIndex: 'totalRevenue',
                         key: 'totalRevenue',
-                        render: (val: number) => `¥${val?.toLocaleString() || 0}`
+                        render: (val: number) => `$${val?.toLocaleString() || 0}`
                       },
-                      { 
-                        title: '平均营收', 
-                        dataIndex: 'avgRevenue', 
+                      {
+                        title: '平均营收',
+                        dataIndex: 'avgRevenue',
                         key: 'avgRevenue',
-                        render: (val: number) => `¥${val?.toFixed(2) || 0}`
+                        render: (val: number) => `$${val?.toFixed(2) || 0}`
                       }
                     ]}
                     rowKey="_id"
@@ -417,12 +603,7 @@ const Analytics: React.FC = () => {
         <Row gutter={16}>
           <Col span={24}>
             <Card>
-              <ReactECharts
-                option={funnelOption}
-                style={{ height: 500 }}
-                notMerge={true}
-                lazyUpdate={true}
-              />
+              {renderChart(hasFunnelData, funnelOption, 500)}
             </Card>
           </Col>
         </Row>
@@ -436,12 +617,7 @@ const Analytics: React.FC = () => {
           <Row gutter={16}>
             <Col span={24}>
               <Card>
-                <ReactECharts 
-                  option={forecastOption} 
-                  style={{ height: 500 }}
-                  notMerge={true}
-                  lazyUpdate={true}
-                />
+                {renderChart(hasForecastData, forecastOption, 500)}
               </Card>
             </Col>
           </Row>
@@ -458,15 +634,15 @@ const Analytics: React.FC = () => {
                     }))}
                     columns={[
                       { title: '预测月份', dataIndex: 'month', key: 'month' },
-                      { 
-                        title: '预测销售额', 
-                        dataIndex: 'predictedAmount', 
+                      {
+                        title: '预测销售额',
+                        dataIndex: 'predictedAmount',
                         key: 'predictedAmount',
-                        render: (val: number) => `¥${val?.toLocaleString() || 0}`
+                        render: (val: number) => `$${val?.toLocaleString() || 0}`
                       },
-                      { 
-                        title: '增长率', 
-                        dataIndex: 'growthRate', 
+                      {
+                        title: '增长率',
+                        dataIndex: 'growthRate',
                         key: 'growthRate'
                       }
                     ]}
@@ -510,15 +686,15 @@ const Analytics: React.FC = () => {
                           { title: '客户姓名', dataIndex: 'name', key: 'name' },
                           { title: '公司', dataIndex: 'company', key: 'company' },
                           { title: '订单数', dataIndex: 'totalOrders', key: 'totalOrders' },
-                          { 
-                            title: '总金额', 
-                            dataIndex: 'totalAmount', 
+                          {
+                            title: '总金额',
+                            dataIndex: 'totalAmount',
                             key: 'totalAmount',
-                            render: (val: number) => `¥${val?.toLocaleString() || 0}`
+                            render: (val: number) => `$${val?.toLocaleString() || 0}`
                           },
-                          { 
-                            title: '距上次购买', 
-                            dataIndex: 'daysSinceLastOrder', 
+                          {
+                            title: '距上次购买',
+                            dataIndex: 'daysSinceLastOrder',
                             key: 'daysSinceLastOrder',
                             render: (days: number) => `${days} 天`
                           }
@@ -574,22 +750,12 @@ const Analytics: React.FC = () => {
           <Row gutter={16}>
             <Col span={12}>
               <Card>
-                <ReactECharts
-                  option={followUpTrendOption}
-                  style={{ height: 400 }}
-                  notMerge={true}
-                  lazyUpdate={true}
-                />
+                {renderChart(hasFollowUpTrend, followUpTrendOption, 400)}
               </Card>
             </Col>
             <Col span={12}>
               <Card>
-                <ReactECharts
-                  option={followUpStatusOption}
-                  style={{ height: 400 }}
-                  notMerge={true}
-                  lazyUpdate={true}
-                />
+                {renderChart(hasFollowUpStatus, followUpStatusOption, 400)}
               </Card>
             </Col>
           </Row>
@@ -637,8 +803,63 @@ const Analytics: React.FC = () => {
         </Space>
       </div>
 
-      <Tabs 
-        defaultActiveKey="behavior" 
+      {/* 综合概览卡片 */}
+      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+        {overviewCards.map((item) => (
+          <Col key={item.title} xs={12} sm={12} md={8} lg={6} xl={6}>
+            <Card>
+              <div style={{ fontSize: 12, color: '#666' }}>{item.title}</div>
+              <div style={{ fontSize: 22, fontWeight: 600, marginTop: 4 }}>{item.value}</div>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+
+      {/* 新增图表：价格、状况、制造商、燃料、颜色 */}
+      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+        <Col xs={24} md={12} lg={8}>
+          <Card title="价格范围分布">
+            {renderChart(hasPriceRangeData, priceRangeOption, 280)}
+          </Card>
+        </Col>
+        <Col xs={24} md={12} lg={8}>
+          <Card title="车辆状况分布">
+            {renderChart(hasConditionData, conditionOption, 280)}
+          </Card>
+        </Col>
+        <Col xs={24} md={24} lg={8}>
+          <Card title="制造商Top5（订单数/销售额）">
+            {renderChart(hasManufacturerData, manufacturerOption, 280)}
+          </Card>
+        </Col>
+      </Row>
+      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+        <Col xs={24} md={12}>
+          <Card title="燃料类型占比">
+            {renderChart(hasFuelTypeData, fuelTypeOption, 280)}
+          </Card>
+        </Col>
+        <Col xs={24} md={12}>
+          <Card title="颜色分布">
+            {renderChart(hasColorData, colorOption, 280)}
+          </Card>
+        </Col>
+      </Row>
+      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
+        <Col xs={24} md={24} lg={12}>
+          <Card title="车型 Top10（订单数/销售额）">
+            {renderChart(hasTopModelsData, topModelsOption, 350)}
+          </Card>
+        </Col>
+        <Col xs={24} md={24} lg={12}>
+          <Card title="年份分布">
+            {renderChart(hasYearDistributionData, yearDistributionOption, 350)}
+          </Card>
+        </Col>
+      </Row>
+
+      <Tabs
+        defaultActiveKey="behavior"
         items={tabItems}
         onChange={(key) => {
           if (key === 'behavior' && !behaviorData) fetchBehaviorData();

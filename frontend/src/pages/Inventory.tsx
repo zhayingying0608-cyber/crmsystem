@@ -38,9 +38,9 @@ const Inventory: React.FC = () => {
   const [lowStockAlerts, setLowStockAlerts] = useState([]);
   const [form] = Form.useForm();
   const [pagination, setPagination] = useState({ current: 1, pageSize: 10, total: 0 });
-  const [filters, setFilters] = useState<{ productId: string; type: string; dateRange: [string, string] | null; search: string }>({ 
-    productId: '', 
-    type: '', 
+  const [filters, setFilters] = useState<{ productId: string; type: string; dateRange: [string, string] | null; search: string }>({
+    productId: '',
+    type: '',
     dateRange: null,
     search: ''
   });
@@ -142,7 +142,7 @@ const Inventory: React.FC = () => {
         params.endDate = filters.dateRange[1];
       }
       const response = await api.get('/inventory', { params });
-      
+
       // 准备导出数据
       const exportData = response.data.inventories.map((item: any) => ({
         '产品名称': item.productId?.name || item.productName,
@@ -166,7 +166,7 @@ const Inventory: React.FC = () => {
       const headers = Object.keys(exportData[0]);
       const csvContent = [
         headers.join(','),
-        ...exportData.map((row: any) => 
+        ...exportData.map((row: any) =>
           headers.map(header => `"${String(row[header] || '').replace(/"/g, '""')}"`).join(',')
         )
       ].join('\n');
@@ -181,7 +181,7 @@ const Inventory: React.FC = () => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      
+
       message.success('导出成功');
     } catch (error: any) {
       message.error('导出失败');
@@ -202,16 +202,16 @@ const Inventory: React.FC = () => {
         params.endDate = filters.dateRange[1];
       }
       const response = await api.get('/inventory', { params });
-      
+
       // 统计数据
       const inventories = response.data.inventories;
       const typeStats: any = {};
       const productStats: any = {};
-      
+
       inventories.forEach((item: any) => {
         // 按类型统计
         typeStats[item.type] = (typeStats[item.type] || 0) + item.quantity;
-        
+
         // 按产品统计
         const productName = item.productId?.name || item.productName;
         if (!productStats[productName]) {
@@ -310,7 +310,7 @@ const Inventory: React.FC = () => {
       key: 'cost',
       render: (_: any, record: any) => {
         if (record.totalCost) {
-          return `¥${record.totalCost.toFixed(2)}`;
+          return `$${record.totalCost.toFixed(2)}`;
         }
         return '-';
       }
@@ -366,15 +366,15 @@ const Inventory: React.FC = () => {
             <Statistic title="总记录数" value={pagination.total} />
           </Col>
           <Col span={6}>
-            <Statistic 
-              title="低库存产品" 
-              value={lowStockAlerts.length} 
+            <Statistic
+              title="低库存产品"
+              value={lowStockAlerts.length}
               valueStyle={{ color: lowStockAlerts.length > 0 ? '#cf1322' : '#3f8600' }}
             />
           </Col>
           <Col span={6}>
-            <Statistic 
-              title="预警阈值" 
+            <Statistic
+              title="预警阈值"
               value={lowStockThreshold}
               suffix="件"
             />
@@ -589,12 +589,12 @@ const Inventory: React.FC = () => {
             </Descriptions.Item>
             {selectedInventory.unitCost && (
               <Descriptions.Item label="单价">
-                ¥{selectedInventory.unitCost.toFixed(2)}
+                ${selectedInventory.unitCost.toFixed(2)}
               </Descriptions.Item>
             )}
             {selectedInventory.totalCost && (
               <Descriptions.Item label="总成本">
-                ¥{selectedInventory.totalCost.toFixed(2)}
+                ${selectedInventory.totalCost.toFixed(2)}
               </Descriptions.Item>
             )}
             {selectedInventory.notes && (

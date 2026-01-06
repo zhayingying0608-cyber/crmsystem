@@ -1,0 +1,36 @@
+@startuml
+title 发票付款 - 生成发票与记录付款顺序图
+
+actor 财务 as Finance
+actor 销售 as Sales
+participant "前端\nInvoices.tsx" as InvFrontend
+participant "前端\nPayments.tsx" as PayFrontend
+participant "API\n/api/invoices" as InvAPI
+participant "API\n/api/payments" as PayAPI
+participant "Controller" as Controller
+participant "Invoice Model" as InvModel
+participant "Payment Model" as PayModel
+database "MongoDB" as DB
+
+== 生成发票 ==
+Sales -> InvFrontend: 选择订单，点击"生成发票"
+InvFrontend -> InvAPI: POST /api/invoices\n{orderId, dueDate}
+InvAPI -> Controller: createInvoice(req.body)
+Controller -> InvModel: new Invoice(data)
+InvModel -> DB: insertOne
+DB --> InvModel: invoice
+Controller --> InvAPI: 201 {invoice}
+InvAPI --> InvFrontend: 显示发票已生成
+
+== 记录付款 ==
+Finance -> PayFrontend: 选择发票，点击"录入付款"
+Finance -> PayFrontend: 填写付款金额
+PayFrontend -> PayAPI: POST /api/payments\n{invoiceId, amount, method}
+PayAPI -> Controller: createPayment(req.body)
+Controller -> PayModel: new Payment(data)
+PayModel -> DB: insertOne
+Controller -> InvModel: 更新发票状态
+Controller --> PayAPI: 201 {payment}
+PayAPI --> PayFrontend: 显示付款成功
+
+@enduml

@@ -14,8 +14,8 @@ const productSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['原材料', '半成品', '成品', '配件', '其他'],
-    default: '成品'
+    enum: ['发动机系统', '传动系统', '制动系统', '悬挂系统', '电气系统', '滤清系统', '车身附件', '冷却系统', '排气系统'],
+    default: '发动机系统'
   },
   unit: {
     type: String,
@@ -59,7 +59,7 @@ const productSchema = new mongoose.Schema({
   }
 });
 
-productSchema.pre('save', function(next) {
+productSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
   next();
 });

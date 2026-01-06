@@ -1,3 +1,4 @@
+//订单管理
 import React, { useEffect, useState } from 'react';
 import {
   Table,
@@ -34,7 +35,26 @@ const Orders: React.FC = () => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [form] = Form.useForm();
   const [pagination, setPagination] = useState({ current: 1, pageSize: 10, total: 0 });
-  const [filters, setFilters] = useState<{ status: string; customerId: string; dateRange: [string, string] | null }>({ status: '', customerId: '', dateRange: null });
+  const [filters, setFilters] = useState<{
+    status: string;
+    customerId: string;
+    dateRange: [string, string] | null;
+    priceRange: string;
+    condition: string;
+    isNewVehicle: string;
+    isHighMileage: string;
+    milesRange: string;
+  }>({
+    status: '',
+    customerId: '',
+    dateRange: null,
+    priceRange: '',
+    condition: '',
+    isNewVehicle: '',
+    isHighMileage: '',
+    milesRange: ''
+  });
+  const [sortOrder, setSortOrder] = useState<{ field: string; order: 'asc' | 'desc' } | null>(null);
   const [importVisible, setImportVisible] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importLoading, setImportLoading] = useState(false);
@@ -57,8 +77,47 @@ const Orders: React.FC = () => {
         params.startDate = filters.dateRange[0];
         params.endDate = filters.dateRange[1];
       }
+      // 添加排序参数
+      if (sortOrder) {
+        params.sortBy = sortOrder.field;
+        params.sortOrder = sortOrder.order;
+      }
       const response = await api.get('/orders', { params });
-      setOrders(response.data.orders);
+      let ordersData = response.data.orders || [];
+
+      // 客户端筛选（如果后端不支持）
+      if (filters.priceRange) {
+        ordersData = ordersData.filter((order: any) => {
+          const priceRange = order.vehicleInfo?.priceRange;
+          return priceRange === filters.priceRange;
+        });
+      }
+      if (filters.condition) {
+        ordersData = ordersData.filter((order: any) => {
+          const condition = order.vehicleInfo?.condition;
+          return condition === filters.condition;
+        });
+      }
+      if (filters.isNewVehicle === 'true') {
+        ordersData = ordersData.filter((order: any) => order.vehicleInfo?.isNewVehicle === true);
+      }
+      if (filters.isHighMileage === 'true') {
+        ordersData = ordersData.filter((order: any) => order.vehicleInfo?.isHighMileage === true);
+      }
+      if (filters.milesRange) {
+        ordersData = ordersData.filter((order: any) => {
+          const miles = order.vehicleInfo?.milesNumber || 0;
+          switch (filters.milesRange) {
+            case 'low': return miles < 50000;
+            case 'medium': return miles >= 50000 && miles < 100000;
+            case 'high': return miles >= 100000 && miles < 150000;
+            case 'veryHigh': return miles >= 150000;
+            default: return true;
+          }
+        });
+      }
+
+      setOrders(ordersData);
       setPagination(prev => ({
         ...prev,
         total: response.data.pagination.total
@@ -224,18 +283,18 @@ const Orders: React.FC = () => {
       message.warning('请选择要导入的文件');
       return;
     }
-    
+
     setImportLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', importFile);
-      
+
       const response = await api.post('/orders/import', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       message.success(response.data.message);
       setImportVisible(false);
       setImportFile(null);
@@ -262,6 +321,77 @@ const Orders: React.FC = () => {
       }
     },
     {
+      title: '车辆信息',
+      key: 'vehicle',
+      width: 200,
+      render: (_: any, record: any) => {
+        const vehicle = record.vehicleInfo;
+        if (!vehicle) return '-';
+        return (
+          <div>
+            <div style={{ fontWeight: 500 }}>
+              {vehicle.manufacturer} {vehicle.model}
+            </div>
+            <div style={{ fontSize: 12, color: '#666' }}>
+              {vehicle.year} • {vehicle.color}
+            </div>
+            <div style={{ marginTop: 4 }}>
+              {vehicle.isNewVehicle && (
+                <Tag color="green" style={{ marginRight: 4 }}>新车</Tag>
+              )}
+              {vehicle.isHighMileage && (
+                <Tag color="orange" style={{ marginRight: 4 }}>高里程</Tag>
+              )}
+              {vehicle.condition && (
+                <Tag color={
+                  vehicle.condition === 'Excellent' ? 'green' :
+                    vehicle.condition === 'Good' ? 'blue' :
+                      vehicle.condition === 'Fair' ? 'orange' : 'red'
+                }>
+                  {vehicle.condition === 'Excellent' ? '优秀' :
+                    vehicle.condition === 'Good' ? '良好' :
+                      vehicle.condition === 'Fair' ? '一般' : '较差'}
+                </Tag>
+              )}
+            </div>
+          </div>
+        );
+      }
+    },
+    {
+      title: '里程数',
+      key: 'miles',
+      width: 120,
+      sorter: true,
+      render: (_: any, record: any) => {
+        const miles = record.vehicleInfo?.milesNumber;
+        if (miles === undefined || miles === null) return '-';
+        return `${miles.toLocaleString()} miles`;
+      }
+    },
+    {
+      title: '价格范围',
+      key: 'priceRange',
+      width: 100,
+      filters: [
+        { text: '低', value: '低' },
+        { text: '中', value: '中' },
+        { text: '高', value: '高' },
+        { text: '豪华', value: '豪华' }
+      ],
+      render: (_: any, record: any) => {
+        const priceRange = record.vehicleInfo?.priceRange;
+        if (!priceRange) return '-';
+        const colors: any = {
+          '低': 'default',
+          '中': 'blue',
+          '高': 'orange',
+          '豪华': 'gold'
+        };
+        return <Tag color={colors[priceRange]}>{priceRange}</Tag>;
+      }
+    },
+    {
       title: '产品数量',
       key: 'productCount',
       render: (_: any, record: any) => record.products?.length || 0
@@ -270,7 +400,8 @@ const Orders: React.FC = () => {
       title: '订单金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      sorter: true,
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
       title: '状态',
@@ -334,38 +465,124 @@ const Orders: React.FC = () => {
     <div>
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Select
-            placeholder="订单状态"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.status}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, status: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="待确认">待确认</Option>
-            <Option value="生产中">生产中</Option>
-            <Option value="已发货">已发货</Option>
-            <Option value="已完成">已完成</Option>
-            <Option value="已取消">已取消</Option>
-          </Select>
-          <RangePicker
-            onChange={(dates) => {
-              if (dates && dates[0] && dates[1]) {
-                setFilters(prev => ({
-                  ...prev,
-                  dateRange: [dates[0].toISOString(), dates[1].toISOString()]
-                }));
-              } else {
-                setFilters(prev => ({
-                  ...prev,
-                  dateRange: null
-                }));
-              }
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>订单状态：</span>
+            <Select
+              placeholder="订单状态"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.status}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, status: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="待确认">待确认</Option>
+              <Option value="生产中">生产中</Option>
+              <Option value="已发货">已发货</Option>
+              <Option value="已完成">已完成</Option>
+              <Option value="已取消">已取消</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>价格范围：</span>
+            <Select
+              placeholder="价格范围"
+              style={{ width: 120 }}
+              allowClear
+              value={filters.priceRange}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, priceRange: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="低">低</Option>
+              <Option value="中">中</Option>
+              <Option value="高">高</Option>
+              <Option value="豪华">豪华</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>车辆状况：</span>
+            <Select
+              placeholder="车辆状况"
+              style={{ width: 120 }}
+              allowClear
+              value={filters.condition}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, condition: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="Excellent">优秀</Option>
+              <Option value="Good">良好</Option>
+              <Option value="Fair">一般</Option>
+              <Option value="Poor">较差</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>里程数范围：</span>
+            <Select
+              placeholder="里程数范围"
+              style={{ width: 140 }}
+              allowClear
+              value={filters.milesRange}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, milesRange: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="low">低 (&lt;50K)</Option>
+              <Option value="medium">中 (50K-100K)</Option>
+              <Option value="high">高 (100K-150K)</Option>
+              <Option value="veryHigh">很高 (&gt;150K)</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>特殊标识：</span>
+            <Select
+              placeholder="特殊标识"
+              style={{ width: 120 }}
+              allowClear
+              value={filters.isNewVehicle || filters.isHighMileage}
+              onChange={(value) => {
+                if (value === 'new') {
+                  setFilters(prev => ({ ...prev, isNewVehicle: 'true', isHighMileage: '' }));
+                } else if (value === 'highMileage') {
+                  setFilters(prev => ({ ...prev, isNewVehicle: '', isHighMileage: 'true' }));
+                } else {
+                  setFilters(prev => ({ ...prev, isNewVehicle: '', isHighMileage: '' }));
+                }
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="new">新车</Option>
+              <Option value="highMileage">高里程</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>日期范围：</span>
+            <RangePicker
+              onChange={(dates) => {
+                if (dates && dates[0] && dates[1]) {
+                  const startDate = dates[0]?.toISOString();
+                  const endDate = dates[1]?.toISOString();
+                  if (startDate && endDate) {
+                    setFilters(prev => ({
+                      ...prev,
+                      dateRange: [startDate, endDate]
+                    }));
+                  }
+                } else {
+                  setFilters(prev => ({
+                    ...prev,
+                    dateRange: null
+                  }));
+                }
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            />
+          </div>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Select
@@ -412,12 +629,23 @@ const Orders: React.FC = () => {
           showSizeChanger: true,
           showTotal: (total) => `共 ${total} 条记录`
         }}
-        onChange={(pagination) => {
+        onChange={(paginationInfo, _filters, sorter: any) => {
           setPagination(prev => ({
             ...prev,
-            current: pagination.current || 1,
-            pageSize: pagination.pageSize || 10
+            current: paginationInfo.current || 1,
+            pageSize: paginationInfo.pageSize || 10
           }));
+          // 处理排序
+          if (sorter && sorter.columnKey) {
+            if (sorter.order) {
+              setSortOrder({
+                field: sorter.columnKey,
+                order: sorter.order === 'ascend' ? 'asc' : 'desc'
+              });
+            } else {
+              setSortOrder(null);
+            }
+          }
         }}
       />
 
@@ -442,7 +670,7 @@ const Orders: React.FC = () => {
             <Form.List name="products">
               {(fields, { add, remove }) => (
                 <>
-                  {fields.map((field, index) => (
+                  {fields.map((field) => (
                     <Space key={field.key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
                       <Form.Item
                         {...field}
@@ -452,7 +680,7 @@ const Orders: React.FC = () => {
                         <Select placeholder="选择产品" style={{ width: 200 }}>
                           {products.map((product: any) => (
                             <Option key={product._id} value={product._id}>
-                              {product.name} (¥{product.price})
+                              {product.name} (${product.price})
                             </Option>
                           ))}
                         </Select>
@@ -505,18 +733,18 @@ const Orders: React.FC = () => {
               <Descriptions.Item label="订单状态">
                 <Tag color={
                   selectedOrder.status === '已完成' ? 'green' :
-                  selectedOrder.status === '已取消' ? 'red' :
-                  selectedOrder.status === '生产中' ? 'blue' : 'orange'
+                    selectedOrder.status === '已取消' ? 'red' :
+                      selectedOrder.status === '生产中' ? 'blue' : 'orange'
                 }>
                   {selectedOrder.status}
                 </Tag>
               </Descriptions.Item>
               <Descriptions.Item label="客户">
-                {selectedOrder.customerId?.name || selectedOrder.customerName} 
+                {selectedOrder.customerId?.name || selectedOrder.customerName}
                 {selectedOrder.customerId?.company && ` (${selectedOrder.customerId.company})`}
               </Descriptions.Item>
               <Descriptions.Item label="订单金额">
-                ¥{selectedOrder.totalAmount?.toLocaleString() || 0}
+                ${selectedOrder.totalAmount?.toLocaleString() || 0}
               </Descriptions.Item>
               <Descriptions.Item label="订单日期">
                 {dayjs(selectedOrder.orderDate).format('YYYY-MM-DD HH:mm:ss')}
@@ -528,7 +756,7 @@ const Orders: React.FC = () => {
               <Descriptions.Item label="付款状态">
                 <Tag color={
                   selectedOrder.paymentStatus === '已付款' ? 'green' :
-                  selectedOrder.paymentStatus === '部分付款' ? 'orange' : 'red'
+                    selectedOrder.paymentStatus === '部分付款' ? 'orange' : 'red'
                 }>
                   {selectedOrder.paymentStatus || '未付款'}
                 </Tag>
@@ -537,6 +765,73 @@ const Orders: React.FC = () => {
                 <Descriptions.Item label="备注" span={2}>{selectedOrder.notes}</Descriptions.Item>
               )}
             </Descriptions>
+            {selectedOrder.vehicleInfo && (
+              <>
+                <h3>车辆信息</h3>
+                <Descriptions column={2} bordered style={{ marginBottom: 24 }}>
+                  <Descriptions.Item label="制造商">{selectedOrder.vehicleInfo.manufacturer}</Descriptions.Item>
+                  <Descriptions.Item label="车型">{selectedOrder.vehicleInfo.model}</Descriptions.Item>
+                  <Descriptions.Item label="年份">{selectedOrder.vehicleInfo.year}</Descriptions.Item>
+                  <Descriptions.Item label="车型类型">{selectedOrder.vehicleInfo.modelType}</Descriptions.Item>
+                  <Descriptions.Item label="颜色">{selectedOrder.vehicleInfo.color}</Descriptions.Item>
+                  <Descriptions.Item label="里程数">
+                    {selectedOrder.vehicleInfo.milesNumber
+                      ? `${selectedOrder.vehicleInfo.milesNumber.toLocaleString()} miles`
+                      : selectedOrder.vehicleInfo.miles}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="车辆年龄">
+                    {selectedOrder.vehicleInfo.vehicleAge ? `${selectedOrder.vehicleInfo.vehicleAge} 年` : '-'}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="年均里程">
+                    {selectedOrder.vehicleInfo.averageMilesPerYear
+                      ? `${selectedOrder.vehicleInfo.averageMilesPerYear.toLocaleString()} miles/年`
+                      : '-'}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="变速箱">{selectedOrder.vehicleInfo.gearBox}</Descriptions.Item>
+                  <Descriptions.Item label="燃料类型">{selectedOrder.vehicleInfo.fuelType}</Descriptions.Item>
+                  <Descriptions.Item label="油箱容量">
+                    {selectedOrder.vehicleInfo.fuelTankCapacity
+                      ? `${selectedOrder.vehicleInfo.fuelTankCapacity} 升`
+                      : selectedOrder.vehicleInfo.fuelTank}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="安全气囊">{selectedOrder.vehicleInfo.airbags || '-'}</Descriptions.Item>
+                  <Descriptions.Item label="气缸数">{selectedOrder.vehicleInfo.cylinders || '-'}</Descriptions.Item>
+                  <Descriptions.Item label="车主数量">{selectedOrder.vehicleInfo.owner || '-'}</Descriptions.Item>
+                  <Descriptions.Item label="服务次数">{selectedOrder.vehicleInfo.services || '-'}</Descriptions.Item>
+                  <Descriptions.Item label="价格范围">
+                    <Tag color={
+                      selectedOrder.vehicleInfo.priceRange === '低' ? 'default' :
+                        selectedOrder.vehicleInfo.priceRange === '中' ? 'blue' :
+                          selectedOrder.vehicleInfo.priceRange === '高' ? 'orange' : 'gold'
+                    }>
+                      {selectedOrder.vehicleInfo.priceRange}
+                    </Tag>
+                  </Descriptions.Item>
+                  <Descriptions.Item label="车辆状况">
+                    <Tag color={
+                      selectedOrder.vehicleInfo.condition === 'Excellent' ? 'green' :
+                        selectedOrder.vehicleInfo.condition === 'Good' ? 'blue' :
+                          selectedOrder.vehicleInfo.condition === 'Fair' ? 'orange' : 'red'
+                    }>
+                      {selectedOrder.vehicleInfo.condition === 'Excellent' ? '优秀' :
+                        selectedOrder.vehicleInfo.condition === 'Good' ? '良好' :
+                          selectedOrder.vehicleInfo.condition === 'Fair' ? '一般' : '较差'}
+                    </Tag>
+                  </Descriptions.Item>
+                  <Descriptions.Item label="特殊标识">
+                    <Space>
+                      {selectedOrder.vehicleInfo.isNewVehicle && (
+                        <Tag color="green">新车</Tag>
+                      )}
+                      {selectedOrder.vehicleInfo.isHighMileage && (
+                        <Tag color="orange">高里程</Tag>
+                      )}
+                      {!selectedOrder.vehicleInfo.isNewVehicle && !selectedOrder.vehicleInfo.isHighMileage && '-'}
+                    </Space>
+                  </Descriptions.Item>
+                </Descriptions>
+              </>
+            )}
             <h3>产品清单</h3>
             <Table
               dataSource={selectedOrder.products || []}
@@ -544,17 +839,17 @@ const Orders: React.FC = () => {
               columns={[
                 { title: '产品名称', dataIndex: 'productName', key: 'productName' },
                 { title: '数量', dataIndex: 'quantity', key: 'quantity' },
-                { 
-                  title: '单价', 
-                  dataIndex: 'unitPrice', 
+                {
+                  title: '单价',
+                  dataIndex: 'unitPrice',
                   key: 'unitPrice',
-                  render: (price: number) => `¥${price?.toLocaleString() || 0}`
+                  render: (price: number) => `$${price?.toLocaleString() || 0}`
                 },
-                { 
-                  title: '小计', 
-                  dataIndex: 'subtotal', 
+                {
+                  title: '小计',
+                  dataIndex: 'subtotal',
                   key: 'subtotal',
-                  render: (subtotal: number) => `¥${subtotal?.toLocaleString() || 0}`
+                  render: (subtotal: number) => `$${subtotal?.toLocaleString() || 0}`
                 }
               ]}
               pagination={false}

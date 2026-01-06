@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+actor Sales
+actor Admin
+actor Customer
+rectangle System {
+  Sales -- (Create Customer)
+  Sales -- (Edit Customer)
+  Sales -- (View Customer Details)
+  Sales -- (Import Customers)
+  Admin -- (Export Customers)
+  Admin -- (Batch Update/Delete)
+  Customer -- (View Own Info)
+}
+@enduml

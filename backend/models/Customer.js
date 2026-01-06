@@ -23,8 +23,8 @@ const customerSchema = new mongoose.Schema({
   },
   industry: {
     type: String,
-    enum: ['制造业', '汽车', '电子', '机械', '化工', '其他'],
-    default: '制造业'
+    enum: ['汽车制造', '新能源汽车', '汽车零部件', '汽车维修', '汽车销售', '汽车改装'],
+    default: '汽车制造'
   },
   address: {
     province: String,
@@ -63,7 +63,7 @@ const customerSchema = new mongoose.Schema({
   }
 });
 
-customerSchema.pre('save', function(next) {
+customerSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
   next();
 });

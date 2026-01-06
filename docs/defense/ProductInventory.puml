@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+actor Inventory
+actor Sales
+rectangle System {
+  Inventory -- (Add Product)
+  Inventory -- (Update Stock)
+  Sales -- (View Products)
+  Sales -- (Reserve Product)
+}
+@enduml

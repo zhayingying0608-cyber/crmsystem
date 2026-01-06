@@ -1,0 +1,44 @@
+@startuml
+title 客户管理 - 客户导入活动图
+
+start
+:上传 Excel 文件;
+
+partition 前端 {
+  :选择文件并提交;
+}
+
+partition 后端 {
+  :接收文件;
+  :解析 Excel 行;
+  
+  while (还有数据行?) is (是)
+    :读取当前行;
+    :验证必填字段;
+    
+    if (字段完整?) then (是)
+      :检查 email 是否重复;
+      
+      if (email 唯一?) then (是)
+        :创建客户记录;
+        :记录成功;
+      else (否)
+        :记录失败: email重复;
+      endif
+    else (否)
+      :记录失败: 缺少必填字段;
+    endif
+  endwhile (否)
+  
+  :汇总导入结果;
+  :返回成功/失败统计;
+}
+
+partition 前端 {
+  :显示导入结果;
+  :刷新客户列表;
+}
+
+stop
+
+@enduml

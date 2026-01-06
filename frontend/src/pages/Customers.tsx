@@ -146,18 +146,18 @@ const Customers: React.FC = () => {
       message.warning('请选择要导入的文件');
       return;
     }
-    
+
     setImportLoading(true);
     try {
       const formData = new FormData();
       formData.append('file', importFile);
-      
+
       const response = await api.post('/customers/import', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       message.success(response.data.message);
       setImportVisible(false);
       setImportFile(null);
@@ -273,7 +273,7 @@ const Customers: React.FC = () => {
       title: '总金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
+      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
       title: '操作',
@@ -316,47 +316,56 @@ const Customers: React.FC = () => {
     <div>
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Input
-            placeholder="搜索客户姓名、公司或邮箱"
-            prefix={<SearchOutlined />}
-            style={{ width: 300 }}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-            allowClear
-          />
-          <Select
-            placeholder="客户类型"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.customerType}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, customerType: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="潜在客户">潜在客户</Option>
-            <Option value="新客户">新客户</Option>
-            <Option value="活跃客户">活跃客户</Option>
-            <Option value="休眠客户">休眠客户</Option>
-            <Option value="流失客户">流失客户</Option>
-          </Select>
-          <Select
-            placeholder="客户价值"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.customerValue}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, customerValue: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="高价值">高价值</Option>
-            <Option value="中价值">中价值</Option>
-            <Option value="低价值">低价值</Option>
-          </Select>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>关键词：</span>
+            <Input
+              placeholder="搜索客户姓名、公司或邮箱"
+              prefix={<SearchOutlined />}
+              style={{ width: 300 }}
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+            />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>客户类型：</span>
+            <Select
+              placeholder="客户类型"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.customerType}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, customerType: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="潜在客户">潜在客户</Option>
+              <Option value="新客户">新客户</Option>
+              <Option value="活跃客户">活跃客户</Option>
+              <Option value="休眠客户">休眠客户</Option>
+              <Option value="流失客户">流失客户</Option>
+            </Select>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ whiteSpace: 'nowrap' }}>客户价值：</span>
+            <Select
+              placeholder="客户价值"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.customerValue}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, customerValue: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="高价值">高价值</Option>
+              <Option value="中价值">中价值</Option>
+              <Option value="低价值">低价值</Option>
+            </Select>
+          </div>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Popconfirm
@@ -493,83 +502,83 @@ const Customers: React.FC = () => {
               key: 'info',
               label: '基本信息',
               children: (
-              <Descriptions column={2} bordered>
-                <Descriptions.Item label="客户姓名">{selectedCustomer.name}</Descriptions.Item>
-                <Descriptions.Item label="公司名称">{selectedCustomer.company}</Descriptions.Item>
-                <Descriptions.Item label="邮箱">{selectedCustomer.email}</Descriptions.Item>
-                <Descriptions.Item label="电话">{selectedCustomer.phone}</Descriptions.Item>
-                <Descriptions.Item label="行业">{selectedCustomer.industry}</Descriptions.Item>
-                <Descriptions.Item label="客户类型">
-                  <Tag color={selectedCustomer.customerType === '活跃客户' ? 'green' : 'blue'}>
-                    {selectedCustomer.customerType}
-                  </Tag>
-                </Descriptions.Item>
-                <Descriptions.Item label="客户价值">
-                  <Tag color={selectedCustomer.customerValue === '高价值' ? 'red' : 'orange'}>
-                    {selectedCustomer.customerValue}
-                  </Tag>
-                </Descriptions.Item>
-                <Descriptions.Item label="总订单数">{selectedCustomer.totalOrders || 0}</Descriptions.Item>
-                <Descriptions.Item label="总金额">¥{selectedCustomer.totalAmount?.toLocaleString() || 0}</Descriptions.Item>
-                <Descriptions.Item label="最后订单日期">
-                  {selectedCustomer.lastOrderDate ? dayjs(selectedCustomer.lastOrderDate).format('YYYY-MM-DD') : '无'}
-                </Descriptions.Item>
-                <Descriptions.Item label="创建时间">
-                  {dayjs(selectedCustomer.createdAt).format('YYYY-MM-DD HH:mm:ss')}
-                </Descriptions.Item>
-                {selectedCustomer.tags && selectedCustomer.tags.length > 0 && (
-                  <Descriptions.Item label="标签" span={2}>
-                    {selectedCustomer.tags.map((tag: string) => (
-                      <Tag key={tag} color="blue">{tag}</Tag>
-                    ))}
+                <Descriptions column={2} bordered>
+                  <Descriptions.Item label="客户姓名">{selectedCustomer.name}</Descriptions.Item>
+                  <Descriptions.Item label="公司名称">{selectedCustomer.company}</Descriptions.Item>
+                  <Descriptions.Item label="邮箱">{selectedCustomer.email}</Descriptions.Item>
+                  <Descriptions.Item label="电话">{selectedCustomer.phone}</Descriptions.Item>
+                  <Descriptions.Item label="行业">{selectedCustomer.industry}</Descriptions.Item>
+                  <Descriptions.Item label="客户类型">
+                    <Tag color={selectedCustomer.customerType === '活跃客户' ? 'green' : 'blue'}>
+                      {selectedCustomer.customerType}
+                    </Tag>
                   </Descriptions.Item>
-                )}
-                {selectedCustomer.notes && (
-                  <Descriptions.Item label="备注" span={2}>{selectedCustomer.notes}</Descriptions.Item>
-                )}
-              </Descriptions>
+                  <Descriptions.Item label="客户价值">
+                    <Tag color={selectedCustomer.customerValue === '高价值' ? 'red' : 'orange'}>
+                      {selectedCustomer.customerValue}
+                    </Tag>
+                  </Descriptions.Item>
+                  <Descriptions.Item label="总订单数">{selectedCustomer.totalOrders || 0}</Descriptions.Item>
+                  <Descriptions.Item label="总金额">${selectedCustomer.totalAmount?.toLocaleString() || 0}</Descriptions.Item>
+                  <Descriptions.Item label="最后订单日期">
+                    {selectedCustomer.lastOrderDate ? dayjs(selectedCustomer.lastOrderDate).format('YYYY-MM-DD') : '无'}
+                  </Descriptions.Item>
+                  <Descriptions.Item label="创建时间">
+                    {dayjs(selectedCustomer.createdAt).format('YYYY-MM-DD HH:mm:ss')}
+                  </Descriptions.Item>
+                  {selectedCustomer.tags && selectedCustomer.tags.length > 0 && (
+                    <Descriptions.Item label="标签" span={2}>
+                      {selectedCustomer.tags.map((tag: string) => (
+                        <Tag key={tag} color="blue">{tag}</Tag>
+                      ))}
+                    </Descriptions.Item>
+                  )}
+                  {selectedCustomer.notes && (
+                    <Descriptions.Item label="备注" span={2}>{selectedCustomer.notes}</Descriptions.Item>
+                  )}
+                </Descriptions>
               )
             },
             {
               key: 'orders',
               label: `订单历史 (${customerOrders.length})`,
               children: (
-              <Table
-                dataSource={customerOrders}
-                rowKey="_id"
-                columns={[
-                  { title: '订单号', dataIndex: 'orderNumber', key: 'orderNumber' },
-                  {
-                    title: '订单金额',
-                    dataIndex: 'totalAmount',
-                    key: 'totalAmount',
-                    render: (amount: number) => `¥${amount?.toLocaleString() || 0}`
-                  },
-                  {
-                    title: '状态',
-                    dataIndex: 'status',
-                    key: 'status',
-                    render: (status: string) => {
-                      const colors: any = {
-                        '待确认': 'orange',
-                        '生产中': 'blue',
-                        '已发货': 'cyan',
-                        '已完成': 'green',
-                        '已取消': 'red'
-                      };
-                      return <Tag color={colors[status]}>{status}</Tag>;
+                <Table
+                  dataSource={customerOrders}
+                  rowKey="_id"
+                  columns={[
+                    { title: '订单号', dataIndex: 'orderNumber', key: 'orderNumber' },
+                    {
+                      title: '订单金额',
+                      dataIndex: 'totalAmount',
+                      key: 'totalAmount',
+                      render: (amount: number) => `$${amount?.toLocaleString() || 0}`
+                    },
+                    {
+                      title: '状态',
+                      dataIndex: 'status',
+                      key: 'status',
+                      render: (status: string) => {
+                        const colors: any = {
+                          '待确认': 'orange',
+                          '生产中': 'blue',
+                          '已发货': 'cyan',
+                          '已完成': 'green',
+                          '已取消': 'red'
+                        };
+                        return <Tag color={colors[status]}>{status}</Tag>;
+                      }
+                    },
+                    {
+                      title: '订单日期',
+                      dataIndex: 'orderDate',
+                      key: 'orderDate',
+                      render: (date: string) => dayjs(date).format('YYYY-MM-DD')
                     }
-                  },
-                  {
-                    title: '订单日期',
-                    dataIndex: 'orderDate',
-                    key: 'orderDate',
-                    render: (date: string) => dayjs(date).format('YYYY-MM-DD')
-                  }
-                ]}
-                pagination={false}
-                size="small"
-              />
+                  ]}
+                  pagination={false}
+                  size="small"
+                />
               )
             }
           ]} />

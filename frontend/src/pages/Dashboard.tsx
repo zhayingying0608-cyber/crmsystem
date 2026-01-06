@@ -32,14 +32,22 @@ const Dashboard: React.FC = () => {
     return <Spin size="large" style={{ display: 'block', textAlign: 'center', marginTop: 100 }} />;
   }
 
+  const customerGrowth = data?.trends?.customerGrowth || [];
+  const totalNewCustomers = customerGrowth.reduce((sum: number, item: any) => sum + (item.count || 0), 0);
+  const yearsCount = customerGrowth.length;
+  const avgYearlyNew = yearsCount ? (totalNewCustomers / yearsCount) : 0;
+  const lastYear = customerGrowth[yearsCount - 1];
+  const prevYear = customerGrowth[yearsCount - 2];
+  const yearGrowthRate = prevYear && prevYear.count > 0
+    ? ((lastYear.count - prevYear.count) / prevYear.count) * 100
+    : 0;
+
   const customerGrowthOption = {
     title: { text: '客户增长趋势', left: 'center' },
     tooltip: { trigger: 'axis' },
     xAxis: {
       type: 'category',
-      data: data?.trends?.customerGrowth?.map((item: any) =>
-        `${item._id.year}-${String(item._id.month).padStart(2, '0')}`
-      ) || []
+      data: customerGrowth.map((item: any) => item._id.year) || []
     },
     yAxis: { type: 'value', name: '新增客户数' },
     series: [
@@ -47,7 +55,7 @@ const Dashboard: React.FC = () => {
         name: '新增客户数',
         type: 'line',
         smooth: true,
-        data: data?.trends?.customerGrowth?.map((item: any) => item.count) || []
+        data: customerGrowth.map((item: any) => item.count) || []
       }
     ]
   };
@@ -57,7 +65,7 @@ const Dashboard: React.FC = () => {
     tooltip: { trigger: 'axis' },
     xAxis: {
       type: 'category',
-      data: data?.trends?.salesTrend?.map((item: any) => 
+      data: data?.trends?.salesTrend?.map((item: any) =>
         `${item._id.year}-${String(item._id.month).padStart(2, '0')}`
       ) || []
     },
@@ -100,23 +108,10 @@ const Dashboard: React.FC = () => {
     }]
   };
 
-  const industryOption = {
-    title: { text: '行业分布', left: 'center' },
-    tooltip: { trigger: 'item' },
-    series: [{
-      type: 'pie',
-      radius: '60%',
-      data: data?.distributions?.industry?.map((item: any) => ({
-        value: item.count,
-        name: item._id
-      })) || []
-    }]
-  };
-
   return (
     <div>
       <h1 style={{ marginBottom: 24 }}>仪表盘</h1>
-      
+
       <Row gutter={16} style={{ marginBottom: 24 }}>
         <Col span={6}>
           <Card>
@@ -177,14 +172,19 @@ const Dashboard: React.FC = () => {
       </Row>
 
       <Row gutter={16} style={{ marginTop: 16 }}>
-        <Col span={12}>
-          <Card>
-            <ReactECharts option={industryOption} style={{ height: 400 }} />
-          </Card>
-        </Col>
-        <Col span={12}>
-          <Card>
-            <ReactECharts option={customerGrowthOption} style={{ height: 400 }} />
+        <Col span={24}>
+          <Card title="客户增长趋势（按年份）">
+            <ReactECharts option={customerGrowthOption} style={{ height: 380 }} />
+            <div style={{ marginTop: 12, color: '#555', fontSize: 13, lineHeight: 1.6 }}>
+              <div>近 {yearsCount || 0} 年总新增客户：{totalNewCustomers}</div>
+              <div>年均新增客户：{avgYearlyNew.toFixed(1)}</div>
+              {yearsCount > 1 && (
+                <div>
+                  最近一年新增：{lastYear?.count || 0}，同比：
+                  {yearGrowthRate.toFixed(1)}%
+                </div>
+              )}
+            </div>
           </Card>
         </Col>
       </Row>
@@ -194,8 +194,8 @@ const Dashboard: React.FC = () => {
           <Card title="高价值客户TOP10">
             <div style={{ maxHeight: 400, overflowY: 'auto' }}>
               {data?.topLists?.customers?.map((customer: any, index: number) => (
-                <div key={index} style={{ 
-                  padding: '12px 0', 
+                <div key={index} style={{
+                  padding: '12px 0',
                   borderBottom: '1px solid #f0f0f0',
                   display: 'flex',
                   justifyContent: 'space-between'
@@ -206,7 +206,7 @@ const Dashboard: React.FC = () => {
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontWeight: 'bold', color: '#1890ff' }}>
-                      ¥{customer.totalAmount?.toLocaleString()}
+                      ${customer.totalAmount?.toLocaleString()}
                     </div>
                     <div style={{ color: '#999', fontSize: 12 }}>
                       {customer.totalOrders} 订单
@@ -238,7 +238,7 @@ const Dashboard: React.FC = () => {
                   <div style={{ fontWeight: 'bold', color: '#1890ff' }}>
                     销量：{product.salesCount || 0}
                   </div>
-                  <div style={{ color: '#999', fontSize: 12 }}>¥{product.price?.toLocaleString()}</div>
+                  <div style={{ color: '#999', fontSize: 12 }}>${product.price?.toLocaleString()}</div>
                 </div>
               </div>
             ))}

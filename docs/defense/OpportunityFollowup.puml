@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+actor Sales
+actor Manager
+rectangle System {
+  Sales -- (Create Opportunity)
+  Sales -- (Edit Opportunity)
+  Sales -- (View Opportunity)
+  Sales -- (Import Opportunities)
+  Manager -- (Batch Update Stage)
+  Manager -- (Export Opportunities)
+}
+@enduml

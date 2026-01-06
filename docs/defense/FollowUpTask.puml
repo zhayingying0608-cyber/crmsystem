@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+actor Sales
+actor Support
+rectangle System {
+  Sales -- (Create FollowUp)
+  Sales -- (Schedule Task)
+  Support -- (Handle Task)
+}
+@enduml
