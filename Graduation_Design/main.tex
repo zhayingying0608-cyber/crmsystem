@@ -1,0 +1,199 @@
+% main.tex - 根据您的要求重构的主控文件
+\documentclass[12pt, a4paper]{article} % 使用 article 类，更容易自定义
+
+% ========== 1. 页面设置（严格遵守您提供的尺寸） ==========
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm, headheight=33pt, headsep=0.36cm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+% 页眉：学校图标，页眉距纸张顶端1.5cm
+\chead{\includegraphics[height=28pt]{images/school_logo1}}
+% 页脚：页码居中，设置高度
+\cfoot{\footnotesize \thepage}
+\setlength{\footskip}{1.75cm} % 页脚高度
+
+% 定义摘要/目录页样式：保留页眉（学校图标），保留页脚页码
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}
+  \chead{\includegraphics[height=28pt]{images/school_logo1}}
+  \cfoot{\footnotesize \thepage}
+}
+
+% ========== 2. 字体设置（使用macOS系统中文字体） ==========
+\usepackage{fontspec}
+\setmainfont{Times New Roman} % 西文、数字主字体
+\usepackage{xeCJK}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont{Songti SC}           % 宋体，用于正文
+\setCJKsansfont{Heiti SC}            % 黑体，用于标题
+\setCJKmonofont{Songti SC}           % 系统无楷体，回退到宋体
+% 定义 ctex 中文字族别名（zhsong/zhhei/zhkai/zhfs）
+\setCJKfamilyfont{zhsong}{Songti SC}
+\setCJKfamilyfont{zhhei}{Heiti SC}
+\setCJKfamilyfont{zhkai}{Songti SC}
+\setCJKfamilyfont{zhfs}{Songti SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\newfontfamily\coverenglishfont{Times New Roman}
+
+% ========== 3. 行距与段落 ==========
+\usepackage{setspace}
+\onehalfspacing % 1.5倍行距
+\usepackage{indentfirst} % 首行缩进
+\setlength{\parindent}{2em} % 缩进2字符
+
+% ========== 4. 标题格式定制（核心，严格对应1,2,3级标题要求） ==========
+\usepackage{titlesec}
+\renewcommand{\thesection}{\chinese{section}、}
+\renewcommand{\thesubsection}{（\chinese{subsection}）}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\titleformat{\section} % 一级标题 (章，如“1 绪论”)
+  {\centering\bfseries\zihao{3}} % 三号黑体居中
+  {\thesection}{0em}{}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+
+\titleformat{\subsection} % 二级标题 (节，如“1.1 研究背景”)
+  {\bfseries\zihao{4}} % 四号黑体居左顶格
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\titleformat{\subsubsection} % 三级标题
+  {\bfseries\zihao{-4}} % 小四号黑体居左顶格
+  {\thesubsubsection}{0.75em}{}
+\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% 在目录中显示到第三级标题
+\setcounter{tocdepth}{3}
+% 重定义目录标题格式为小二号黑体居中
+\renewcommand{\contentsname}{\centerline{\zihao{-2}\CJKfamily{zhhei}\bfseries 目\quad 录}}
+% 重定义目录格式
+\usepackage{titletoc}
+\titlecontents{section}
+              [0em]
+              {\zihao{4}\CJKfamily{zhsong}}
+              {\contentslabel{2.5em}}
+              {}
+              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+\titlecontents{subsection}
+              [2em]
+              {\zihao{-4}\CJKfamily{zhsong}}
+              {\contentslabel{3em}}
+              {}
+              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+\titlecontents{subsubsection}
+              [4em]
+              {\zihao{-4}\CJKfamily{zhkai}}
+              {\contentslabel{2em}}
+              {}
+              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+
+% ========== 5. 图表格式定制（严格对应五号字、题注黑体要求） ==========
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\DeclareCaptionFont{five}{\zihao{5}} % 定义五号字体
+\captionsetup[figure]{format=plain, labelsep=space, font={five, bf}, justification=centering}
+\captionsetup[table]{format=plain, labelsep=space, font={five, bf}, position=top}
+% 图表浮动包，确保图表出现在引用位置附近
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][]{%
+  \origfigure[H]% 默认使用 [H] 强制位置
+  \centering
+}{\endorigfigure}
+
+% ========== 6. 数学公式、代码、算法环境（保持原模板优势） ==========
+\usepackage{xcolor} % 颜色支持（必须在listings之前加载）
+\usepackage{amsmath} % 数学公式
+\newcommand{\eqnum}[1]{\tag{\theequation#1}} % 公式编号
+\usepackage{listings} % 代码
+\lstset{
+    basicstyle=\zihao{5}\ttfamily, % 代码五号
+    backgroundcolor=\color{gray!5},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{lightgray},
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    commentstyle=\color{green!50!black},
+    language=Java % JavaScript代码使用Java语法高亮近似
+}
+\usepackage[ruled]{algorithm2e} % 算法
+\SetAlCapFnt{\zihao{5}} % 算法标题五号
+\SetAlgoCaptionSeparator{~} % 标题分隔符
+
+% ========== 7. 参考文献设置（GB/T 7714-2015 格式） ==========
+\usepackage[style=gb7714-2015, backend=biber, gbmedium=false]{biblatex}
+\addbibresource{reference/references.bib} % 您的参考文献数据库文件
+\renewcommand{\bibfont}{\zihao{5}} % 参考文献内容五号
+
+% ========== 8. 其他实用宏包 ==========
+\usepackage[normalem]{ulem} % 下划线支持换行（封面用）
+\usepackage{booktabs} % 三线表
+\usepackage{multirow} % 合并表格行
+\usepackage{makecell} % 表格内换行
+\usepackage{hyperref} % 超链接，使目录可点击
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black}
+
+% ========== 9. 自定义命令简化输入 ==========
+\newcommand{\mykeywords}[1]{\textbf{关键词：} #1} % 中文关键词格式
+\newcommand{\mykeywordsEn}[1]{\textbf{Keywords:} #1} % 英文关键词格式
+
+% ========== 文档开始 ==========
+\begin{document}
+\graphicspath{{images/}} % 必须包含这行，解决路径报错
+
+% ----- 封面页 -----
+\input{chapters/cover}
+\clearpage
+
+% ----- 中文摘要页 (独占一页) -----
+\pagenumbering{Roman} % 摘要目录页码用罗马数字
+\input{chapters/abstract_zh.tex} % 创建此文件，内容见下方
+\newpage
+
+% ----- 英文摘要页 (独占一页) -----
+\input{chapters/abstract_en.tex} % 创建此文件
+\newpage
+
+% ----- 目录页 -----
+\tableofcontents
+\newpage
+
+% ----- 正文 -----
+\pagenumbering{arabic} % 正文页码用阿拉伯数字
+\setcounter{page}{1} % 从1开始
+
+\input{chapters/chapter1_intro.tex} % 第一章 绪论
+\clearpage
+\input{chapters/chapter2_tech.tex}  % 第二章 系统关键技术
+\clearpage
+\input{chapters/chapter3_analysis.tex} % 第三章 系统分析
+\clearpage
+\input{chapters/chapter4_design} % 第四章 系统设计
+\clearpage
+\input{chapters/chapter5_detail} % 第五章 系统详细设计
+\clearpage
+\input{chapters/chapter6_test} % 第六章 系统测试
+\clearpage
+\input{chapters/chapter7_conclusion.tex} % 第七章 结论
+
+% ----- 参考文献 -----
+\clearpage
+\printbibliography[heading=bibintoc,title={参考文献}] % 自动生成符合国标的参考文献列表
+
+% ----- 致谢 -----
+\clearpage
+\input{chapters/acknowledgements.tex}
+
+% ----- 附录 -----
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\phantomsection
+\addcontentsline{toc}{section}{附录}
+\input{chapters/appendix.tex}
+
+\end{document}

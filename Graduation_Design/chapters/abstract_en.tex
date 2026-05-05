@@ -1,0 +1,21 @@
+% abstract_en.tex
+\begin{center}
+    \zihao{-2}\bfseries Design and Development of a Manufacturing Enterprise Customer Relationship Management System Based on Data Analysis \\
+    \vspace{2em}
+    {\zihao{3}\bfseries ABSTRACT} \\
+    \vspace{1em}
+\end{center}
+\zihao{-4}
+
+A quick walk through several local small and medium-sized automotive manufacturers reveals a recurring picture: customer profiles, order details and even payment records are still kept in spreadsheets, paper logs, or scattered chat histories. Reconciling figures across departments relies on manual copy-paste, and most of the time spent on monthly reports goes into moving data around rather than analyzing it. Off-the-shelf commercial CRM products do exist, yet they are often priced beyond what these enterprises can absorb, take months to deploy, or fail to address the analytical needs specific to the automotive sector.
+
+Against this backdrop, this thesis designs and implements a CRM system tailored to the daily operations of automotive manufacturers, with built-in data analysis capabilities. The technical stack follows a decoupled B/S pattern: React 18 with TypeScript on the frontend, Express.js exposing RESTful APIs on the backend, and MongoDB as the data store. The choice of MongoDB over the more familiar MySQL is mainly driven by the structure of automotive orders --- each order carries more than twenty vehicle-related fields (manufacturer, model, year, mileage, fuel type, gearbox and so on). Mapping such records to a relational schema would force multiple tables and JOIN operations, while a single nested document in MongoDB captures the same information with far less friction.
+
+The system serves two complementary goals. The first is to keep day-to-day operations flowing smoothly: tracking customers across their full lifecycle from prospect to churn, advancing orders from creation to delivery, pushing sales opportunities through a seven-stage funnel, and supporting contracts, inventory and approval workflows. In total, it covers 17 data models and 155 API endpoints. The second goal is to turn accumulated business data into actionable insights. An RFM-based valuation routine segments customers into eight categories along recency, frequency and monetary dimensions, with a tailored management strategy attached to each. MongoDB aggregation pipelines power industry-specific analyses including vehicle model popularity, price range distribution and fuel type composition, with results rendered as interactive ECharts visualizations.
+
+Functional and performance testing confirms that all modules behave as expected, and the average API response time stays below 300ms under a load of 100 concurrent users. Areas such as sales forecasting accuracy and mobile responsiveness still leave room for improvement, but as an entry point that helps small manufacturers move from manual processes toward data-driven management, the system meets its intended targets.
+
+\vspace{1em}
+\noindent
+{\zihao{-4}\bfseries Keywords:} Customer Relationship Management; Data Analysis; RFM Model; MongoDB Aggregation Pipeline; Automotive Manufacturing; React
+\thispagestyle{frontmatter}

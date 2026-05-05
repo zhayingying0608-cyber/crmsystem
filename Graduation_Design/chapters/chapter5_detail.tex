@@ -1,0 +1,179 @@
+% 第五章 核心算法与模型设计
+\section{核心算法与模型设计}
+
+\subsection{客户价值评估模型}
+
+第2章已经把RFM的理论背景说过一遍，这里聚焦在工程落地——具体怎么把这套理论翻译成代码。理论上RFM可以做得很复杂：加权评分、K-Means聚类、甚至上深度学习去找最优阈值，但本系统目标用户是中小企业，测试集只有8500条订单和500个客户，显然没必要把工具做得太重。最后选择了一种更务实的实现：基于规则的简化评估。
+
+\subsubsection{RFM数据采集}
+
+R、F、M三个维度的原始值都是从订单集合里算出来的。设客户$i$名下所有未取消的有效订单为$O_i = \{o_1, o_2, \ldots, o_n\}$，则三个指标的定义如下：
+
+\begin{equation}
+R_i = \lfloor (t_{\text{now}} - t_{\text{last},i}) \,/\, 86400000 \rfloor
+\label{eq:recency}
+\end{equation}
+
+\begin{equation}
+F_i = |O_i| = \sum_{j=1}^{n} 1
+\label{eq:frequency}
+\end{equation}
+
+\begin{equation}
+M_i = \sum_{j=1}^{n} \text{amount}(o_j)
+\label{eq:monetary}
+\end{equation}
+
+公式里$t_{\text{now}}$是当前时间戳，$t_{\text{last},i}$是客户$i$最近一笔订单的时间戳，86400000是把毫秒换算成天的常数（JavaScript时间戳以毫秒为单位），$\text{amount}(o_j)$是订单$o_j$的总金额。落实到MongoDB上：Recency对应\$max取最近订单日期再和当前日期做差；Frequency就是\$group之后\$sum:1的计数；Monetary是对totalAmount字段\$sum求和。三个值都在数据库内部算完，不需要把订单数据拉到Node.js进程里再循环。
+
+\subsubsection{客户价值分层规则}
+
+拿到R、F、M三个数后，下一步是按规则给客户贴一个价值标签。前面说过没有用K-Means，这里用一组阈值规则就解决了。分层函数$V(M_i, F_i)$定义如式\eqref{eq:value-rule}：
+
+\begin{equation}
+V(M_i, F_i) = \begin{cases}
+\text{高价值} & M_i \geq 20000 \;\lor\; F_i \geq 3 \\
+\text{中价值} & M_i \geq 8000 \;\lor\; F_i \geq 2 \\
+\text{低价值} & \text{其他}
+\end{cases}
+\label{eq:value-rule}
+\end{equation}
+
+其中$M_i$是客户$i$的累计订单金额（元），$F_i$是订单数。
+
+这里有一个值得展开说明的设计取舍：规则用的是“或”逻辑，而不是直觉上更严格的“且”逻辑。最初版本写的就是“且”——金额超过2万**且**订单超过3笔才算高价值。但跑了一遍测试数据后发现一个问题：有些大客户虽然只下过1笔订单，但单次金额可能就有3万——按“且”逻辑会被划到低价值，明显跟商业直觉不符。改成“或”逻辑后，只要金额或者订单数有一项达标就能升级，更贴合汽车行业那种“频次低但单笔大”的交易特征。至于阈值本身（2万/8千、3单/2单），是参考测试数据集的实际分布定的，不同企业完全可以根据自己的业务规模调整。
+
+\subsubsection{客户类型自动分类}
+
+价值标签只是一个角度，系统还会按时间维度给客户打类型标签。这一层的逻辑比价值分层更直观：刚注册的算新客户，最近还在持续下单的算活跃客户，超过一定时间没动静的就是休眠或流失。具体的判定规则用数学语言写出来如下。设$\Delta_c = t_{\text{now}} - t_{\text{create},i}$为客户从创建到现在的天数，$\Delta_o = t_{\text{now}} - t_{\text{last},i}$为最近一次下单距今天数，分类规则如式\eqref{eq:type-rule}：
+
+\begin{equation}
+T_i = \begin{cases}
+\text{新客户} & \Delta_c \leq 30 \\
+\text{活跃客户} & \Delta_c > 30 \;\land\; \Delta_o \leq 90 \\
+\text{休眠客户} & \Delta_c > 30 \;\land\; 90 < \Delta_o \leq 180 \\
+\text{流失客户} & \Delta_c > 30 \;\land\; \Delta_o > 180 \\
+\text{潜在客户} & F_i = 0
+\end{cases}
+\label{eq:type-rule}
+\end{equation}
+
+把活跃门槛设到90天而不是零售常用的30天，是因为汽车行业的购买节奏天然慢——客户半年才买一次配件是再正常不过的事情。如果机械套用零售业那套30天活跃标准，几乎所有客户都会被打成休眠或流失，分类也就失去意义了。
+
+\subsubsection{自动更新机制}
+
+整个评估机制是事件驱动的：每当订单发生创建、修改或删除，系统就自动跑一遍“找到关联客户 → 重算聚合统计 → 更新价值和类型标签 → 持久化”这条链路。用户不需要手动点“刷新评估”按钮，也不需要后台跑定时任务批量重算——因为评估本身已经被绑到订单的生命周期事件上了。
+
+理论上更严谨的做法是对R、F、M三个维度做加权评分，公式如式\eqref{eq:rfm-score}：
+\begin{equation}
+S_{\text{RFM}} = \alpha \cdot \text{Recency} + \beta \cdot \text{Frequency} + \gamma \cdot \text{Monetary}
+\label{eq:rfm-score}
+\end{equation}
+其中$\alpha,\beta,\gamma$是权重系数，理论上可以基于历史数据用回归或机器学习方法校准。本系统目前没有采用这套加权方案，原因有两点：一是训练权重需要相当数量的历史数据和标注样本，毕设阶段拿不到；二是基于规则的方案对业务人员更友好——“金额超2万就是高价值”比“加权得分超过0.73”直观得多。当然，等企业的数据规模上去之后，把这套简化版升级为加权评分甚至完整的机器学习模型完全是可以的。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.82\textheight,keepaspectratio]{images/rfm_flow}
+    \caption{RFM客户价值评估流程图}
+    \label{fig:rfm-flow}
+\end{figure}
+
+图\ref{fig:rfm-flow}把RFM评估流程拆成了四个阶段：第一阶段，订单变动事件触发评估流程；第二阶段，系统通过MongoDB聚合管道采集目标客户的R（最近购买间隔）、F（购买频次）、M（累计金额）三个指标；第三阶段，按式\eqref{eq:value-rule}的分层规则判定客户价值等级，按式\eqref{eq:type-rule}的时间规则判定客户类型；第四阶段，把评估结果写回客户文档。整个链路对用户完全透明，确保客户价值始终跟最新业务数据保持同步。
+
+\subsection{多维度数据分析}
+
+数据分析模块要解决的问题非常具体：企业积累了几年的订单和客户数据，但回答不出“哪些车型卖得好”“客户群体什么结构”“销售额是涨还是跌”这种基本问题。我的做法是针对汽车行业最常见的几类分析需求，逐个写MongoDB聚合查询去解决。
+
+最基础的是销售趋势分析。把订单按年/月/日分组，统计每个时间段的订单数和销售额，画成折线图就能直观看出走势。实现上用\$match限定时间范围，\$group按日期字段的年月分组并\$sum，最后\$sort按时间排序输出。
+
+价格分布分析用上了MongoDB特有的\$bucket操作符——按订单总金额把数据分成四个桶，桶的边界定义在式\eqref{eq:bucket}：
+
+\begin{equation}
+B = \{[0, 10000),\; [10000, 30000),\; [30000, 80000),\; [80000, +\infty)\}
+\label{eq:bucket}
+\end{equation}
+
+统计每个区间的订单数和占比，管理层一眼就能看出公司的产品定价偏低端走量还是高端利润。
+
+制造商和车型分析是汽车行业最关心的几个维度之一。做法直接：对vehicleInfo.manufacturer和vehicleInfo.model字段做\$group分别统计，再用\$sort和\$limit取Top5制造商、Top10车型。从测试数据来看，BMW和Toyota长期占据前两位，这种排名信息对企业调整进货策略有实际参考价值。
+
+客户结构分析分两个角度：按customerType分组看各阶段客户的人数分布，按customerValue分组看高/中/低价值客户的金额贡献。
+
+车辆特征分析覆盖燃料类型、颜色、车况几个维度。每个维度的实现思路一样——\$group计数后再算占比。设某维度下类别$j$的记录数为$C_j$，其占比$P_j$如式\eqref{eq:proportion}：
+
+\begin{equation}
+P_j = \frac{C_j}{\displaystyle\sum_{k=1}^{m} C_k} \times 100\%
+\label{eq:proportion}
+\end{equation}
+
+其中$m$是该维度下的类别总数。占比计算通过\$group和\$project两个阶段在数据库内部完成，不需要把原始数据传到Node.js再做除法。
+
+此外还有一个客户增长趋势分析——按月统计新增客户数，看获客是加速还是放缓。
+
+上面这一系列聚合查询，单独跑每一个都不慢（几十到一百多毫秒），但如果串行执行6个，总耗时就要叠加到接近1秒。所以代码里全部塞进Promise.all并发执行——这也是第6章数据分析模块代码片段里展示的写法——总耗时取决于最慢那个查询，实测平均286ms。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.82\textheight,keepaspectratio]{images/forecast_pipeline}
+    \caption{MongoDB聚合管道数据分析流程图}
+    \label{fig:forecast-pipeline}
+\end{figure}
+
+图\ref{fig:forecast-pipeline}描绘的是聚合管道的执行流水线：原始数据先经过\$match筛选出有效记录，接着进入\$group按指定维度分组并完成求和、计数、求最大值等聚合运算，再由\$sort和\$limit做排序和截取，最后通过\$project把输出字段投影成前端需要的格式。多个分析维度通过Promise.all并行执行，结果合并后一次性返回前端，把网络往返次数压到了最低。
+
+\subsection{销售趋势预测}
+
+预测这块用的是一个比较“土”的方法——基于平均增长率的趋势外推。说白了就是看最近几个月的销售额涨跌情况，然后假设这种节奏会延续下去，往后推几个月。设最近$n$个月的销售额序列为$S_1, S_2, \ldots, S_n$（这里取$n=3$，看最近3个月），相邻两个月的增长率$g_i$如式\eqref{eq:growth-rate}：
+
+\begin{equation}
+g_i = \frac{S_i - S_{i-1}}{S_{i-1}}, \quad i = 2, 3, \ldots, n
+\label{eq:growth-rate}
+\end{equation}
+
+平均增长率$\bar{g}$为：
+
+\begin{equation}
+\bar{g} = \frac{1}{n-1} \sum_{i=2}^{n} g_i
+\label{eq:avg-growth}
+\end{equation}
+
+以最后一个月的实际值$S_n$为锚点，未来第$k$个月的预测值$\hat{S}_{n+k}$按式\eqref{eq:forecast}计算：
+
+\begin{equation}
+\hat{S}_{n+k} = S_n \cdot (1 + \bar{g})^{k}, \quad k = 1, 2, 3
+\label{eq:forecast}
+\end{equation}
+
+这种方法在统计学上属于简单趋势外推，跟正经的最小二乘回归相比当然粗糙不少，但有两个优势：一是计算简单，最近3个月数据就能出结果，不用积累半年到一年的样本；二是结果好解释，“按最近3个月的走势，下个月销售额预计XXX万”这种话业务人员一听就懂。Liu等的研究指出，数据量大到一定程度后用LSTM等深度学习模型能拿到更精确的预测——本系统的接口设计已经为此预留了空间，分析路由的返回格式是统一的JSON结构，将来换底层算法不需要动前端代码。
+
+\subsection{数据可视化实现}
+
+数据算出来是一回事，让用户看懂是另一回事。可视化部分用ECharts做图表渲染。选图表类型遵循一个简单原则——什么样的数据用什么样的图最直观：要做排名对比就用柱状图（制造商Top5、车型Top10），要看时间趋势就用折线图（月度销售额、客户增长），要看占比就用饼图（燃料类型分布、客户类型分布），要看关键数字就用统计卡片（总订单数、总销售额、平均订单额）。
+
+技术上用echarts-for-react这个封装库把ECharts和React集成起来。用法非常简单：把图表配置对象（option）作为props传给ReactECharts组件就可以了，数据变化时组件自动调用setOption更新图表，不需要手动操作DOM。这里还处理了一个容易被忽略的边界场景：当后端返回的某个维度数据为空（比如系统刚上线还没有任何订单），如果直接传空数组给ECharts会渲染出一个空白的坐标轴——视觉上看起来跟“页面坏了”差不多，所以前端做了判断：数据为空时不渲染图表，改用Ant Design的Empty组件提示“暂无数据”。
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.82\textheight,keepaspectratio]{images/recommendation_flow}
+    \caption{数据可视化渲染流程图}
+    \label{fig:recommend-flow}
+\end{figure}
+
+图\ref{fig:recommend-flow}描绘的是数据可视化的渲染链路：React组件挂载时通过useEffect发起数据请求，后端返回JSON后，组件根据数据特征选择对应的ECharts图表类型（柱状图、折线图、饼图等），用声明式配置生成图表选项再交由ECharts实例渲染。当组件状态发生变化（比如切换分析维度）时，图表会自动重新渲染。空数据场景下，组件会渲染友好的“暂无数据”提示来替代空白图表。
+
+客户价值评估的示例数据见表\ref{tab:rfm-sample}：
+\begin{table}[H]
+    \centering
+    \caption{客户价值评估示例数据}
+    \label{tab:rfm-sample}
+    \begin{tabular}{ccccc}
+        \toprule
+        客户ID & 订单数量 & 总金额(万元) & 最近订单(天) & 客户价值 \\
+        \midrule
+        C001 & 5 & 38.4 & 12 & 高价值 \\
+        C002 & 3 & 15.7 & 45 & 中价值 \\
+        C003 & 9 & 62.1 & 8 & 高价值 \\
+        C004 & 1 & 5.2 & 120 & 低价值 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

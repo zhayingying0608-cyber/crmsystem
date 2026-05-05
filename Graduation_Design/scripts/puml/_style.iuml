@@ -1,0 +1,86 @@
+' ============================================================
+' StarUML 黑白手绘风 — 通用 PlantUML 样式
+' 在每个 .puml 文件顶部用 !include _style.iuml 引入
+' ============================================================
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam monochrome true
+skinparam roundCorner 6
+skinparam dpi 180
+skinparam linetype polyline
+
+skinparam defaultFontName "STHeiti"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #000000
+skinparam ArrowColor #000000
+skinparam ArrowFontColor #000000
+skinparam noteFontColor #000000
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor #000000
+
+' ----- 用例图 -----
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  BorderThickness 1.2
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.2
+  FontColor #000000
+}
+
+' ----- 类图 -----
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  ArrowColor #000000
+  AttributeFontColor #000000
+  HeaderBackgroundColor #FFFFFF
+  StereotypeFontColor #000000
+  BorderThickness 1.2
+}
+
+' ----- 顺序图 -----
+skinparam sequence {
+  ArrowColor #000000
+  ArrowFontColor #000000
+  ActorBorderColor #000000
+  ActorBackgroundColor #FFFFFF
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #000000
+  ParticipantFontColor #000000
+  GroupBackgroundColor #FFFFFF
+  GroupBorderColor #000000
+  GroupFontColor #000000
+  BoxBackgroundColor #FFFFFF
+  BoxBorderColor #000000
+}
+
+' ----- 活动图 -----
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+  ArrowColor #000000
+  FontColor #000000
+}
+skinparam activityDiamond {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
