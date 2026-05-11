@@ -15,8 +15,9 @@ import {
   InputNumber,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, WarningOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, WarningOutlined, DownloadOutlined, UploadOutlined, AppstoreOutlined } from '@ant-design/icons';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -169,6 +170,7 @@ const Products: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await api.get('/products/export', {
+        params: filters,
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -333,6 +335,14 @@ const Products: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Products"
+        pillIcon={<AppstoreOutlined />}
+        title="产品管理"
+        gradientSuffix="· Catalog"
+        subtitle="维护产品目录、库存阈值与销售价格。"
+        accent="indigo"
+      />
       {alertProducts.length > 0 && (
         <Alert
           message={`库存预警：有 ${alertProducts.length} 个产品库存低于10件`}

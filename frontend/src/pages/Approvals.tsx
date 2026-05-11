@@ -6,11 +6,12 @@ import {
 } from 'antd';
 import {
     PlusOutlined, SearchOutlined, EyeOutlined, DeleteOutlined,
-    CheckOutlined, CloseOutlined, RollbackOutlined
+    CheckOutlined, CloseOutlined, RollbackOutlined, AuditOutlined
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import dayjs from 'dayjs';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -72,7 +73,7 @@ const Approvals: React.FC = () => {
                 }
             });
             setApprovals(response.data.approvals);
-            setPagination({ ...pagination, total: response.data.pagination.total });
+            setPagination(prev => ({ ...prev, total: response.data.pagination.total }));
         } catch (error) {
             message.error('获取审批列表失败');
         }
@@ -320,7 +321,14 @@ const Approvals: React.FC = () => {
 
     return (
         <div>
-            {/* 统计卡片 */}
+            <PageHeader
+                pill="Approvals"
+                pillIcon={<AuditOutlined />}
+                title="审批中心"
+                gradientSuffix="· Approval"
+                subtitle="我发起的与待我处理的审批工作流。"
+                accent="amber"
+            />
             <Row gutter={16} style={{ marginBottom: 16 }}>
                 <Col span={6}>
                     <Card>

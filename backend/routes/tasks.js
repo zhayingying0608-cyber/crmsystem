@@ -49,111 +49,6 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// 获取单个任务详情
-router.get('/:id', auth, async (req, res) => {
-  try {
-    const task = await Task.findById(req.params.id)
-      .populate('assignedTo', 'name username')
-      .populate('completedBy', 'name username');
-    if (!task) {
-      return res.status(404).json({ message: '任务不存在' });
-    }
-    res.json(task);
-  } catch (error) {
-    res.status(500).json({ message: '获取任务详情失败', error: error.message });
-  }
-});
-
-// 创建任务
-router.post('/', auth, async (req, res) => {
-  try {
-    let assignedToName = '';
-    if (req.body.assignedTo) {
-      const user = await User.findById(req.body.assignedTo);
-      assignedToName = user ? user.name || user.username : '';
-    }
-
-    const task = new Task({
-      ...req.body,
-      assignedToName
-    });
-    await task.save();
-    res.status(201).json(task);
-  } catch (error) {
-    res.status(400).json({ message: '创建任务失败', error: error.message });
-  }
-});
-
-// 更新任务
-router.put('/:id', auth, async (req, res) => {
-  try {
-    if (req.body.assignedTo) {
-      const user = await User.findById(req.body.assignedTo);
-      req.body.assignedToName = user ? user.name || user.username : '';
-    }
-
-    if (req.body.status === '已完成' && !req.body.completedAt) {
-      req.body.completedAt = new Date();
-      req.body.completedBy = req.user.userId;
-    }
-
-    const task = await Task.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
-    if (!task) {
-      return res.status(404).json({ message: '任务不存在' });
-    }
-    res.json(task);
-  } catch (error) {
-    res.status(400).json({ message: '更新任务失败', error: error.message });
-  }
-});
-
-// 删除任务
-router.delete('/:id', auth, async (req, res) => {
-  try {
-    const task = await Task.findByIdAndDelete(req.params.id);
-    if (!task) {
-      return res.status(404).json({ message: '任务不存在' });
-    }
-    res.json({ message: '任务删除成功' });
-  } catch (error) {
-    res.status(500).json({ message: '删除任务失败', error: error.message });
-  }
-});
-
-// 批量更新任务状态
-router.put('/batch/update-status', auth, async (req, res) => {
-  try {
-    const { ids, status } = req.body;
-    const updateData = { status };
-    if (status === '已完成') {
-      updateData.completedAt = new Date();
-      updateData.completedBy = req.user.userId;
-    }
-    await Task.updateMany(
-      { _id: { $in: ids } },
-      { $set: updateData }
-    );
-    res.json({ message: '批量更新成功' });
-  } catch (error) {
-    res.status(500).json({ message: '批量更新失败', error: error.message });
-  }
-});
-
-// 批量删除任务
-router.delete('/batch/delete', auth, async (req, res) => {
-  try {
-    const { ids } = req.body;
-    await Task.deleteMany({ _id: { $in: ids } });
-    res.json({ message: '批量删除成功' });
-  } catch (error) {
-    res.status(500).json({ message: '批量删除失败', error: error.message });
-  }
-});
-
 // 获取我的任务
 router.get('/my/tasks', auth, async (req, res) => {
   try {
@@ -205,7 +100,7 @@ router.get('/export', auth, async (req, res) => {
       .populate('assignedTo', 'name username')
       .populate('completedBy', 'name username')
       .sort({ createdAt: -1 });
-    
+
     const headers = [
       { key: 'title', label: '标题' },
       { key: 'description', label: '描述' },
@@ -221,9 +116,9 @@ router.get('/export', auth, async (req, res) => {
       { key: 'completedAt', label: '完成时间' },
       { key: 'createdAt', label: '创建时间' }
     ];
-    
+
     const excelBuffer = exportToExcel(tasks, headers, '任务数据');
-    
+
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename=任务数据_${new Date().toISOString().split('T')[0]}.xlsx`);
     res.send(excelBuffer);
@@ -259,13 +154,48 @@ router.get('/import/template', auth, async (req, res) => {
   }
 });
 
+// 获取单个任务详情
+router.get('/:id', auth, async (req, res) => {
+  try {
+    const task = await Task.findById(req.params.id)
+      .populate('assignedTo', 'name username')
+      .populate('completedBy', 'name username');
+    if (!task) {
+      return res.status(404).json({ message: '任务不存在' });
+    }
+    res.json(task);
+  } catch (error) {
+    res.status(500).json({ message: '获取任务详情失败', error: error.message });
+  }
+});
+
+// 创建任务
+router.post('/', auth, async (req, res) => {
+  try {
+    let assignedToName = '';
+    if (req.body.assignedTo) {
+      const user = await User.findById(req.body.assignedTo);
+      assignedToName = user ? user.name || user.username : '';
+    }
+
+    const task = new Task({
+      ...req.body,
+      assignedToName
+    });
+    await task.save();
+    res.status(201).json(task);
+  } catch (error) {
+    res.status(400).json({ message: '创建任务失败', error: error.message });
+  }
+});
+
 // 导入任务数据
 router.post('/import', auth, upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: '请上传文件' });
     }
-    
+
     const headers = [
       { key: 'title', label: '标题' },
       { key: 'description', label: '描述' },
@@ -279,20 +209,20 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
       { key: 'tags', label: '标签' },
       { key: 'notes', label: '备注' }
     ];
-    
+
     const importedData = importFromExcel(req.file.buffer, headers, {
       skipFirstRow: true,
       validate: (item, rowIndex) => {
         return validateRequiredFields(item, ['title']);
       }
     });
-    
+
     const results = {
       success: [],
       failed: [],
       total: importedData.length
     };
-    
+
     for (const item of importedData) {
       try {
         // 查找负责人
@@ -305,12 +235,12 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
             assignedToName = user.name || user.username;
           }
         }
-        
+
         // 处理标签
-        const tags = item.tags && typeof item.tags === 'string' 
-          ? item.tags.split(',').map(t => t.trim()).filter(t => t) 
+        const tags = item.tags && typeof item.tags === 'string'
+          ? item.tags.split(',').map(t => t.trim()).filter(t => t)
           : [];
-        
+
         // 处理关联对象
         const relatedTo = item.relatedToType && item.relatedToName
           ? {
@@ -318,7 +248,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
               name: item.relatedToName
             }
           : undefined;
-        
+
         const taskData = {
           title: item.title,
           description: item.description,
@@ -332,7 +262,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
           tags,
           notes: item.notes
         };
-        
+
         const task = new Task(taskData);
         await task.save();
         results.success.push(task);
@@ -343,7 +273,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
         });
       }
     }
-    
+
     res.json({
       message: `导入完成：成功 ${results.success.length} 条，失败 ${results.failed.length} 条`,
       results
@@ -353,5 +283,74 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
   }
 });
 
-module.exports = router;
+// 批量更新任务状态
+router.put('/batch/update-status', auth, async (req, res) => {
+  try {
+    const { ids, status } = req.body;
+    const updateData = { status };
+    if (status === '已完成') {
+      updateData.completedAt = new Date();
+      updateData.completedBy = req.user.userId;
+    }
+    await Task.updateMany(
+      { _id: { $in: ids } },
+      { $set: updateData }
+    );
+    res.json({ message: '批量更新成功' });
+  } catch (error) {
+    res.status(500).json({ message: '批量更新失败', error: error.message });
+  }
+});
 
+// 更新任务
+router.put('/:id', auth, async (req, res) => {
+  try {
+    if (req.body.assignedTo) {
+      const user = await User.findById(req.body.assignedTo);
+      req.body.assignedToName = user ? user.name || user.username : '';
+    }
+
+    if (req.body.status === '已完成' && !req.body.completedAt) {
+      req.body.completedAt = new Date();
+      req.body.completedBy = req.user.userId;
+    }
+
+    const task = await Task.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+    if (!task) {
+      return res.status(404).json({ message: '任务不存在' });
+    }
+    res.json(task);
+  } catch (error) {
+    res.status(400).json({ message: '更新任务失败', error: error.message });
+  }
+});
+
+// 批量删除任务
+router.delete('/batch/delete', auth, async (req, res) => {
+  try {
+    const { ids } = req.body;
+    await Task.deleteMany({ _id: { $in: ids } });
+    res.json({ message: '批量删除成功' });
+  } catch (error) {
+    res.status(500).json({ message: '批量删除失败', error: error.message });
+  }
+});
+
+// 删除任务
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const task = await Task.findByIdAndDelete(req.params.id);
+    if (!task) {
+      return res.status(404).json({ message: '任务不存在' });
+    }
+    res.json({ message: '任务删除成功' });
+  } catch (error) {
+    res.status(500).json({ message: '删除任务失败', error: error.message });
+  }
+});
+
+module.exports = router;

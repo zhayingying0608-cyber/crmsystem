@@ -14,9 +14,10 @@ import {
     Row,
     Col
 } from 'antd';
-import { UserAddOutlined, ReloadOutlined } from '@ant-design/icons';
+import { UserAddOutlined, ReloadOutlined, GlobalOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -164,7 +165,14 @@ const PublicCustomers: React.FC = () => {
 
     return (
         <div>
-            <h2 style={{ marginBottom: 16 }}>公海客户</h2>
+            <PageHeader
+                pill="Public Pool"
+                pillIcon={<GlobalOutlined />}
+                title="公海客户"
+                gradientSuffix="· Pool"
+                subtitle="待领取或回收至公海的客户资源。"
+                accent="cyan"
+            />
 
             <Row gutter={16} style={{ marginBottom: 16 }}>
                 <Col span={8}>

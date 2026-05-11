@@ -54,95 +54,6 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// 获取单个合同详情
-router.get('/:id', auth, async (req, res) => {
-  try {
-    const contract = await Contract.findById(req.params.id).populate('customerId', 'name company email phone');
-    if (!contract) {
-      return res.status(404).json({ message: '合同不存在' });
-    }
-    res.json(contract);
-  } catch (error) {
-    res.status(500).json({ message: '获取合同详情失败', error: error.message });
-  }
-});
-
-// 创建合同
-router.post('/', auth, async (req, res) => {
-  try {
-    const contractNumber = await generateContractNumber();
-    const customer = await Customer.findById(req.body.customerId);
-    if (!customer) {
-      return res.status(404).json({ message: '客户不存在' });
-    }
-
-    const contract = new Contract({
-      ...req.body,
-      contractNumber,
-      customerName: customer.name
-    });
-    await contract.save();
-    res.status(201).json(contract);
-  } catch (error) {
-    res.status(400).json({ message: '创建合同失败', error: error.message });
-  }
-});
-
-// 更新合同
-router.put('/:id', auth, async (req, res) => {
-  try {
-    const contract = await Contract.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
-    if (!contract) {
-      return res.status(404).json({ message: '合同不存在' });
-    }
-    res.json(contract);
-  } catch (error) {
-    res.status(400).json({ message: '更新合同失败', error: error.message });
-  }
-});
-
-// 删除合同
-router.delete('/:id', auth, async (req, res) => {
-  try {
-    const contract = await Contract.findByIdAndDelete(req.params.id);
-    if (!contract) {
-      return res.status(404).json({ message: '合同不存在' });
-    }
-    res.json({ message: '合同删除成功' });
-  } catch (error) {
-    res.status(500).json({ message: '删除合同失败', error: error.message });
-  }
-});
-
-// 批量更新合同状态
-router.put('/batch/update-status', auth, async (req, res) => {
-  try {
-    const { ids, status } = req.body;
-    await Contract.updateMany(
-      { _id: { $in: ids } },
-      { $set: { status } }
-    );
-    res.json({ message: '批量更新成功' });
-  } catch (error) {
-    res.status(500).json({ message: '批量更新失败', error: error.message });
-  }
-});
-
-// 批量删除合同
-router.delete('/batch/delete', auth, async (req, res) => {
-  try {
-    const { ids } = req.body;
-    await Contract.deleteMany({ _id: { $in: ids } });
-    res.json({ message: '批量删除成功' });
-  } catch (error) {
-    res.status(500).json({ message: '批量删除失败', error: error.message });
-  }
-});
-
 // 获取合同统计
 router.get('/stats/summary', auth, async (req, res) => {
   try {
@@ -173,7 +84,7 @@ router.get('/export', auth, async (req, res) => {
     const contracts = await Contract.find()
       .populate('customerId', 'name company')
       .sort({ createdAt: -1 });
-    
+
     const headers = [
       { key: 'contractNumber', label: '合同编号' },
       { key: 'customerName', label: '客户姓名' },
@@ -189,9 +100,9 @@ router.get('/export', auth, async (req, res) => {
       { key: 'notes', label: '备注' },
       { key: 'createdAt', label: '创建时间' }
     ];
-    
+
     const excelBuffer = exportToExcel(contracts, headers, '合同数据');
-    
+
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename=合同数据_${new Date().toISOString().split('T')[0]}.xlsx`);
     res.send(excelBuffer);
@@ -225,6 +136,74 @@ router.get('/import/template', auth, async (req, res) => {
     res.send(excelBuffer);
   } catch (error) {
     res.status(500).json({ message: '导入模板生成失败', error: error.message });
+  }
+});
+
+// 批量更新合同状态
+router.put('/batch/update-status', auth, async (req, res) => {
+  try {
+    const { ids, status } = req.body;
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: '请提供有效的ID列表' });
+    }
+    if (!status) {
+      return res.status(400).json({ message: '请提供目标状态' });
+    }
+    await Contract.updateMany(
+      { _id: { $in: ids } },
+      { $set: { status } }
+    );
+    res.json({ message: '批量更新成功' });
+  } catch (error) {
+    res.status(500).json({ message: '批量更新失败', error: error.message });
+  }
+});
+
+// 批量删除合同
+router.delete('/batch/delete', auth, async (req, res) => {
+  try {
+    const { ids } = req.body;
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: '请提供有效的ID列表' });
+    }
+    await Contract.deleteMany({ _id: { $in: ids } });
+    res.json({ message: '批量删除成功' });
+  } catch (error) {
+    res.status(500).json({ message: '批量删除失败', error: error.message });
+  }
+});
+
+// 获取单个合同详情
+router.get('/:id', auth, async (req, res) => {
+  try {
+    const contract = await Contract.findById(req.params.id).populate('customerId', 'name company email phone');
+    if (!contract) {
+      return res.status(404).json({ message: '合同不存在' });
+    }
+    res.json(contract);
+  } catch (error) {
+    res.status(500).json({ message: '获取合同详情失败', error: error.message });
+  }
+});
+
+// 创建合同
+router.post('/', auth, async (req, res) => {
+  try {
+    const contractNumber = await generateContractNumber();
+    const customer = await Customer.findById(req.body.customerId);
+    if (!customer) {
+      return res.status(404).json({ message: '客户不存在' });
+    }
+
+    const contract = new Contract({
+      ...req.body,
+      contractNumber,
+      customerName: customer.name
+    });
+    await contract.save();
+    res.status(201).json(contract);
+  } catch (error) {
+    res.status(400).json({ message: '创建合同失败', error: error.message });
   }
 });
 
@@ -322,5 +301,34 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
   }
 });
 
-module.exports = router;
+// 更新合同
+router.put('/:id', auth, async (req, res) => {
+  try {
+    const contract = await Contract.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+    if (!contract) {
+      return res.status(404).json({ message: '合同不存在' });
+    }
+    res.json(contract);
+  } catch (error) {
+    res.status(400).json({ message: '更新合同失败', error: error.message });
+  }
+});
 
+// 删除合同
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const contract = await Contract.findByIdAndDelete(req.params.id);
+    if (!contract) {
+      return res.status(404).json({ message: '合同不存在' });
+    }
+    res.json({ message: '合同删除成功' });
+  } catch (error) {
+    res.status(500).json({ message: '删除合同失败', error: error.message });
+  }
+});
+
+module.exports = router;

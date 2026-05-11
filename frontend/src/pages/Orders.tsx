@@ -16,9 +16,10 @@ import {
   Descriptions,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, EyeOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, ShoppingCartOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { RangePicker } = DatePicker;
@@ -83,39 +84,7 @@ const Orders: React.FC = () => {
         params.sortOrder = sortOrder.order;
       }
       const response = await api.get('/orders', { params });
-      let ordersData = response.data.orders || [];
-
-      // 客户端筛选（如果后端不支持）
-      if (filters.priceRange) {
-        ordersData = ordersData.filter((order: any) => {
-          const priceRange = order.vehicleInfo?.priceRange;
-          return priceRange === filters.priceRange;
-        });
-      }
-      if (filters.condition) {
-        ordersData = ordersData.filter((order: any) => {
-          const condition = order.vehicleInfo?.condition;
-          return condition === filters.condition;
-        });
-      }
-      if (filters.isNewVehicle === 'true') {
-        ordersData = ordersData.filter((order: any) => order.vehicleInfo?.isNewVehicle === true);
-      }
-      if (filters.isHighMileage === 'true') {
-        ordersData = ordersData.filter((order: any) => order.vehicleInfo?.isHighMileage === true);
-      }
-      if (filters.milesRange) {
-        ordersData = ordersData.filter((order: any) => {
-          const miles = order.vehicleInfo?.milesNumber || 0;
-          switch (filters.milesRange) {
-            case 'low': return miles < 50000;
-            case 'medium': return miles >= 50000 && miles < 100000;
-            case 'high': return miles >= 100000 && miles < 150000;
-            case 'veryHigh': return miles >= 150000;
-            default: return true;
-          }
-        });
-      }
+      const ordersData = response.data.orders || [];
 
       setOrders(ordersData);
       setPagination(prev => ({
@@ -243,6 +212,7 @@ const Orders: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await api.get('/orders/export', {
+        params: filters,
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -463,6 +433,14 @@ const Orders: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Orders"
+        pillIcon={<ShoppingCartOutlined />}
+        title="订单管理"
+        gradientSuffix="· Order"
+        subtitle="订单全流程跟踪、发货与回款管理。"
+        accent="blue"
+      />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

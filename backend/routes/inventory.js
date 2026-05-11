@@ -8,12 +8,12 @@ const User = require('../models/User');
 // 获取所有库存记录
 router.get('/', auth, async (req, res) => {
   try {
-    const { 
-      page = 1, 
-      limit = 10, 
-      productId = '', 
-      type = '', 
-      startDate = '', 
+    const {
+      page = 1,
+      limit = 10,
+      productId = '',
+      type = '',
+      startDate = '',
       endDate = '',
       search = ''
     } = req.query;
@@ -59,6 +59,106 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
+// 获取产品库存统计
+router.get('/stats/product/:productId', auth, async (req, res) => {
+  try {
+    const { productId } = req.params;
+    const { startDate, endDate } = req.query;
+
+    const query = { productId };
+    if (startDate || endDate) {
+      query.createdAt = {};
+      if (startDate) query.createdAt.$gte = new Date(startDate);
+      if (endDate) query.createdAt.$lte = new Date(endDate);
+    }
+
+    const stats = await Inventory.aggregate([
+      { $match: query },
+      {
+        $group: {
+          _id: '$type',
+          totalQuantity: { $sum: '$quantity' },
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+
+    const product = await Product.findById(productId);
+
+    res.json({
+      product: {
+        id: product?._id,
+        name: product?.name,
+        code: product?.code,
+        currentStock: product?.stock || 0
+      },
+      stats
+    });
+  } catch (error) {
+    res.status(500).json({ message: '获取库存统计失败', error: error.message });
+  }
+});
+
+// 获取库存预警（低库存产品）
+router.get('/alerts/low-stock', auth, async (req, res) => {
+  try {
+    const { threshold = 10 } = req.query;
+
+    const products = await Product.find({
+      stock: { $lte: parseInt(threshold) },
+      status: '在售'
+    }).sort({ stock: 1 });
+
+    res.json({ products });
+  } catch (error) {
+    res.status(500).json({ message: '获取库存预警失败', error: error.message });
+  }
+});
+
+// 获取库存成本统计
+router.get('/stats/cost', auth, async (req, res) => {
+  try {
+    const { startDate, endDate, productId } = req.query;
+
+    const query = {};
+    if (productId) query.productId = productId;
+    if (startDate || endDate) {
+      query.createdAt = {};
+      if (startDate) query.createdAt.$gte = new Date(startDate);
+      if (endDate) query.createdAt.$lte = new Date(endDate);
+    }
+
+    const stats = await Inventory.aggregate([
+      { $match: query },
+      {
+        $group: {
+          _id: '$type',
+          totalCost: { $sum: { $ifNull: ['$totalCost', 0] } },
+          totalQuantity: { $sum: '$quantity' },
+          count: { $sum: 1 }
+        }
+      }
+    ]);
+
+    const totalCost = await Inventory.aggregate([
+      { $match: query },
+      {
+        $group: {
+          _id: null,
+          total: { $sum: { $ifNull: ['$totalCost', 0] } }
+        }
+      }
+    ]);
+
+    res.json({
+      stats,
+      totalCost: totalCost[0]?.total || 0
+    });
+  } catch (error) {
+    res.status(500).json({ message: '获取成本统计失败', error: error.message });
+  }
+});
+
 // 获取单个库存记录
 router.get('/:id', auth, async (req, res) => {
   try {
@@ -79,7 +179,7 @@ router.get('/:id', auth, async (req, res) => {
 router.post('/', auth, async (req, res) => {
   try {
     const { productId, type, quantity, reason, relatedOrderId, notes, unitCost } = req.body;
-    
+
     if (!productId || !type || quantity === undefined) {
       return res.status(400).json({ message: '缺少必要参数' });
     }
@@ -148,8 +248,8 @@ router.post('/', auth, async (req, res) => {
 
     await inventory.save();
 
-    res.status(201).json({ 
-      message: '库存操作成功', 
+    res.status(201).json({
+      message: '库存操作成功',
       inventory,
       product: {
         id: product._id,
@@ -162,111 +262,11 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
-// 获取产品库存统计
-router.get('/stats/product/:productId', auth, async (req, res) => {
-  try {
-    const { productId } = req.params;
-    const { startDate, endDate } = req.query;
-
-    const query = { productId };
-    if (startDate || endDate) {
-      query.createdAt = {};
-      if (startDate) query.createdAt.$gte = new Date(startDate);
-      if (endDate) query.createdAt.$lte = new Date(endDate);
-    }
-
-    const stats = await Inventory.aggregate([
-      { $match: query },
-      {
-        $group: {
-          _id: '$type',
-          totalQuantity: { $sum: '$quantity' },
-          count: { $sum: 1 }
-        }
-      }
-    ]);
-
-    const product = await Product.findById(productId);
-    
-    res.json({
-      product: {
-        id: product?._id,
-        name: product?.name,
-        code: product?.code,
-        currentStock: product?.stock || 0
-      },
-      stats
-    });
-  } catch (error) {
-    res.status(500).json({ message: '获取库存统计失败', error: error.message });
-  }
-});
-
-// 获取库存预警（低库存产品）
-router.get('/alerts/low-stock', auth, async (req, res) => {
-  try {
-    const { threshold = 10 } = req.query;
-    
-    const products = await Product.find({
-      stock: { $lte: parseInt(threshold) },
-      status: '在售'
-    }).sort({ stock: 1 });
-
-    res.json({ products });
-  } catch (error) {
-    res.status(500).json({ message: '获取库存预警失败', error: error.message });
-  }
-});
-
-// 获取库存成本统计
-router.get('/stats/cost', auth, async (req, res) => {
-  try {
-    const { startDate, endDate, productId } = req.query;
-    
-    const query = {};
-    if (productId) query.productId = productId;
-    if (startDate || endDate) {
-      query.createdAt = {};
-      if (startDate) query.createdAt.$gte = new Date(startDate);
-      if (endDate) query.createdAt.$lte = new Date(endDate);
-    }
-
-    const stats = await Inventory.aggregate([
-      { $match: query },
-      {
-        $group: {
-          _id: '$type',
-          totalCost: { $sum: { $ifNull: ['$totalCost', 0] } },
-          totalQuantity: { $sum: '$quantity' },
-          count: { $sum: 1 }
-        }
-      }
-    ]);
-
-    const totalCost = await Inventory.aggregate([
-      { $match: query },
-      {
-        $group: {
-          _id: null,
-          total: { $sum: { $ifNull: ['$totalCost', 0] } }
-        }
-      }
-    ]);
-
-    res.json({
-      stats,
-      totalCost: totalCost[0]?.total || 0
-    });
-  } catch (error) {
-    res.status(500).json({ message: '获取成本统计失败', error: error.message });
-  }
-});
-
 // 批量盘点
 router.post('/batch-check', auth, async (req, res) => {
   try {
     const { items } = req.body; // [{ productId, actualStock }]
-    
+
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ message: '盘点数据不能为空' });
     }
@@ -277,7 +277,7 @@ router.post('/batch-check', auth, async (req, res) => {
     for (const item of items) {
       const { productId, actualStock } = item;
       const product = await Product.findById(productId);
-      
+
       if (!product) continue;
 
       const beforeStock = product.stock || 0;
@@ -313,10 +313,10 @@ router.post('/batch-check', auth, async (req, res) => {
       }
     }
 
-    res.json({ 
-      message: '批量盘点完成', 
+    res.json({
+      message: '批量盘点完成',
       count: results.length,
-      results 
+      results
     });
   } catch (error) {
     res.status(400).json({ message: '批量盘点失败', error: error.message });
@@ -324,4 +324,3 @@ router.post('/batch-check', auth, async (req, res) => {
 });
 
 module.exports = router;
-

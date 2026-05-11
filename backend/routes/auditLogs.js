@@ -7,13 +7,13 @@ const auth = require('../middleware/auth');
 // 获取所有操作日志
 router.get('/', auth, async (req, res) => {
   try {
-    const { 
-      page = 1, 
-      limit = 20, 
-      module = '', 
-      action = '', 
+    const {
+      page = 1,
+      limit = 20,
+      module = '',
+      action = '',
       userId = '',
-      startDate = '', 
+      startDate = '',
       endDate = '',
       search = '',
       status = ''
@@ -21,18 +21,18 @@ router.get('/', auth, async (req, res) => {
     const skip = (page - 1) * limit;
 
     const query = {};
-    
+
     if (module) query.module = module;
     if (action) query.action = action;
     if (userId) query.userId = userId;
     if (status) query.status = status;
-    
+
     if (startDate || endDate) {
       query.createdAt = {};
       if (startDate) query.createdAt.$gte = new Date(startDate);
       if (endDate) query.createdAt.$lte = new Date(endDate);
     }
-    
+
     if (search) {
       query.$or = [
         { description: { $regex: search, $options: 'i' } },
@@ -64,25 +64,11 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// 获取单个操作日志详情
-router.get('/:id', auth, async (req, res) => {
-  try {
-    const log = await AuditLog.findById(req.params.id)
-      .populate('userId', 'name username email role');
-    if (!log) {
-      return res.status(404).json({ message: '操作日志不存在' });
-    }
-    res.json({ log });
-  } catch (error) {
-    res.status(500).json({ message: '获取操作日志失败', error: error.message });
-  }
-});
-
 // 获取操作统计
 router.get('/stats/summary', auth, async (req, res) => {
   try {
     const { startDate, endDate } = req.query;
-    
+
     const matchQuery = {};
     if (startDate || endDate) {
       matchQuery.createdAt = {};
@@ -158,7 +144,7 @@ router.get('/stats/summary', auth, async (req, res) => {
 router.get('/export/excel', auth, async (req, res) => {
   try {
     const { startDate, endDate, module, action, userId } = req.query;
-    
+
     const query = {};
     if (module) query.module = module;
     if (action) query.action = action;
@@ -226,14 +212,27 @@ router.delete('/cleanup', auth, async (req, res) => {
       createdAt: { $lt: cutoffDate }
     });
 
-    res.json({ 
-      message: '清理完成', 
-      deletedCount: result.deletedCount 
+    res.json({
+      message: '清理完成',
+      deletedCount: result.deletedCount
     });
   } catch (error) {
     res.status(500).json({ message: '清理操作日志失败', error: error.message });
   }
 });
 
-module.exports = router;
+// 获取单个操作日志详情
+router.get('/:id', auth, async (req, res) => {
+  try {
+    const log = await AuditLog.findById(req.params.id)
+      .populate('userId', 'name username email role');
+    if (!log) {
+      return res.status(404).json({ message: '操作日志不存在' });
+    }
+    res.json({ log });
+  } catch (error) {
+    res.status(500).json({ message: '获取操作日志失败', error: error.message });
+  }
+});
 
+module.exports = router;

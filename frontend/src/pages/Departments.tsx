@@ -4,8 +4,9 @@ import {
     Table, Button, Input, Space, Modal, Form, Select, Tag, message,
     Popconfirm, TreeSelect
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, ApartmentOutlined } from '@ant-design/icons';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -54,7 +55,7 @@ const Departments: React.FC = () => {
                 }
             });
             setDepartments(response.data.departments);
-            setPagination({ ...pagination, total: response.data.pagination.total });
+            setPagination(prev => ({ ...prev, total: response.data.pagination.total }));
         } catch (error) {
             message.error('获取部门列表失败');
         }
@@ -238,6 +239,14 @@ const Departments: React.FC = () => {
 
     return (
         <div>
+            <PageHeader
+                pill="Departments"
+                pillIcon={<ApartmentOutlined />}
+                title="部门管理"
+                gradientSuffix="· Department"
+                subtitle="组织架构、层级关系与负责人维护。"
+                accent="cyan"
+            />
             <Space style={{ marginBottom: 16 }}>
                 <Input
                     placeholder="搜索部门名称或编码"

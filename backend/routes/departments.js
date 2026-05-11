@@ -69,6 +69,30 @@ router.get('/tree', auth, async (req, res) => {
     }
 });
 
+// 批量删除部门
+router.delete('/batch/delete', auth, async (req, res) => {
+    try {
+        const { ids } = req.body;
+        if (!ids || !Array.isArray(ids) || ids.length === 0) {
+            return res.status(400).json({ message: '请选择要删除的部门' });
+        }
+
+        // 检查是否有子部门或员工
+        for (const id of ids) {
+            const hasChildren = await Department.countDocuments({ parentId: id });
+            const hasEmployees = await Employee.countDocuments({ departmentId: id });
+            if (hasChildren > 0 || hasEmployees > 0) {
+                return res.status(400).json({ message: '部分部门下有子部门或员工，无法删除' });
+            }
+        }
+
+        const result = await Department.deleteMany({ _id: { $in: ids } });
+        res.json({ message: `成功删除 ${result.deletedCount} 个部门`, result });
+    } catch (error) {
+        res.status(500).json({ message: '批量删除失败', error: error.message });
+    }
+});
+
 // 获取单个部门详情
 router.get('/:id', auth, async (req, res) => {
     try {
@@ -143,30 +167,6 @@ router.delete('/:id', auth, async (req, res) => {
         res.json({ message: '部门删除成功' });
     } catch (error) {
         res.status(500).json({ message: '删除部门失败', error: error.message });
-    }
-});
-
-// 批量删除部门
-router.delete('/batch/delete', auth, async (req, res) => {
-    try {
-        const { ids } = req.body;
-        if (!ids || !Array.isArray(ids) || ids.length === 0) {
-            return res.status(400).json({ message: '请选择要删除的部门' });
-        }
-
-        // 检查是否有子部门或员工
-        for (const id of ids) {
-            const hasChildren = await Department.countDocuments({ parentId: id });
-            const hasEmployees = await Employee.countDocuments({ departmentId: id });
-            if (hasChildren > 0 || hasEmployees > 0) {
-                return res.status(400).json({ message: '部分部门下有子部门或员工，无法删除' });
-            }
-        }
-
-        const result = await Department.deleteMany({ _id: { $in: ids } });
-        res.json({ message: `成功删除 ${result.deletedCount} 个部门`, result });
-    } catch (error) {
-        res.status(500).json({ message: '批量删除失败', error: error.message });
     }
 });
 

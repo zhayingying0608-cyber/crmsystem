@@ -16,9 +16,10 @@ import {
   Descriptions,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, CheckOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, CheckOutlined, DownloadOutlined, UploadOutlined, CheckSquareOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -219,11 +220,7 @@ const Tasks: React.FC = () => {
       const formData = new FormData();
       formData.append('file', importFile);
       
-      const response = await api.post('/tasks/import', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
+      const response = await api.post('/tasks/import', formData);
       
       message.success(response.data.message);
       setImportVisible(false);
@@ -363,6 +360,14 @@ const Tasks: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Tasks"
+        pillIcon={<CheckSquareOutlined />}
+        title="任务管理"
+        gradientSuffix="· Task"
+        subtitle="个人与团队任务分派、跟进与逾期提醒。"
+        accent="amber"
+      />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
           <Input

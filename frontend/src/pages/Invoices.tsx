@@ -18,9 +18,10 @@ import {
     Row,
     Col
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, FileTextOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -294,7 +295,14 @@ const Invoices: React.FC = () => {
 
     return (
         <div>
-            <h2 style={{ marginBottom: 16 }}>发票管理</h2>
+            <PageHeader
+                pill="Invoices"
+                pillIcon={<FileTextOutlined />}
+                title="发票管理"
+                gradientSuffix="· Invoice"
+                subtitle="销售发票开具、登记、归档与对账。"
+                accent="blue"
+            />
 
             <Row gutter={16} style={{ marginBottom: 16 }}>
                 <Col span={6}>

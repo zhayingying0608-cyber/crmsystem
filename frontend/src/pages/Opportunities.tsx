@@ -17,9 +17,10 @@ import {
   Progress,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, FunnelPlotOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -172,6 +173,7 @@ const Opportunities: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await api.get('/opportunities/export', {
+        params: filters,
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -334,6 +336,14 @@ const Opportunities: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Opportunities"
+        pillIcon={<FunnelPlotOutlined />}
+        title="商机管理"
+        gradientSuffix="· Pipeline"
+        subtitle="销售漏斗各阶段商机维护与赢单概率跟踪。"
+        accent="rose"
+      />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

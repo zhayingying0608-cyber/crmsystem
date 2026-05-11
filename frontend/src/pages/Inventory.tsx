@@ -20,9 +20,10 @@ import {
   Tabs,
   InputNumber
 } from 'antd';
-import { PlusOutlined, SearchOutlined, EyeOutlined, WarningOutlined, DownloadOutlined, BarChartOutlined, CheckSquareOutlined } from '@ant-design/icons';
+import { PlusOutlined, SearchOutlined, EyeOutlined, WarningOutlined, DownloadOutlined, BarChartOutlined, CheckSquareOutlined, DatabaseOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 import ReactECharts from 'echarts-for-react';
 
 const { Option } = Select;
@@ -346,7 +347,14 @@ const Inventory: React.FC = () => {
 
   return (
     <div>
-      <h1 style={{ marginBottom: 24 }}>库存管理</h1>
+      <PageHeader
+        pill="Inventory"
+        pillIcon={<DatabaseOutlined />}
+        title="库存管理"
+        gradientSuffix="· Stock"
+        subtitle="仓库库存、出入库记录与库存预警。"
+        accent="amber"
+      />
 
       {lowStockAlerts.length > 0 && (
         <Alert

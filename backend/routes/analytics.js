@@ -4,7 +4,7 @@ const Customer = require('../models/Customer');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 const Opportunity = require('../models/Opportunity');
-const Task = require('../models/Task');
+const FollowUp = require('../models/FollowUp');
 const auth = require('../middleware/auth');
 
 // 综合统计（用于大屏/数据分析页）
@@ -122,8 +122,9 @@ router.get('/dashboard', auth, async (req, res) => {
     const dateQuery = {};
     if (startDate || endDate) {
       dateQuery.orderDate = {};
-      if (startDate) dateQuery.orderDate.$gte = new Date(startDate);
-      if (endDate) dateQuery.orderDate.$lte = new Date(endDate);
+      if (startDate && !isNaN(new Date(startDate).getTime())) dateQuery.orderDate.$gte = new Date(startDate);
+      if (endDate && !isNaN(new Date(endDate).getTime())) dateQuery.orderDate.$lte = new Date(endDate);
+      if (Object.keys(dateQuery.orderDate).length === 0) delete dateQuery.orderDate;
     }
 
     // 基础统计
@@ -319,12 +320,13 @@ router.get('/sales-forecast', auth, async (req, res) => {
     const forecast = [];
     if (historicalSales.length >= 3) {
       const recentMonths = historicalSales.slice(-3);
-      const avgGrowth = recentMonths.reduce((sum, month, index) => {
-        if (index > 0) {
+      const totalGrowth = recentMonths.reduce((sum, month, index) => {
+        if (index > 0 && recentMonths[index - 1].amount !== 0) {
           return sum + (month.amount - recentMonths[index - 1].amount) / recentMonths[index - 1].amount;
         }
         return sum;
-      }, 0) / (recentMonths.length - 1);
+      }, 0);
+      const avgGrowth = recentMonths.length > 1 ? totalGrowth / (recentMonths.length - 1) : 0;
 
       const lastMonth = historicalSales[historicalSales.length - 1];
       for (let i = 1; i <= 3; i++) {
@@ -493,31 +495,29 @@ router.get('/sales-kpi', auth, async (req, res) => {
   }
 });
 
-// 跟进统计分析（基于任务）
+// 跟进统计分析（基于跟进记录）
 router.get('/follow-up-stats', auth, async (req, res) => {
   try {
     const { startDate, endDate } = req.query;
     const dateQuery = {};
     if (startDate || endDate) {
-      dateQuery.createdAt = {};
-      if (startDate) dateQuery.createdAt.$gte = new Date(startDate);
-      if (endDate) dateQuery.createdAt.$lte = new Date(endDate);
+      dateQuery.followUpDate = {};
+      if (startDate && !isNaN(new Date(startDate).getTime())) dateQuery.followUpDate.$gte = new Date(startDate);
+      if (endDate && !isNaN(new Date(endDate).getTime())) dateQuery.followUpDate.$lte = new Date(endDate);
+      if (Object.keys(dateQuery.followUpDate).length === 0) delete dateQuery.followUpDate;
     }
 
-    // 跟进任务数量趋势（按日）
-    const followUpTrend = await Task.aggregate([
+    // 跟进记录数量趋势（按日）
+    const followUpTrend = await FollowUp.aggregate([
       {
-        $match: {
-          ...dateQuery,
-          type: '客户跟进'
-        }
+        $match: dateQuery
       },
       {
         $group: {
           _id: {
-            year: { $year: '$createdAt' },
-            month: { $month: '$createdAt' },
-            day: { $dayOfMonth: '$createdAt' }
+            year: { $year: '$followUpDate' },
+            month: { $month: '$followUpDate' },
+            day: { $dayOfMonth: '$followUpDate' }
           },
           total: { $sum: 1 }
         }
@@ -525,13 +525,10 @@ router.get('/follow-up-stats', auth, async (req, res) => {
       { $sort: { '_id.year': 1, '_id.month': 1, '_id.day': 1 } }
     ]);
 
-    // 跟进任务状态分布
-    const followUpStatus = await Task.aggregate([
+    // 跟进记录状态分布
+    const followUpStatus = await FollowUp.aggregate([
       {
-        $match: {
-          ...dateQuery,
-          type: '客户跟进'
-        }
+        $match: dateQuery
       },
       {
         $group: {
@@ -542,16 +539,13 @@ router.get('/follow-up-stats', auth, async (req, res) => {
     ]);
 
     // 责任人维度统计
-    const followUpByOwner = await Task.aggregate([
+    const followUpByOwner = await FollowUp.aggregate([
       {
-        $match: {
-          ...dateQuery,
-          type: '客户跟进'
-        }
+        $match: dateQuery
       },
       {
         $group: {
-          _id: '$assignedToName',
+          _id: '$userName',
           count: { $sum: 1 }
         }
       },

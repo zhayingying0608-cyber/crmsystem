@@ -74,6 +74,7 @@ app.use('/api/employees', require('./routes/employees'));
 app.use('/api/departments', require('./routes/departments'));
 app.use('/api/roles', require('./routes/roles'));
 app.use('/api/approvals', require('./routes/approvals'));
+app.use('/api/ai', require('./routes/ai'));
 
 // 数据库连接
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/crm_system', {

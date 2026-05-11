@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # MongoDB 启动脚本
+# brew services start mongodb-community
 
 echo "正在检查 MongoDB 安装..."
 

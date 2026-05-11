@@ -4,8 +4,9 @@ import {
     Table, Button, Input, Space, Modal, Form, Select, Tag, message,
     Popconfirm, Checkbox, Card, Row, Col
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -78,7 +79,7 @@ const Roles: React.FC = () => {
                 }
             });
             setRoles(response.data.roles);
-            setPagination({ ...pagination, total: response.data.pagination.total });
+            setPagination(prev => ({ ...prev, total: response.data.pagination.total }));
         } catch (error) {
             message.error('获取角色列表失败');
         }
@@ -254,6 +255,14 @@ const Roles: React.FC = () => {
 
     return (
         <div>
+            <PageHeader
+                pill="Roles"
+                pillIcon={<SafetyCertificateOutlined />}
+                title="角色管理"
+                gradientSuffix="· Role"
+                subtitle="系统角色定义、权限矩阵与层级配置。"
+                accent="violet"
+            />
             <Space style={{ marginBottom: 16 }}>
                 <Input
                     placeholder="搜索角色名称或编码"

@@ -103,8 +103,7 @@ router.get('/', auth, async (req, res) => {
         if (view === 'my') {
             query.applicantId = userId;
         } else if (view === 'pending') {
-            query['approvalFlow.approverId'] = userId;
-            query['approvalFlow.action'] = '待审批';
+            query.approvalFlow = { $elemMatch: { approverId: userId, action: '待审批' } };
             query.status = { $in: ['待审批', '审批中'] };
         } else if (view === 'approved') {
             query['approvalFlow.approverId'] = userId;
@@ -231,6 +230,9 @@ router.post('/:id/approve', auth, async (req, res) => {
         // 如果是转交
         if (action === '转交' && transferTo) {
             const transferEmployee = await Employee.findById(transferTo);
+            if (!transferEmployee) {
+                return res.status(404).json({ message: '目标员工不存在' });
+            }
             approval.approvalFlow[nodeIndex].approverId = transferTo;
             approval.approvalFlow[nodeIndex].approverName = transferEmployee.name;
             approval.approvalFlow[nodeIndex].approverPosition = transferEmployee.position;

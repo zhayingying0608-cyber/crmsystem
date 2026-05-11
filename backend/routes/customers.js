@@ -47,69 +47,6 @@ router.get('/', auth, async (req, res) => {
   }
 });
 
-// 获取单个客户详情
-router.get('/:id', auth, async (req, res) => {
-  try {
-    const customer = await Customer.findById(req.params.id);
-    if (!customer) {
-      return res.status(404).json({ message: '客户不存在' });
-    }
-
-    // 获取客户订单统计
-    const orders = await Order.find({ customerId: customer._id });
-    const orderStats = {
-      totalOrders: orders.length,
-      totalAmount: orders.reduce((sum, order) => sum + order.totalAmount, 0),
-      lastOrderDate: orders.length > 0 ? orders[orders.length - 1].orderDate : null
-    };
-
-    res.json({ customer, orderStats });
-  } catch (error) {
-    res.status(500).json({ message: '获取客户详情失败', error: error.message });
-  }
-});
-
-// 创建客户
-router.post('/', auth, async (req, res) => {
-  try {
-    const customer = new Customer(req.body);
-    await customer.save();
-    res.status(201).json({ message: '客户创建成功', customer });
-  } catch (error) {
-    res.status(400).json({ message: '创建客户失败', error: error.message });
-  }
-});
-
-// 更新客户
-router.put('/:id', auth, async (req, res) => {
-  try {
-    const customer = await Customer.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
-    if (!customer) {
-      return res.status(404).json({ message: '客户不存在' });
-    }
-    res.json({ message: '客户更新成功', customer });
-  } catch (error) {
-    res.status(400).json({ message: '更新客户失败', error: error.message });
-  }
-});
-
-// 删除客户
-router.delete('/:id', auth, async (req, res) => {
-  try {
-    const customer = await Customer.findByIdAndDelete(req.params.id);
-    if (!customer) {
-      return res.status(404).json({ message: '客户不存在' });
-    }
-    res.json({ message: '客户删除成功' });
-  } catch (error) {
-    res.status(500).json({ message: '删除客户失败', error: error.message });
-  }
-});
-
 // 获取客户统计
 router.get('/stats/overview', auth, async (req, res) => {
   try {
@@ -135,72 +72,11 @@ router.get('/stats/overview', auth, async (req, res) => {
   }
 });
 
-// 获取客户订单历史
-router.get('/:id/orders', auth, async (req, res) => {
-  try {
-    const { page = 1, limit = 10 } = req.query;
-    const skip = (page - 1) * limit;
-
-    const orders = await Order.find({ customerId: req.params.id })
-      .sort({ orderDate: -1 })
-      .skip(skip)
-      .limit(parseInt(limit));
-
-    const total = await Order.countDocuments({ customerId: req.params.id });
-
-    res.json({
-      orders,
-      pagination: {
-        page: parseInt(page),
-        limit: parseInt(limit),
-        total,
-        pages: Math.ceil(total / limit)
-      }
-    });
-  } catch (error) {
-    res.status(500).json({ message: '获取订单历史失败', error: error.message });
-  }
-});
-
-// 批量更新客户
-router.put('/batch/update', auth, async (req, res) => {
-  try {
-    const { ids, updates } = req.body;
-    if (!ids || !Array.isArray(ids) || ids.length === 0) {
-      return res.status(400).json({ message: '请选择要更新的客户' });
-    }
-
-    const result = await Customer.updateMany(
-      { _id: { $in: ids } },
-      { $set: updates }
-    );
-
-    res.json({ message: `成功更新 ${result.modifiedCount} 个客户`, result });
-  } catch (error) {
-    res.status(500).json({ message: '批量更新失败', error: error.message });
-  }
-});
-
-// 批量删除客户
-router.delete('/batch/delete', auth, async (req, res) => {
-  try {
-    const { ids } = req.body;
-    if (!ids || !Array.isArray(ids) || ids.length === 0) {
-      return res.status(400).json({ message: '请选择要删除的客户' });
-    }
-
-    const result = await Customer.deleteMany({ _id: { $in: ids } });
-    res.json({ message: `成功删除 ${result.deletedCount} 个客户`, result });
-  } catch (error) {
-    res.status(500).json({ message: '批量删除失败', error: error.message });
-  }
-});
-
 // 导出客户数据
 router.get('/export', auth, async (req, res) => {
   try {
     const customers = await Customer.find().sort({ createdAt: -1 });
-    
+
     const headers = [
       { key: 'name', label: '姓名' },
       { key: 'company', label: '公司' },
@@ -220,9 +96,9 @@ router.get('/export', auth, async (req, res) => {
       { key: 'notes', label: '备注' },
       { key: 'createdAt', label: '创建时间' }
     ];
-    
+
     const excelBuffer = exportToExcel(customers, headers, '客户数据');
-    
+
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', `attachment; filename=客户数据_${new Date().toISOString().split('T')[0]}.xlsx`);
     res.send(excelBuffer);
@@ -261,13 +137,73 @@ router.get('/import/template', auth, async (req, res) => {
   }
 });
 
+// 获取单个客户详情
+router.get('/:id', auth, async (req, res) => {
+  try {
+    const customer = await Customer.findById(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ message: '客户不存在' });
+    }
+
+    // 获取客户订单统计
+    const orders = await Order.find({ customerId: customer._id });
+    const orderStats = {
+      totalOrders: orders.length,
+      totalAmount: orders.reduce((sum, order) => sum + order.totalAmount, 0),
+      lastOrderDate: orders.length > 0 ? orders[orders.length - 1].orderDate : null
+    };
+
+    res.json({ customer, orderStats });
+  } catch (error) {
+    res.status(500).json({ message: '获取客户详情失败', error: error.message });
+  }
+});
+
+// 获取客户订单历史
+router.get('/:id/orders', auth, async (req, res) => {
+  try {
+    const { page = 1, limit = 10 } = req.query;
+    const skip = (page - 1) * limit;
+
+    const orders = await Order.find({ customerId: req.params.id })
+      .sort({ orderDate: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+
+    const total = await Order.countDocuments({ customerId: req.params.id });
+
+    res.json({
+      orders,
+      pagination: {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        total,
+        pages: Math.ceil(total / limit)
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: '获取订单历史失败', error: error.message });
+  }
+});
+
+// 创建客户
+router.post('/', auth, async (req, res) => {
+  try {
+    const customer = new Customer(req.body);
+    await customer.save();
+    res.status(201).json({ message: '客户创建成功', customer });
+  } catch (error) {
+    res.status(400).json({ message: '创建客户失败', error: error.message });
+  }
+});
+
 // 导入客户数据
 router.post('/import', auth, upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: '请上传文件' });
     }
-    
+
     const headers = [
       { key: 'name', label: '姓名' },
       { key: 'company', label: '公司' },
@@ -283,27 +219,27 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
       { key: 'tags', label: '标签' },
       { key: 'notes', label: '备注' }
     ];
-    
+
     const importedData = importFromExcel(req.file.buffer, headers, {
       skipFirstRow: true,
       validate: (item, rowIndex) => {
         return validateRequiredFields(item, ['name', 'company', 'email', 'phone']);
       }
     });
-    
+
     const results = {
       success: [],
       failed: [],
       total: importedData.length
     };
-    
+
     for (const item of importedData) {
       try {
         // 处理标签（如果是字符串，转换为数组）
         if (item.tags && typeof item.tags === 'string') {
           item.tags = item.tags.split(',').map(t => t.trim()).filter(t => t);
         }
-        
+
         // 检查邮箱是否已存在
         const existing = await Customer.findOne({ email: item.email });
         if (existing) {
@@ -314,7 +250,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
           });
           continue;
         }
-        
+
         const customer = new Customer(item);
         await customer.save();
         results.success.push(customer);
@@ -326,7 +262,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
         });
       }
     }
-    
+
     res.json({
       message: `导入完成：成功 ${results.success.length} 条，失败 ${results.failed.length} 条`,
       results
@@ -336,5 +272,68 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
   }
 });
 
-module.exports = router;
+// 批量更新客户
+router.put('/batch/update', auth, async (req, res) => {
+  try {
+    const { ids, updates } = req.body;
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: '请选择要更新的客户' });
+    }
 
+    const result = await Customer.updateMany(
+      { _id: { $in: ids } },
+      { $set: updates }
+    );
+
+    res.json({ message: `成功更新 ${result.modifiedCount} 个客户`, result });
+  } catch (error) {
+    res.status(500).json({ message: '批量更新失败', error: error.message });
+  }
+});
+
+// 更新客户
+router.put('/:id', auth, async (req, res) => {
+  try {
+    const customer = await Customer.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+    if (!customer) {
+      return res.status(404).json({ message: '客户不存在' });
+    }
+    res.json({ message: '客户更新成功', customer });
+  } catch (error) {
+    res.status(400).json({ message: '更新客户失败', error: error.message });
+  }
+});
+
+// 批量删除客户
+router.delete('/batch/delete', auth, async (req, res) => {
+  try {
+    const { ids } = req.body;
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: '请选择要删除的客户' });
+    }
+
+    const result = await Customer.deleteMany({ _id: { $in: ids } });
+    res.json({ message: `成功删除 ${result.deletedCount} 个客户`, result });
+  } catch (error) {
+    res.status(500).json({ message: '批量删除失败', error: error.message });
+  }
+});
+
+// 删除客户
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const customer = await Customer.findByIdAndDelete(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ message: '客户不存在' });
+    }
+    res.json({ message: '客户删除成功' });
+  } catch (error) {
+    res.status(500).json({ message: '删除客户失败', error: error.message });
+  }
+});
+
+module.exports = router;

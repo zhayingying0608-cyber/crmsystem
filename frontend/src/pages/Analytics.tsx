@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Row, Col, Card, Tabs, Spin, message, Table, DatePicker, Button, Space } from 'antd';
-import { ReloadOutlined } from '@ant-design/icons';
+import { ReloadOutlined, BarChartOutlined } from '@ant-design/icons';
 import ReactECharts from 'echarts-for-react';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { RangePicker } = DatePicker;
 
@@ -783,25 +784,32 @@ const Analytics: React.FC = () => {
 
   return (
     <div>
-      <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1 style={{ margin: 0 }}>数据分析</h1>
-        <Space>
-          <RangePicker
-            onChange={(dates) => {
-              if (dates) {
-                setDateRange([dates[0]!, dates[1]!]);
-              } else {
-                setDateRange(null);
-              }
-            }}
-            value={dateRange}
-            allowClear
-          />
-          <Button icon={<ReloadOutlined />} onClick={handleRefresh}>
-            刷新
-          </Button>
-        </Space>
-      </div>
+      <PageHeader
+        pill="Analytics"
+        pillIcon={<BarChartOutlined />}
+        title="数据分析"
+        gradientSuffix="· Insights"
+        subtitle="客户、销售、跟进与漏斗的多维洞察。"
+        accent="violet"
+        actions={
+          <Space>
+            <RangePicker
+              onChange={(dates) => {
+                if (dates) {
+                  setDateRange([dates[0]!, dates[1]!]);
+                } else {
+                  setDateRange(null);
+                }
+              }}
+              value={dateRange}
+              allowClear
+            />
+            <Button icon={<ReloadOutlined />} onClick={handleRefresh}>
+              刷新
+            </Button>
+          </Space>
+        }
+      />
 
       {/* 综合概览卡片 */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>

@@ -14,9 +14,10 @@ import {
     DatePicker,
     Radio
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, ContactsOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -228,7 +229,14 @@ const Contacts: React.FC = () => {
 
     return (
         <div>
-            <h2 style={{ marginBottom: 16 }}>联系人管理</h2>
+            <PageHeader
+                pill="Contacts"
+                pillIcon={<ContactsOutlined />}
+                title="联系人管理"
+                gradientSuffix="· Contact"
+                subtitle="客户方关键决策人与日常对接人档案。"
+                accent="indigo"
+            />
 
             <Space style={{ marginBottom: 16 }}>
                 <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>

@@ -15,9 +15,10 @@ import {
   Tabs,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, TeamOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -106,6 +107,7 @@ const Customers: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await api.get('/customers/export', {
+        params: filters,
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -314,6 +316,14 @@ const Customers: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Customers"
+        pillIcon={<TeamOutlined />}
+        title="客户管理"
+        gradientSuffix="· Customer"
+        subtitle="集中维护客户档案、跟进、价值分级与全生命周期数据。"
+        accent="violet"
+      />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

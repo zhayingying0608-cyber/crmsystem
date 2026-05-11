@@ -1,18 +1,557 @@
+/* shadcn-inspired global styles + 多色 accent 点缀 */
+/* 引入 Inter 字体 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* 中性 token —— 与 src/theme/shadcnTheme.ts 同步 */
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+
+  /* Violet 主点缀色 */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-foreground: #fafafa;
+  --ring: rgba(124, 58, 237, 0.45);
+  --ring-soft: rgba(124, 58, 237, 0.18);
+
+  /* ink 用于纯黑色块（非主色） */
+  --ink: #09090b;
+  --ink-foreground: #fafafa;
+
+  /* accent 调色板 */
+  --accent-violet: #7c3aed;
+  --accent-violet-soft: #f5f3ff;
+  --accent-violet-deep: #5b21b6;
+  --accent-indigo: #4f46e5;
+  --accent-indigo-soft: #eef2ff;
+  --accent-indigo-deep: #3730a3;
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #eff6ff;
+  --accent-blue-deep: #1d4ed8;
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: #ecfdf5;
+  --accent-emerald-deep: #047857;
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: #fffbeb;
+  --accent-amber-deep: #b45309;
+  --accent-rose: #f43f5e;
+  --accent-rose-soft: #fff1f2;
+  --accent-rose-deep: #be123c;
+  --accent-cyan: #06b6d4;
+  --accent-cyan-soft: #ecfeff;
+
+  --secondary: #f4f4f5;
+  --accent: #f4f4f5;
+  --destructive: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --card: #ffffff;
+  --popover: #ffffff;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.06),
+    0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-glow-violet: 0 8px 24px -8px rgba(124, 58, 237, 0.45);
+
+  /* 渐变 */
+  --gradient-violet: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  --gradient-violet-indigo: linear-gradient(135deg, #8b5cf6 0%, #4f46e5 100%);
+  --gradient-aurora:
+    radial-gradient(at 20% 20%, rgba(139, 92, 246, 0.35) 0px, transparent 50%),
+    radial-gradient(at 80% 30%, rgba(79, 70, 229, 0.28) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(244, 63, 94, 0.18) 0px, transparent 60%);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: 'rlig' 1, 'calt' 1;
 }
 
 #root {
   min-height: 100vh;
 }
 
+/* ============ 排版细节 ============ */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--accent-violet-soft);
+  color: var(--accent-violet-deep);
+}
+
+/* 全局可见焦点环（键盘可达性） */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring-soft) !important;
+  border-radius: var(--radius-sm);
+  transition: box-shadow 120ms ease;
+}
+
+/* ============ 微动画 ============ */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+/* 路由内容容器淡入（每次切换页面） */
+.ant-layout-content > * {
+  animation: fade-in-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 工具类 */
+.fade-in { animation: fade-in 240ms ease both; }
+.fade-in-up { animation: fade-in-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* 文字渐变工具类 */
+.text-gradient-violet {
+  background: var(--gradient-violet-indigo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* 点阵装饰背景（用于 hero / 登录页）*/
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.bg-dot-grid-dark {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* 极光色块（用于深色 hero 区） */
+.bg-aurora {
+  background: var(--gradient-aurora), #0b0b14;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* ============ Ant Design 微调 ============ */
+
+/* Card */
+.ant-card {
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.ant-card.ant-card-bordered {
+  border: 1px solid var(--border) !important;
+}
+.ant-card.ant-card-hoverable:hover {
+  border-color: rgba(124, 58, 237, 0.35) !important;
+  box-shadow:
+    0 8px 24px -12px rgba(124, 58, 237, 0.25),
+    0 2px 6px -2px rgba(0, 0, 0, 0.04) !important;
+}
+.ant-card-head {
+  border-bottom: 1px solid var(--border) !important;
+  min-height: 48px !important;
+  padding: 12px 20px !important;
+}
+.ant-card-head-title {
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  color: var(--foreground) !important;
+}
+
+/* Layout */
+.ant-layout-header {
+  border-bottom: 1px solid var(--border) !important;
+  background: var(--background) !important;
+  line-height: 56px !important;
+}
+.ant-layout-sider {
+  border-right: 1px solid var(--border) !important;
+  background: var(--background) !important;
+}
+
+/* Menu —— shadcn 风格选中态：violet soft 背景 + 左侧 2px 主色条 */
+.ant-menu-light.ant-menu-root.ant-menu-inline,
+.ant-menu-light.ant-menu-root.ant-menu-vertical {
+  border-inline-end: none !important;
+}
+.ant-menu-item {
+  font-weight: 500 !important;
+  position: relative;
+}
+.ant-menu-submenu-title {
+  font-weight: 500 !important;
+}
+.ant-menu-light .ant-menu-item-selected {
+  background: var(--accent-violet-soft) !important;
+  color: var(--accent-violet-deep) !important;
+}
+.ant-menu-light .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+.ant-menu-light .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-light .ant-menu-item-selected .anticon {
+  color: var(--primary) !important;
+}
+
+/* Button —— 主色按钮使用 violet 渐变 + 微光 */
+.ant-btn {
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: all 160ms ease !important;
+}
+.ant-btn-primary {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+  background-image: var(--gradient-violet) !important;
+  box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.5) !important;
+}
+.ant-btn-primary:not(:disabled):hover {
+  background: var(--primary-hover) !important;
+  background-image: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
+  border-color: var(--primary-hover) !important;
+  color: var(--primary-foreground) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.6) !important;
+}
+.ant-btn-default {
+  background: var(--background) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+.ant-btn-default:not(:disabled):hover {
+  background: var(--muted) !important;
+  border-color: var(--border) !important;
+  color: var(--primary) !important;
+}
+.ant-btn-text:not(:disabled):hover {
+  background: var(--muted) !important;
+  color: var(--primary) !important;
+}
+
+/* Input / Select */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  border-color: var(--input) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-picker:hover,
+.ant-select:not(.ant-select-disabled):not(.ant-select-customize-input):hover .ant-select-selector {
+  border-color: var(--primary) !important;
+}
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--ring-soft) !important;
+}
+
+/* Table —— shadcn 风：扁平边框、克制表头、行内 hover 主色条 */
+.ant-table {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.ant-table-thead > tr > th {
+  background: var(--muted) !important;
+  color: var(--muted-foreground) !important;
+  font-weight: 600 !important;
+  font-size: 11.5px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 16px !important;
+}
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 14px 16px !important;
+  transition: background 140ms ease, color 140ms ease;
+}
+.ant-table-tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+.ant-table-tbody > tr {
+  position: relative;
+}
+.ant-table-tbody > tr > td:first-child {
+  position: relative;
+}
+/* hover 时第一格出现 violet 左条 */
+.ant-table-tbody > tr:hover > td {
+  background: var(--accent-violet-soft) !important;
+}
+.ant-table-tbody > tr:hover > td:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--primary);
+  animation: fade-in 160ms ease;
+}
+/* 数字 / 金额列加 tabular-nums */
+.ant-table td.ant-table-cell .num,
+.ant-table td.ant-table-cell.col-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+/* 选中行 */
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--accent-violet-soft) !important;
+}
+/* 行点击波纹去掉 */
+.ant-table-row { cursor: default; }
+
+/* Empty state inside table —— 给 antd 默认的"暂无数据"加一点设计感 */
+.ant-empty-normal {
+  margin: 32px 0 !important;
+  color: var(--muted-foreground) !important;
+}
+.ant-empty-normal .ant-empty-image {
+  opacity: 0.55;
+}
+.ant-empty-description {
+  font-size: 13px !important;
+  color: var(--muted-foreground) !important;
+}
+
+/* Tag */
+.ant-tag {
+  border: 1px solid var(--border) !important;
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  padding: 2px 8px !important;
+}
+.ant-tag-success,
+.ant-tag-green {
+  background: var(--accent-emerald-soft) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: var(--accent-emerald-deep) !important;
+}
+.ant-tag-warning,
+.ant-tag-gold,
+.ant-tag-orange,
+.ant-tag-yellow {
+  background: var(--accent-amber-soft) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: var(--accent-amber-deep) !important;
+}
+.ant-tag-error,
+.ant-tag-red {
+  background: var(--accent-rose-soft) !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+  color: var(--accent-rose-deep) !important;
+}
+.ant-tag-processing,
+.ant-tag-blue {
+  background: var(--accent-blue-soft) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  color: var(--accent-blue-deep) !important;
+}
+.ant-tag-purple,
+.ant-tag-magenta {
+  background: var(--accent-violet-soft) !important;
+  border-color: rgba(124, 58, 237, 0.3) !important;
+  color: var(--accent-violet-deep) !important;
+}
+
+/* Modal & Drawer */
+.ant-modal-content {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.ant-modal-header {
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 16px !important;
+}
+.ant-modal-title {
+  font-weight: 600 !important;
+}
+.ant-drawer-header {
+  border-bottom: 1px solid var(--border) !important;
+}
+.ant-drawer-title {
+  font-weight: 600 !important;
+}
+
+/* Tabs */
+.ant-tabs-tab {
+  font-weight: 500 !important;
+}
+.ant-tabs-tab + .ant-tabs-tab {
+  margin-left: 24px !important;
+}
+.ant-tabs-ink-bar {
+  height: 2px !important;
+  background: var(--primary) !important;
+}
+.ant-tabs-tab-btn:active,
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary) !important;
+}
+
+/* Pagination */
+.ant-pagination .ant-pagination-item {
+  border-color: var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+}
+.ant-pagination .ant-pagination-item:hover a {
+  color: var(--primary) !important;
+}
+.ant-pagination .ant-pagination-item-active {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--primary-foreground) !important;
+}
+
+/* Avatar */
+.ant-avatar {
+  background: var(--accent-violet-soft) !important;
+  color: var(--accent-violet-deep) !important;
+}
+
+/* Divider */
+.ant-divider {
+  border-color: var(--border) !important;
+}
+
+/* Statistic */
+.ant-statistic-title {
+  color: var(--muted-foreground) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+.ant-statistic-content {
+  color: var(--foreground) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Spin —— 主色用 violet */
+.ant-spin-dot-item {
+  background-color: var(--primary) !important;
+}
+
+/* Skeleton —— 用 violet 极淡渐变作为 shimmer */
+.ant-skeleton-content .ant-skeleton-title,
+.ant-skeleton-content .ant-skeleton-paragraph > li,
+.ant-skeleton-button,
+.ant-skeleton-avatar,
+.ant-skeleton-input,
+.ant-skeleton-image {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    rgba(124, 58, 237, 0.08) 37%,
+    var(--muted) 63%
+  ) !important;
+  background-size: 400% 100% !important;
+  animation: shimmer 1.6s ease-in-out infinite !important;
+}
+
+/* Form */
+.ant-form-item-label > label {
+  color: var(--foreground) !important;
+  font-weight: 500 !important;
+}
+
+/* shadcn 工具类 */
+.shadcn-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.shadcn-muted {
+  color: var(--muted-foreground);
+}
+.shadcn-surface {
+  background: var(--background);
+}
+
+/* KPI 顶部彩色装饰条工具 */
+.kpi-stripe {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: 12px 12px 0 0;
+}

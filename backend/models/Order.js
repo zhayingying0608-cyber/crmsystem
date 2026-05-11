@@ -52,6 +52,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     enum: ['现金', '银行转账', '信用证', '其他']
   },
+  salesPersonName: String,
   notes: String,
   // 汽车销售相关字段
   vehicleInfo: {

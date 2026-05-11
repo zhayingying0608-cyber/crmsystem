@@ -143,6 +143,7 @@ const generateOrders = (customers, products) => {
   const statuses = ['待确认', '生产中', '已发货', '已完成', '已取消'];
   const paymentStatuses = ['未付款', '部分付款', '已付款'];
   const paymentMethods = ['现金', '银行转账', '信用证', '其他'];
+  const salesPersonNames = ['系统管理员', '张三', '李四', '王五', '赵六', '钱七', '孙八', '周九', '吴十', '郑十一', '王十二'];
 
   for (let i = 0; i < 50; i++) {
     const customer = customers[Math.floor(Math.random() * customers.length)];
@@ -175,6 +176,7 @@ const generateOrders = (customers, products) => {
       deliveryDate: deliveryDate,
       paymentStatus: paymentStatuses[Math.floor(Math.random() * paymentStatuses.length)],
       paymentMethod: paymentMethods[Math.floor(Math.random() * paymentMethods.length)],
+      salesPersonName: salesPersonNames[Math.floor(Math.random() * salesPersonNames.length)],
       notes: `订单备注：请按时交付，注意产品质量。`
     });
   }
@@ -187,6 +189,7 @@ const generateContracts = (customers) => {
   const types = ['销售合同', '服务合同', '框架合同', '其他'];
   const statuses = ['草稿', '待审核', '已签署', '执行中', '已完成', '已终止'];
   const paymentTerms = ['预付款', '货到付款', '分期付款', '月结', '其他'];
+  const salesPersonNames = ['系统管理员', '张三', '李四', '王五', '赵六', '钱七', '孙八', '周九', '吴十', '郑十一', '王十二'];
 
   for (let i = 0; i < 30; i++) {
     const customer = customers[Math.floor(Math.random() * customers.length)];
@@ -222,6 +225,7 @@ const generateContracts = (customers) => {
           status: '待付款'
         }
       ],
+      salesPersonName: salesPersonNames[Math.floor(Math.random() * salesPersonNames.length)],
       signedDate: startDate,
       signedBy: '张经理',
       notes: `与${customer.company}签署的合同，双方约定严格按照合同条款执行。`

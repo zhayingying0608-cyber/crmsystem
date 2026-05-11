@@ -53,6 +53,7 @@ const contractSchema = new mongoose.Schema({
       default: '待付款'
     }
   }],
+  salesPersonName: String,
   signedDate: Date,
   signedBy: String,
   notes: String,

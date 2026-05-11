@@ -83,6 +83,21 @@ router.get('/stats/overview', auth, async (req, res) => {
     }
 });
 
+// 批量删除回款记录
+router.delete('/batch/delete', auth, async (req, res) => {
+    try {
+        const { ids } = req.body;
+        if (!ids || !Array.isArray(ids) || ids.length === 0) {
+            return res.status(400).json({ message: '请选择要删除的回款记录' });
+        }
+
+        const result = await Payment.deleteMany({ _id: { $in: ids } });
+        res.json({ message: `成功删除 ${result.deletedCount} 条回款记录`, result });
+    } catch (error) {
+        res.status(500).json({ message: '批量删除失败', error: error.message });
+    }
+});
+
 // 获取单个回款详情
 router.get('/:id', auth, async (req, res) => {
     try {
@@ -163,21 +178,6 @@ router.delete('/:id', auth, async (req, res) => {
         res.json({ message: '回款记录删除成功' });
     } catch (error) {
         res.status(500).json({ message: '删除回款记录失败', error: error.message });
-    }
-});
-
-// 批量删除回款记录
-router.delete('/batch/delete', auth, async (req, res) => {
-    try {
-        const { ids } = req.body;
-        if (!ids || !Array.isArray(ids) || ids.length === 0) {
-            return res.status(400).json({ message: '请选择要删除的回款记录' });
-        }
-
-        const result = await Payment.deleteMany({ _id: { $in: ids } });
-        res.json({ message: `成功删除 ${result.deletedCount} 条回款记录`, result });
-    } catch (error) {
-        res.status(500).json({ message: '批量删除失败', error: error.message });
     }
 });
 

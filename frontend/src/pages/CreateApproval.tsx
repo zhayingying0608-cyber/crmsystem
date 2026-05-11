@@ -6,10 +6,12 @@ import {
 } from 'antd';
 import {
     UploadOutlined, SaveOutlined, SendOutlined,
-    UserOutlined, ClockCircleOutlined, DollarOutlined, SettingOutlined
+    UserOutlined, ClockCircleOutlined, DollarOutlined, SettingOutlined,
+    FileAddOutlined
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -141,7 +143,7 @@ const CreateApproval: React.FC = () => {
                     destination: values.destination,
                     items: values.items
                 },
-                status: isDraft ? '待审批' : '待审批'
+                status: isDraft ? '草稿' : '待审批'
             };
 
             await api.post('/approvals', data);
@@ -162,11 +164,18 @@ const CreateApproval: React.FC = () => {
 
     return (
         <div>
-            <Card title="发起审批" extra={
-                <Space>
+            <PageHeader
+                pill="New Approval"
+                pillIcon={<FileAddOutlined />}
+                title="发起审批"
+                gradientSuffix="· Create"
+                subtitle="选择审批类型、填写内容并设置审批流程。"
+                accent="violet"
+                actions={
                     <Button onClick={() => navigate('/approvals')}>返回</Button>
-                </Space>
-            }>
+                }
+            />
+            <Card variant="borderless" style={{ background: 'transparent', boxShadow: 'none' }} styles={{ body: { padding: 0 } }}>
                 <Steps current={currentStep} items={steps} style={{ marginBottom: 24 }} />
 
                 <Form form={form} layout="vertical">

@@ -13,9 +13,10 @@ import {
     Popconfirm,
     DatePicker
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, MessageOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -269,7 +270,14 @@ const FollowUps: React.FC = () => {
 
     return (
         <div>
-            <h2 style={{ marginBottom: 16 }}>跟进记录</h2>
+            <PageHeader
+                pill="Follow-ups"
+                pillIcon={<MessageOutlined />}
+                title="跟进记录"
+                gradientSuffix="· Follow-up"
+                subtitle="客户拜访、电话、邮件等触达记录全留存。"
+                accent="rose"
+            />
 
             <Space style={{ marginBottom: 16 }} wrap>
                 <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>

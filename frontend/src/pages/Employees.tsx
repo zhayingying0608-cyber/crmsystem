@@ -4,9 +4,10 @@ import {
     Table, Button, Input, Space, Modal, Form, Select, Tag, message,
     Popconfirm, DatePicker, Card, Statistic, Row, Col
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, IdcardOutlined } from '@ant-design/icons';
 import api from '../services/api';
 import dayjs from 'dayjs';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 
@@ -77,7 +78,7 @@ const Employees: React.FC = () => {
                 }
             });
             setEmployees(response.data.employees);
-            setPagination({ ...pagination, total: response.data.pagination.total });
+            setPagination(prev => ({ ...prev, total: response.data.pagination.total }));
         } catch (error) {
             message.error('获取员工列表失败');
         }
@@ -284,6 +285,14 @@ const Employees: React.FC = () => {
 
     return (
         <div>
+            <PageHeader
+                pill="Employees"
+                pillIcon={<IdcardOutlined />}
+                title="员工管理"
+                gradientSuffix="· Employee"
+                subtitle="员工档案、岗位、入职信息与权限分配。"
+                accent="indigo"
+            />
             <Row gutter={16} style={{ marginBottom: 16 }}>
                 <Col span={6}>
                     <Card>

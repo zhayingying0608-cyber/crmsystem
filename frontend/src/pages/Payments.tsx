@@ -18,9 +18,10 @@ import {
     Row,
     Col
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, DollarOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -277,7 +278,14 @@ const Payments: React.FC = () => {
 
     return (
         <div>
-            <h2 style={{ marginBottom: 16 }}>回款管理</h2>
+            <PageHeader
+                pill="Payments"
+                pillIcon={<DollarOutlined />}
+                title="回款管理"
+                gradientSuffix="· Payment"
+                subtitle="客户回款登记、对账与坏账跟踪。"
+                accent="emerald"
+            />
 
             <Row gutter={16} style={{ marginBottom: 16 }}>
                 <Col span={6}>

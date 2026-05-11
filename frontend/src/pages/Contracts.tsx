@@ -16,9 +16,10 @@ import {
   Descriptions,
   Upload
 } from 'antd';
-import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, FileProtectOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import api from '../services/api';
+import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
 const { RangePicker } = DatePicker;
@@ -174,6 +175,7 @@ const Contracts: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await api.get('/contracts/export', {
+        params: filters,
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -331,6 +333,14 @@ const Contracts: React.FC = () => {
 
   return (
     <div>
+      <PageHeader
+        pill="Contracts"
+        pillIcon={<FileProtectOutlined />}
+        title="合同管理"
+        gradientSuffix="· Contract"
+        subtitle="合同签订、归档、履约与到期提醒。"
+        accent="emerald"
+      />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
