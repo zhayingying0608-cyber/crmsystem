@@ -369,10 +369,10 @@ def generate_sales_report_mock():
     for i, t in enumerate(tab_labels):
         weight = 'bold' if i == 0 else 'normal'
         ax_tab.text((i + 0.5) / 4, 0.5, t, transform=ax_tab.transAxes,
-                    ha='center', va='center', fontsize=15,
+                    ha='center', va='center', fontsize=FONT_SIZE_NORMAL,
                     color='white', fontweight=weight)
 
-    fig.suptitle('数据分析可视化界面示意图', fontsize=22, fontweight='bold', y=0.99)
+    fig.suptitle('数据分析可视化界面示意图', fontsize=FONT_SIZE_TITLE, fontweight='bold', y=0.99)
 
     # ------- KPI 卡片区 -------
     kpi_data = [
@@ -389,9 +389,9 @@ def generate_sales_report_mock():
                                            facecolor='white', edgecolor='black',
                                            linewidth=1.4))
         ax_kpi.text(0.5, 0.7, label, transform=ax_kpi.transAxes,
-                    ha='center', va='center', fontsize=13, color='black')
+                    ha='center', va='center', fontsize=FONT_SIZE_NORMAL, color='black')
         ax_kpi.text(0.5, 0.32, value, transform=ax_kpi.transAxes,
-                    ha='center', va='center', fontsize=20,
+                    ha='center', va='center', fontsize=FONT_SIZE_TITLE - 2,
                     fontweight='bold', color='black')
 
     # ------- 上排：柱状图 + 饼图 -------
@@ -403,10 +403,10 @@ def generate_sales_report_mock():
                     linewidth=1.4, hatch='///')
     for b, c in zip(bars, counts):
         ax1.text(c + 30, b.get_y() + b.get_height() / 2, str(c),
-                 va='center', fontsize=12)
-    ax1.set_title('制造商排名 Top5（柱状图）', fontsize=14, fontweight='bold')
+                 va='center', fontsize=FONT_SIZE_NORMAL)
+    ax1.set_title('制造商排名 Top5（柱状图）', fontsize=FONT_SIZE_NORMAL, fontweight='bold')
     ax1.set_xlim(0, max(counts) * 1.2)
-    ax1.tick_params(axis='both', labelsize=11)
+    ax1.tick_params(axis='both', labelsize=FONT_SIZE_SMALL)
     for spine in ['top', 'right']:
         ax1.spines[spine].set_visible(False)
 
@@ -418,10 +418,10 @@ def generate_sales_report_mock():
     wedges, _ = ax2.pie(fuel_sizes, labels=fuel_labels,
                         colors=['white'] * 4,
                         wedgeprops=dict(edgecolor='black', linewidth=1.2),
-                        textprops=dict(fontsize=12, color='black'))
+                        textprops=dict(fontsize=FONT_SIZE_NORMAL, color='black'))
     for w, h in zip(wedges, hatches):
         w.set_hatch(h)
-    ax2.set_title('燃料类型占比（饼图）', fontsize=14, fontweight='bold')
+    ax2.set_title('燃料类型占比（饼图）', fontsize=FONT_SIZE_NORMAL, fontweight='bold')
 
     # ------- 下排：折线图 + 区间柱状 -------
     # 折线图（月度销售趋势）
@@ -431,11 +431,11 @@ def generate_sales_report_mock():
     ax3.plot(months, sales, marker='o', color='black',
              linewidth=1.4, markersize=5,
              markerfacecolor='white', markeredgecolor='black')
-    ax3.set_title('月度销售趋势（折线图）', fontsize=14, fontweight='bold')
-    ax3.set_xlabel('月份', fontsize=11)
-    ax3.set_ylabel('销售额（万元）', fontsize=11)
+    ax3.set_title('月度销售趋势（折线图）', fontsize=FONT_SIZE_NORMAL, fontweight='bold')
+    ax3.set_xlabel('月份', fontsize=FONT_SIZE_NORMAL)
+    ax3.set_ylabel('销售额（万元）', fontsize=FONT_SIZE_NORMAL)
     ax3.set_xticks(months)
-    ax3.tick_params(axis='both', labelsize=11)
+    ax3.tick_params(axis='both', labelsize=FONT_SIZE_SMALL)
     ax3.grid(True, linestyle=':', linewidth=0.5, color='black', alpha=0.4)
     for spine in ['top', 'right']:
         ax3.spines[spine].set_visible(False)
@@ -448,10 +448,10 @@ def generate_sales_report_mock():
                    edgecolor='black', linewidth=1.4, hatch='\\\\\\')
     for b, c in zip(bars, price_counts):
         ax4.text(b.get_x() + b.get_width() / 2, c + 80, str(c),
-                 ha='center', fontsize=12)
-    ax4.set_title('价格区间分布（柱状图）', fontsize=14, fontweight='bold')
+                 ha='center', fontsize=FONT_SIZE_NORMAL)
+    ax4.set_title('价格区间分布（柱状图）', fontsize=FONT_SIZE_NORMAL, fontweight='bold')
     ax4.set_ylim(0, max(price_counts) * 1.2)
-    ax4.tick_params(axis='both', labelsize=11)
+    ax4.tick_params(axis='both', labelsize=FONT_SIZE_SMALL)
     for spine in ['top', 'right']:
         ax4.spines[spine].set_visible(False)
 

@@ -14,7 +14,7 @@
 
 import graphviz
 from config import (
-    TEXT_COLOR, FONT_NAME, FONT_SIZE_TITLE, FONT_SIZE_SMALL,
+    TEXT_COLOR, FONT_NAME, FONT_SIZE_TITLE, FONT_SIZE_NORMAL, FONT_SIZE_SMALL,
     GRAPHVIZ_DPI, get_output_path, get_render_stem, ensure_output_dir
 )
 
@@ -47,7 +47,7 @@ def add_class_node(g, class_id, class_name, attributes, methods):
 
     g.node(class_id, label=label, shape='record', style='solid',
            fillcolor='white', fontname=FONT_NAME,
-           fontsize=str(FONT_SIZE_SMALL),
+           fontsize=str(FONT_SIZE_NORMAL - 4),
            color='black', penwidth='1.4')
 
 
@@ -58,7 +58,7 @@ def add_assoc(g, from_id, to_id, tail_mult='', head_mult='', label=''):
     g.edge(from_id, to_id, label=f'  {label}  ' if label else '',
            taillabel=f' {tail_mult} ' if tail_mult else '',
            headlabel=f' {head_mult} ' if head_mult else '',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL), color=TEXT_COLOR,
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4), color=TEXT_COLOR,
            arrowhead='none', arrowtail='none', dir='none')
 
 
@@ -70,7 +70,7 @@ def add_aggregation(g, whole_id, part_id, tail_mult='1', head_mult='*', label=''
     g.edge(whole_id, part_id, label=f'  {label}  ' if label else '',
            taillabel=f' {tail_mult} ' if tail_mult else '',
            headlabel=f' {head_mult} ' if head_mult else '',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL), color=TEXT_COLOR,
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4), color=TEXT_COLOR,
            arrowtail='odiamond', arrowhead='none', dir='back')
 
 
@@ -82,7 +82,7 @@ def add_composition(g, whole_id, part_id, tail_mult='1', head_mult='*', label=''
     g.edge(whole_id, part_id, label=f'  {label}  ' if label else '',
            taillabel=f' {tail_mult} ' if tail_mult else '',
            headlabel=f' {head_mult} ' if head_mult else '',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL), color=TEXT_COLOR,
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4), color=TEXT_COLOR,
            arrowtail='diamond', arrowhead='none', dir='back')
 
 
@@ -91,7 +91,7 @@ def add_dependency(g, from_id, to_id, label='use'):
     依赖关系：虚线 + 开口箭头
     """
     g.edge(from_id, to_id, label=f'  «{label}»  ',
-           style='dashed', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL - 1),
+           style='dashed', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 5),
            color=TEXT_COLOR, arrowhead='vee', arrowsize='0.8')
 
 

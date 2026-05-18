@@ -83,7 +83,7 @@ def draw_sequence_diagram(title, participants, messages, output_path):
     ax.set_xlim(-0.8, n_participants - 0.2)
     ax.set_ylim(-n_messages - 1.8, 1.8)
     ax.axis('off')
-    ax.set_title(title, fontsize=FONT_SIZE_TITLE, fontweight='bold', pad=18, color=TEXT_COLOR)
+    ax.set_title(title, fontsize=FONT_SIZE_TITLE + 2, fontweight='bold', pad=18, color=TEXT_COLOR)
 
     x_positions = list(range(n_participants))
 
@@ -98,7 +98,7 @@ def draw_sequence_diagram(title, participants, messages, output_path):
         )
         ax.add_patch(rect)
         ax.text(x, 0.45 + box_height / 2, pname, ha='center', va='center',
-                fontsize=FONT_SIZE_NORMAL, fontweight='bold', color='black')
+                fontsize=FONT_SIZE_TITLE - 6, fontweight='bold', color='black')
 
         # 生命线（黑色虚线）
         ax.plot([x, x], [0.45, -n_messages - 1.0],
@@ -165,7 +165,7 @@ def draw_sequence_diagram(title, participants, messages, output_path):
                                         lw=1.0, linestyle=ls))
             # 标签放右侧
             ax.text(x0 + loop_w + 0.1, y - loop_h / 2, label,
-                    ha='left', va='center', fontsize=FONT_SIZE_SMALL, color='black',
+                    ha='left', va='center', fontsize=FONT_SIZE_NORMAL - 2, color='black',
                     bbox=dict(boxstyle='round,pad=0.18', facecolor='white',
                               edgecolor='black', linewidth=0.6))
         else:
@@ -175,7 +175,7 @@ def draw_sequence_diagram(title, participants, messages, output_path):
                                         mutation_scale=14))
             mid_x = (xs + xe) / 2
             ax.text(mid_x, y + 0.18, label, ha='center', va='bottom',
-                    fontsize=FONT_SIZE_SMALL, color='black',
+                    fontsize=FONT_SIZE_NORMAL - 2, color='black',
                     bbox=dict(boxstyle='round,pad=0.18', facecolor='white',
                               edgecolor='black', linewidth=0.6))
 

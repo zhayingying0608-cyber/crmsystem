@@ -22,7 +22,7 @@ def generate_system_use_case():
     g.attr(
         rankdir='LR', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='polyline',
         label='CRM 系统用例图', labelloc='t',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
+        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE + 2),
         pad='0.35', nodesep='0.35', ranksep='1.1',
         compound='true'
     )
@@ -30,7 +30,7 @@ def generate_system_use_case():
     # 参与者样式（StarUML 黑白矩形 actor）
     actor_attrs = dict(
         shape='box', style='solid',
-        fillcolor='white', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL + 1),
+        fillcolor='white', fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 4),
         color='black', penwidth='1.4'
     )
     g.node('admin', label='管理员', **actor_attrs)
@@ -42,14 +42,14 @@ def generate_system_use_case():
     with g.subgraph(name='cluster_system') as c:
         c.attr(
             label='CRM 客户关系管理系统', labelloc='t',
-            fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL + 2),
+            fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 2),
             style='dashed', color='black', penwidth='1.0',
             bgcolor='white'
         )
 
         uc_attrs = dict(
             shape='ellipse', style='solid',
-            fillcolor='white', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL),
+            fillcolor='white', fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 6),
             color='black', penwidth='1.4'
         )
 
@@ -73,7 +73,7 @@ def generate_system_use_case():
 
         def _inc(src, dst):
             c.edge(src, dst, label=' «include» ', style='dashed',
-                   color=BORDER_COLOR, fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+                   color=BORDER_COLOR, fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
                    fontcolor=BORDER_COLOR, arrowhead='vee', arrowsize='0.8')
 
         # include：基用例必然调用的子用例

@@ -6,17 +6,19 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
+% 页脚页码：小五黑体居中
+\newcommand{\pagefootstyle}{\CJKfamily{zhhei}\fontsize{9}{11}\selectfont}
 % 页眉：学校图标，页眉距纸张顶端1.5cm
 \chead{\includegraphics[height=28pt]{images/school_logo1}}
 % 页脚：页码居中，设置高度
-\cfoot{\footnotesize \thepage}
+\cfoot{\pagefootstyle \thepage}
 \setlength{\footskip}{1.75cm} % 页脚高度
 
 % 定义摘要/目录页样式：保留页眉（学校图标），保留页脚页码
 \fancypagestyle{frontmatter}{%
   \fancyhf{}
   \chead{\includegraphics[height=28pt]{images/school_logo1}}
-  \cfoot{\footnotesize \thepage}
+  \cfoot{\pagefootstyle \thepage}
 }
 
 % ========== 2. 字体设置（使用macOS系统中文字体） ==========
@@ -30,11 +32,14 @@
 % 定义 ctex 中文字族别名（zhsong/zhhei/zhkai/zhfs）
 \setCJKfamilyfont{zhsong}{Songti SC}
 \setCJKfamilyfont{zhhei}{Heiti SC}
-\setCJKfamilyfont{zhkai}{Songti SC}
+\setCJKfamilyfont{zhkai}[
+  Path=/usr/local/texlive/2025basic/texmf-dist/fonts/opentype/public/fandol/,
+  UprightFont=FandolKai-Regular.otf
+]{FandolKai-Regular}
 \setCJKfamilyfont{zhfs}{Songti SC}
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip = 0pt plus 1pt
-\newfontfamily\coverenglishfont{Times New Roman}
+\newfontfamily\coverenglishfont{Arial}
 
 % ========== 3. 行距与段落 ==========
 \usepackage{setspace}
@@ -65,32 +70,37 @@
 % 在目录中显示到第三级标题
 \setcounter{tocdepth}{3}
 % 重定义目录标题格式为小二号黑体居中
-\renewcommand{\contentsname}{\centerline{\zihao{-2}\CJKfamily{zhhei}\bfseries 目\quad 录}}
+\renewcommand{\contentsname}{\centerline{\zihao{-2}\CJKfamily{zhhei}\bfseries 目录}}
 % 重定义目录格式
 \usepackage{titletoc}
+\newcommand{\tocsectionstyle}{\zihao{4}\CJKfamily{zhsong}}
+\newcommand{\tocsubsectionstyle}{\zihao{-4}\CJKfamily{zhsong}}
+\newcommand{\tocsubsubsectionstyle}{\zihao{-4}\CJKfamily{zhkai}}
 \titlecontents{section}
-              [0em]
-              {\zihao{4}\CJKfamily{zhsong}}
-              {\contentslabel{2.5em}}
+              [3em]
+              {\tocsectionstyle}
+              {\contentslabel{2.3em}}
               {}
-              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
 \titlecontents{subsection}
-              [2em]
-              {\zihao{-4}\CJKfamily{zhsong}}
-              {\contentslabel{3em}}
+              [5em]
+              {\tocsubsectionstyle}
+              {\contentslabel{2.3em}}
               {}
-              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
 \titlecontents{subsubsection}
-              [4em]
-              {\zihao{-4}\CJKfamily{zhkai}}
-              {\contentslabel{2em}}
+              [7em]
+              {\tocsubsubsectionstyle}
+              {\contentslabel{2.0em}}
               {}
-              {\titlerule*[5pt]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
 
 % ========== 5. 图表格式定制（严格对应五号字、题注黑体要求） ==========
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{tikz}
 \DeclareCaptionFont{five}{\zihao{5}} % 定义五号字体
 \captionsetup[figure]{format=plain, labelsep=space, font={five, bf}, justification=centering}
 \captionsetup[table]{format=plain, labelsep=space, font={five, bf}, position=top}
@@ -159,10 +169,17 @@
 \newpage
 
 % ----- 目录页 -----
+\pagestyle{frontmatter}
+\thispagestyle{frontmatter}
+\vspace*{-1.15cm}
+\begingroup
+\setstretch{1.5}
 \tableofcontents
-\newpage
+\endgroup
+\clearpage
 
 % ----- 正文 -----
+\pagestyle{fancy}
 \pagenumbering{arabic} % 正文页码用阿拉伯数字
 \setcounter{page}{1} % 从1开始
 

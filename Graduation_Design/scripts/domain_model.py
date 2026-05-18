@@ -24,7 +24,7 @@ def _edge(g, src, dst, name, t_mult, h_mult, style='solid', penwidth='1.2'):
            label=f' {name} ',
            taillabel=f' {t_mult} ',
            headlabel=f' {h_mult} ',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
            color=TEXT_COLOR, penwidth=penwidth,
            style=style, arrowhead='none', arrowtail='none', dir='none')
 
@@ -44,12 +44,12 @@ def generate_domain_model():
     core_attrs = dict(
         shape='Mrecord', style='solid',
         fillcolor='white', color='black',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL), penwidth='1.8'
+        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 6), penwidth='1.8'
     )
     aux_attrs = dict(
         shape='Mrecord', style='solid',
         fillcolor='white', color='black',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL), penwidth='1.2'
+        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 6), penwidth='1.2'
     )
 
     g.node('customer', label='{客户 Customer|姓名、公司、邮箱、电话\\l行业、类型、价值等级\\l订单统计（自动维护）\\l}', **core_attrs)
@@ -131,7 +131,7 @@ def generate_domain_class_diagram():
         g.edge(s, t,
                label=f' {name} ',
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
                color='black', penwidth='1.0',
                arrowhead='none', arrowtail='none', dir='none')
 
@@ -139,7 +139,7 @@ def generate_domain_class_diagram():
         """聚合：空心菱形在整体端"""
         g.edge(s, t,
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
                color='black', penwidth='1.0',
                arrowhead='none', arrowtail='odiamond', dir='back')
 
@@ -147,7 +147,7 @@ def generate_domain_class_diagram():
         """组合：实心菱形在整体端"""
         g.edge(s, t,
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
                color='black', penwidth='1.0',
                arrowhead='none', arrowtail='diamond', dir='back')
 
@@ -155,7 +155,7 @@ def generate_domain_class_diagram():
         """依赖：虚线 + 开口箭头"""
         g.edge(s, t,
                label=(f' «{name}» ' if name else ''),
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
                color='black', penwidth='1.0',
                style='dashed', arrowhead='vee', arrowsize='0.7')
 

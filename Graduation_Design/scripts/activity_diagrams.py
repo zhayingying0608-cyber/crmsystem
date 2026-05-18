@@ -32,7 +32,7 @@ def _new_graph(title):
            fontsize=str(FONT_SIZE_TITLE), pad='0.35',
            nodesep='0.35', ranksep='0.42')
     g.attr('edge', color=TEXT_COLOR, fontname=FONT_NAME,
-           fontsize=str(FONT_SIZE_SMALL), penwidth='1.1', arrowsize='0.85')
+           fontsize=str(FONT_SIZE_NORMAL - 3), penwidth='1.1', arrowsize='0.85')
     return g
 
 
@@ -51,19 +51,19 @@ def n_end(g, nid):
 def n_action(g, nid, label):
     g.node(nid, label=label, shape='box', style='rounded',
            color='black', fontname=FONT_NAME,
-           fontsize=str(FONT_SIZE_NORMAL),
+           fontsize=str(FONT_SIZE_TITLE - 6),
            penwidth='1.3', margin='0.16,0.10')
 
 
 def n_decision(g, nid, label=''):
     g.node(nid, label=label, shape='diamond', style='solid',
-           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
            penwidth='1.2', width='1.2', height='0.7', fixedsize='false')
 
 
 def n_merge(g, nid):
     g.node(nid, label='', shape='diamond', style='solid',
-           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
            penwidth='1.2', width='0.5', height='0.35', fixedsize='true')
 
 

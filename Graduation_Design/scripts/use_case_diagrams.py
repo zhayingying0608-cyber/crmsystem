@@ -32,7 +32,7 @@ def add_actor(g, actor_id, label):
     """添加参与者（StarUML 风：矩形框 + 文字）"""
     g.node(actor_id, label=label, shape='box', style='solid',
            fillcolor='white', fontname=FONT_NAME,
-           fontsize=str(FONT_SIZE_NORMAL + 1),
+           fontsize=str(FONT_SIZE_TITLE - 4),
            color='black', penwidth='1.4')
 
 
@@ -40,7 +40,7 @@ def add_use_case(g, uc_id, label):
     """添加用例（椭圆）"""
     g.node(uc_id, label=label, shape='ellipse', style='solid',
            fillcolor='white', fontname=FONT_NAME,
-           fontsize=str(FONT_SIZE_NORMAL),
+           fontsize=str(FONT_SIZE_TITLE - 6),
            color='black', penwidth='1.4')
 
 
@@ -56,7 +56,7 @@ def add_include(g, base_uc, included_uc):
     （基用例 调用 被包含用例）
     """
     g.edge(base_uc, included_uc, label='  «include»  ', style='dashed',
-           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
            fontcolor='black', arrowhead='vee', arrowsize='0.8')
 
 
@@ -66,7 +66,7 @@ def add_extend(g, extending_uc, base_uc):
     （扩展用例 指向 被扩展的基用例）
     """
     g.edge(extending_uc, base_uc, label='  «extend»  ', style='dashed',
-           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+           color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
            fontcolor='black', arrowhead='vee', arrowsize='0.8')
 
 

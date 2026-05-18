@@ -33,16 +33,16 @@ FONT_FALLBACK = [
     'WenQuanYi Zen Hei', 'Arial Unicode MS', 'sans-serif'
 ]
 
-FONT_SIZE_TITLE = 22
-FONT_SIZE_NORMAL = 14
-FONT_SIZE_SMALL = 12
+FONT_SIZE_TITLE = 28
+FONT_SIZE_NORMAL = 18
+FONT_SIZE_SMALL = 15
 
 # ============================================================
 # 图片配置
 # ============================================================
-DPI = 300
-FIGURE_WIDTH = 11
-FIGURE_HEIGHT = 7.2
+DPI = 420
+FIGURE_WIDTH = 13.5
+FIGURE_HEIGHT = 9.2
 
 # ============================================================
 # 路径配置
@@ -55,7 +55,7 @@ OUTPUT_DIR = SCRIPT_DIR.parent / 'images'
 # ============================================================
 GRAPHVIZ_ENGINE = 'dot'
 GRAPHVIZ_FORMAT = 'pdf'  # 矢量 PDF，论文中 \includegraphics 不写后缀自动找
-GRAPHVIZ_DPI = '300'
+GRAPHVIZ_DPI = '420'
 
 # ============================================================
 # 模块列表
@@ -112,8 +112,16 @@ def setup_matplotlib():
     """配置 matplotlib 中文字体和样式"""
     import matplotlib.pyplot as plt
 
-    plt.rcParams['font.sans-serif'] = FONT_FALLBACK
+    plt.rcParams['font.family'] = 'serif'
+    plt.rcParams['font.serif'] = FONT_FALLBACK
     plt.rcParams['axes.unicode_minus'] = False
     plt.rcParams['figure.dpi'] = DPI
     plt.rcParams['savefig.dpi'] = DPI
     plt.rcParams['figure.figsize'] = (FIGURE_WIDTH, FIGURE_HEIGHT)
+    plt.rcParams['font.size'] = FONT_SIZE_NORMAL
+    plt.rcParams['axes.titlesize'] = FONT_SIZE_TITLE
+    plt.rcParams['axes.labelsize'] = FONT_SIZE_NORMAL
+    plt.rcParams['xtick.labelsize'] = FONT_SIZE_SMALL
+    plt.rcParams['ytick.labelsize'] = FONT_SIZE_SMALL
+    plt.rcParams['legend.fontsize'] = FONT_SIZE_SMALL
+    plt.rcParams['figure.titlesize'] = FONT_SIZE_TITLE

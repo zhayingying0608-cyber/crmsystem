@@ -17,7 +17,8 @@
 # 必须先 import config，其中已经把 MPLCONFIGDIR 设置到脚本目录的 .mpl_cache，
 # 否则 matplotlib 会去 ~/.matplotlib 重建字体缓存导致 import 卡十几秒甚至卡死
 from config import (
-    DPI, FONT_NAME, ensure_output_dir, OUTPUT_DIR, setup_matplotlib
+    DPI, FONT_NAME, FONT_SIZE_NORMAL, FONT_SIZE_SMALL, FONT_SIZE_TITLE,
+    ensure_output_dir, OUTPUT_DIR, setup_matplotlib
 )
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -31,19 +32,19 @@ SPINE_RIGHT = 16.0    # 主轴终点 x（鱼头连接处）
 SPINE_Y = 0.0         # 主轴 y
 
 # 鱼头框
-HEAD_W = 4.6
-HEAD_H = 2.0
+HEAD_W = 4.9
+HEAD_H = 2.15
 
 # 大骨（主类）参数
-BRANCH_DX = 3.6       # 大骨水平投影长度（沿主轴方向回退量）
-BRANCH_DY = 3.6       # 大骨垂直投影长度（向上/向下抬升量）
+BRANCH_DX = 3.7       # 大骨水平投影长度（沿主轴方向回退量）
+BRANCH_DY = 3.9       # 大骨垂直投影长度（向上/向下抬升量）
 
 # 大类标签框（放在大骨末端"外延"位置）
-CAT_BOX_W = 2.0
-CAT_BOX_H = 0.75
+CAT_BOX_W = 2.2
+CAT_BOX_H = 0.82
 
 # 小骨参数
-SUB_LEN = 1.6         # 小骨水平长度
+SUB_LEN = 1.75        # 小骨水平长度
 
 # 四个大类：(显示名, 与主轴相交的 x, 方向 +1上/-1下, 子原因列表)
 # 子原因顺序：从靠近主轴 → 靠近大骨末端
@@ -89,7 +90,7 @@ def _draw_spine(ax):
     ax.add_patch(head)
     ax.text(head_x + HEAD_W / 2, SPINE_Y,
             '传统手工管理方式\n难以满足汽车制造企业\nCRM 业务需求',
-            ha='center', va='center', fontsize=12, fontweight='bold')
+            ha='center', va='center', fontsize=FONT_SIZE_TITLE - 2, fontweight='bold')
 
     # 鱼尾装饰
     tail = patches.Polygon(
@@ -130,7 +131,7 @@ def _draw_branch(ax, name, x_on_spine, direction, subcauses):
     )
     ax.add_patch(box)
     ax.text(cat_cx, cat_cy, name,
-            ha='center', va='center', fontsize=13, fontweight='bold')
+            ha='center', va='center', fontsize=FONT_SIZE_TITLE - 1, fontweight='bold')
 
     # 小骨锚点：在大骨参数 t∈[0.18, 0.78] 之间均匀取 n 个点
     # （t_end 留出 0.22 的空间给末端的大类标签框，避免文字被覆盖）
@@ -157,7 +158,7 @@ def _draw_branch(ax, name, x_on_spine, direction, subcauses):
         # 文本水平居中于小骨左半段（更靠近鱼尾），不会被斜向大骨穿过
         text_x = sx_end + SUB_LEN * 0.40
         ax.text(text_x, text_y, sub,
-                ha='center', va=va, fontsize=10, color='black',
+                ha='center', va=va, fontsize=FONT_SIZE_NORMAL, color='black',
                 linespacing=1.20)
 
 
@@ -165,7 +166,7 @@ def generate_fishbone_diagram():
     """生成鱼骨图 fishbone_diagram.png（用于 3.1 业务需求分析）。"""
     setup_matplotlib()
 
-    fig, ax = plt.subplots(figsize=(15, 9))
+    fig, ax = plt.subplots(figsize=(16.8, 10.2))
     fig.patch.set_facecolor('white')
     ax.set_facecolor('white')
 
@@ -176,7 +177,7 @@ def generate_fishbone_diagram():
     # 标题
     ax.text((SPINE_LEFT + SPINE_RIGHT + HEAD_W) / 2 - 0.5, BRANCH_DY + 1.6,
             '业务痛点鱼骨图（石川图）',
-            ha='center', va='center', fontsize=18, fontweight='bold')
+            ha='center', va='center', fontsize=FONT_SIZE_TITLE, fontweight='bold')
 
     ax.set_xlim(-1.5, SPINE_RIGHT + HEAD_W + 1.5)
     ax.set_ylim(-(BRANCH_DY + 1.8), BRANCH_DY + 2.2)

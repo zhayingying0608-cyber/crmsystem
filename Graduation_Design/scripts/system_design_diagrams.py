@@ -23,23 +23,23 @@ def generate_function_structure():
     g.attr(
         rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='line',
         label='系统功能结构图', labelloc='t',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.22', ranksep='0.6'
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
+        pad='0.25', nodesep='0.20', ranksep='0.42'
     )
 
     # 根节点
     g.node('root', label='CRM 客户关系\n管理系统', shape='box',
            style='solid,bold', color='black',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL + 2), penwidth='2.0')
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 5), penwidth='2.0')
 
     # 二级模块样式
     mod_attrs = dict(shape='box', style='rounded',
-                     color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL),
+                     color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 7),
                      penwidth='1.5')
 
     # 三级功能样式
     func_attrs = dict(shape='box', style='rounded',
-                      color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL - 1),
+                      color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 7),
                       penwidth='0.8')
 
     edge_attrs = dict(color=TEXT_COLOR, penwidth='1.0', arrowsize='0.7')
@@ -55,14 +55,36 @@ def generate_function_structure():
         'm8': ('数据分析', ['销售趋势', '客户价值', '价格分布', '车型热度', '趋势预测']),
         'm9': ('系统管理', ['用户认证', '角色权限', '审计日志', '数据备份']),
     }
+    module_rows = [
+        ['m1', 'm2', 'm3'],
+        ['m4', 'm5', 'm6'],
+        ['m7', 'm8', 'm9'],
+    ]
 
     for mid, (mname, funcs) in modules.items():
         g.node(mid, label=mname, **mod_attrs)
-        g.edge('root', mid, **edge_attrs)
         for i, fname in enumerate(funcs):
             fid = f'{mid}_f{i}'
             g.node(fid, label=fname, **func_attrs)
             g.edge(mid, fid, **edge_attrs)
+
+    for row in module_rows:
+        with g.subgraph() as r:
+            r.attr(rank='same')
+            for mid in row:
+                r.node(mid)
+
+    for mid in module_rows[0]:
+        g.edge('root', mid, **edge_attrs)
+    for mid in module_rows[1] + module_rows[2]:
+        g.edge('root', mid, constraint='false', **edge_attrs)
+
+    for left, right in [('m1', 'm2'), ('m2', 'm3'),
+                        ('m4', 'm5'), ('m5', 'm6'),
+                        ('m7', 'm8'), ('m8', 'm9')]:
+        g.edge(left, right, style='invis', weight='6')
+    for upper, lower in [('m3', 'm4'), ('m6', 'm7')]:
+        g.edge(upper, lower, style='invis', weight='10')
 
     output_path = OUTPUT_DIR / 'function_structure.png'
     g.render(get_render_stem(output_path), cleanup=True)
@@ -223,7 +245,7 @@ def generate_module_overview():
     # 功能模块层
     with g.subgraph(name='cluster_modules') as c:
         c.attr(label='功能模块层', labelloc='t',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL + 2),
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 2),
                style='dashed', color='black', penwidth='1.2')
 
         mod_attrs = dict(shape='box', style='rounded',
@@ -262,7 +284,7 @@ def generate_module_overview():
                style='dashed', color='black', penwidth='1.2')
 
         svc_attrs = dict(shape='box', style='rounded',
-                         color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
+                         color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
                          penwidth='1.2')
 
         c.node('s_auth', label='JWT 认证', **svc_attrs)
@@ -278,7 +300,7 @@ def generate_module_overview():
     # 数据库
     g.node('db', label='MongoDB 数据库\n(9 核心集合 + 7 辅助集合)',
            shape='cylinder', style='solid', color='black',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL), penwidth='1.4')
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 4), penwidth='1.4')
 
     edge_attrs = dict(color=TEXT_COLOR, penwidth='1.0', arrowsize='0.7')
 
