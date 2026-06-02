@@ -7,6 +7,8 @@ interface User {
   username: string;
   email: string;
   role: string;
+  roleName?: string;
+  employeeId?: string;
   name?: string;
 }
 
@@ -75,4 +77,3 @@ export const useAuth = () => {
   }
   return context;
 };
-

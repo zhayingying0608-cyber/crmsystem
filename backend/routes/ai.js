@@ -6,6 +6,8 @@ const { toolDefinitions, executeToolCall } = require('../utils/aiTools');
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_BASE_URL = process.env.DEEPSEEK_BASE_URL || 'https://api.siliconflow.cn';
 const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'Qwen/Qwen3-235B-A22B-Instruct';
+const FIRST_PASS_TIMEOUT = 60000;
+const STREAM_TIMEOUT = 90000;
 
 const SYSTEM_PROMPT = `你是一个专业的CRM系统AI助手，服务于一家汽车行业制造企业。你可以帮助用户查询和分析客户关系管理系统中的数据。
 
@@ -25,6 +27,8 @@ const SYSTEM_PROMPT = `你是一个专业的CRM系统AI助手，服务于一家�
 - 如果数据为空，礼貌告知并给出可能的原因或建议
 - 适当给出数据分析和业务建议`;
 
+const TOOL_TRIGGER_PATTERN = /客户|订单|销售|业绩|产品|商机|漏斗|员工|统计|查询|多少|哪些|本月|本周|今天|金额|回款|合同/;
+
 // POST /api/ai/chat
 router.post('/chat', async (req, res) => {
   try {
@@ -43,31 +47,36 @@ router.post('/chat', async (req, res) => {
       { role: 'system', content: SYSTEM_PROMPT },
       ...messages.slice(-20) // 限制最近20条对话
     ];
+    const latestUserContent = [...messages].reverse().find((message) => message.role === 'user')?.content || '';
+    const shouldUseTools = TOOL_TRIGGER_PATTERN.test(latestUserContent);
 
-    // 第一次调用：非流式，判断是否有 tool_calls
-    const firstResponse = await axios.post(
-      `${DEEPSEEK_BASE_URL}/v1/chat/completions`,
-      {
-        model: DEEPSEEK_MODEL,
-        messages: fullMessages,
-        tools: toolDefinitions,
-        tool_choice: 'auto',
-        stream: false
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
-        },
-        timeout: 30000
-      }
-    );
-
-    const firstChoice = firstResponse.data.choices[0];
-    const assistantMessage = firstChoice.message;
+    let assistantMessage = null;
 
     // 如果有 tool_calls，执行工具调用后再请求最终回复
-    if (assistantMessage.tool_calls && assistantMessage.tool_calls.length > 0) {
+    if (shouldUseTools) {
+      const firstResponse = await axios.post(
+        `${DEEPSEEK_BASE_URL}/v1/chat/completions`,
+        {
+          model: DEEPSEEK_MODEL,
+          messages: fullMessages,
+          tools: toolDefinitions,
+          tool_choice: 'auto',
+          stream: false
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
+          },
+          timeout: FIRST_PASS_TIMEOUT
+        }
+      );
+
+      const firstChoice = firstResponse.data.choices[0];
+      assistantMessage = firstChoice.message;
+    }
+
+    if (assistantMessage?.tool_calls && assistantMessage.tool_calls.length > 0) {
       const toolMessages = [];
 
       for (const toolCall of assistantMessage.tool_calls) {
@@ -118,7 +127,7 @@ router.post('/chat', async (req, res) => {
             'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
           },
           responseType: 'stream',
-          timeout: 60000
+          timeout: STREAM_TIMEOUT
         }
       );
 
@@ -166,7 +175,7 @@ router.post('/chat', async (req, res) => {
             'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
           },
           responseType: 'stream',
-          timeout: 60000
+          timeout: STREAM_TIMEOUT
         }
       );
 

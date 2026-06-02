@@ -1,5 +1,4 @@
 // AppLayout shadcn 风格回归测试：浅色侧栏、品牌标识、菜单项可点击导航
-import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '../../test/utils';
@@ -114,5 +113,27 @@ describe('AppLayout (shadcn 风格)', () => {
     await waitFor(() => {
       expect(screen.getByText('管理员')).toBeInTheDocument();
     });
+  });
+
+  it('销售角色不会看到组织设置与回款模块', async () => {
+    localStorage.setItem(
+      'user',
+      JSON.stringify({ id: '2', username: 'sales.demo', email: 'sales@test.com', role: 'sales', roleName: '销售员', name: '销售代表' })
+    );
+
+    renderWithProviders(
+      <AppLayout>
+        <div>X</div>
+      </AppLayout>,
+      { withAuth: true }
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('客户')).toBeInTheDocument();
+    });
+
+    expect(screen.queryByText('设置')).not.toBeInTheDocument();
+    expect(screen.queryByText('回款')).not.toBeInTheDocument();
+    expect(screen.getByTestId('role-pill').textContent).toContain('销售员');
   });
 });

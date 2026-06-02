@@ -19,6 +19,39 @@ const Approval = require('./models/Approval');
 
 dotenv.config();
 
+const DEMO_PASSWORD = 'password123';
+
+const demoUsers = [
+  {
+    username: 'admin',
+    email: 'admin@test.com',
+    password: DEMO_PASSWORD,
+    name: '系统管理员',
+    role: 'admin'
+  },
+  {
+    username: 'manager.demo',
+    email: 'manager@test.com',
+    password: DEMO_PASSWORD,
+    name: '销售经理',
+    role: 'manager'
+  },
+  {
+    username: 'sales.demo',
+    email: 'sales@test.com',
+    password: DEMO_PASSWORD,
+    name: '销售代表',
+    role: 'sales'
+  },
+  {
+    username: 'finance.demo',
+    email: 'finance@test.com',
+    password: DEMO_PASSWORD,
+    name: '财务专员',
+    role: 'analyst'
+  }
+];
+
 // 虚拟数据生成器
 const generateCustomers = () => {
   const companies = [
@@ -481,8 +514,18 @@ const seedDatabase = async () => {
     await Approval.deleteMany({});
     console.log('数据清空完成');
 
+    console.log('正在生成演示账号...');
+    await User.deleteMany({});
+    const insertedUsers = [];
+    for (const demoUser of demoUsers) {
+      const user = new User(demoUser);
+      await user.save();
+      insertedUsers.push(user);
+    }
+    console.log(`已创建 ${insertedUsers.length} 个演示账号`);
+
     // 获取用户（如果存在）
-    const users = await User.find({});
+    const users = insertedUsers;
 
     // 生成并插入数据
     console.log('正在生成客户数据...');
@@ -639,7 +682,7 @@ const seedDatabase = async () => {
       employeeNumber: 'EMP20240000',
       name: '系统管理员',
       username: 'admin',
-      email: 'admin@example.com',
+      email: 'admin@test.com',
       phone: '13800000000',
       departmentId: departments[0]._id,
       departmentName: departments[0].name,
@@ -652,7 +695,58 @@ const seedDatabase = async () => {
       status: '在职'
     });
 
-    for (let i = 0; i < 15; i++) {
+    employees.push({
+      employeeNumber: 'EMP20240001',
+      name: '销售经理',
+      username: 'manager.demo',
+      email: 'manager@test.com',
+      phone: '13800000001',
+      departmentId: departments[0]._id,
+      departmentName: departments[0].name,
+      position: '销售总监',
+      roleId: roles[1]._id,
+      roleName: roles[1].name,
+      gender: '男',
+      birthDate: new Date(1986, 4, 8),
+      hireDate: new Date(2021, 0, 10),
+      status: '在职'
+    });
+
+    employees.push({
+      employeeNumber: 'EMP20240002',
+      name: '销售代表',
+      username: 'sales.demo',
+      email: 'sales@test.com',
+      phone: '13800000002',
+      departmentId: departments[0]._id,
+      departmentName: departments[0].name,
+      position: '客户经理',
+      roleId: roles[2]._id,
+      roleName: roles[2].name,
+      gender: '女',
+      birthDate: new Date(1994, 6, 12),
+      hireDate: new Date(2023, 2, 1),
+      status: '在职'
+    });
+
+    employees.push({
+      employeeNumber: 'EMP20240003',
+      name: '财务专员',
+      username: 'finance.demo',
+      email: 'finance@test.com',
+      phone: '13800000003',
+      departmentId: departments[3]._id,
+      departmentName: departments[3].name,
+      position: '财务专员',
+      roleId: roles[3]._id,
+      roleName: roles[3].name,
+      gender: '女',
+      birthDate: new Date(1991, 2, 19),
+      hireDate: new Date(2022, 5, 1),
+      status: '在职'
+    });
+
+    for (let i = 0; i < 12; i++) {
       const dept = departments[i % departments.length];
       const role = roles[Math.min(i % 3 + 1, roles.length - 1)];
       const name = employeeNames[i % employeeNames.length] + (i > 9 ? i : '');
@@ -677,6 +771,17 @@ const seedDatabase = async () => {
 
     const insertedEmployees = await Employee.insertMany(employees);
     console.log(`✅ 已创建 ${insertedEmployees.length} 名员工`);
+
+    for (const user of insertedUsers) {
+      const employee = insertedEmployees.find(item => item.email === user.email);
+      if (!employee) {
+        continue;
+      }
+      user.employeeId = employee._id;
+      user.name = employee.name;
+      user.department = employee.departmentName;
+      await user.save();
+    }
 
     // 更新部门员工数量
     for (const dept of departments) {
@@ -925,4 +1030,3 @@ const seedDatabase = async () => {
 
 // 运行脚本
 seedDatabase();
-

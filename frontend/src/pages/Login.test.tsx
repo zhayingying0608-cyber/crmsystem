@@ -1,5 +1,4 @@
 // Login 页面 shadcn × Violet 风格回归测试
-import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, waitFor } from '../test/utils';
@@ -51,6 +50,9 @@ describe('Login 页面 (shadcn × Violet)', () => {
     renderWithProviders(<Login />, { withAuth: true });
     expect(screen.getByText('测试账号')).toBeInTheDocument();
     expect(screen.getByText(/admin@test\.com/)).toBeInTheDocument();
+    expect(screen.getByText(/manager@test\.com/)).toBeInTheDocument();
+    expect(screen.getByText(/sales@test\.com/)).toBeInTheDocument();
+    expect(screen.getByText(/finance@test\.com/)).toBeInTheDocument();
   });
 
   it('表单校验：空邮箱时阻止提交', async () => {

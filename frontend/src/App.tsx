@@ -29,6 +29,7 @@ import Roles from './pages/Roles';
 import Approvals from './pages/Approvals';
 import CreateApproval from './pages/CreateApproval';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import ProtectedByRole from './access/ProtectedByRole';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, loading } = useAuth();
@@ -57,6 +58,10 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 };
 
 const AppRoutes = () => {
+  const withRoleGuard = (path: string, element: React.ReactNode) => (
+    <ProtectedByRole path={path}>{element}</ProtectedByRole>
+  );
+
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
@@ -66,31 +71,32 @@ const AppRoutes = () => {
           <ProtectedRoute>
             <AppLayout>
               <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/customers" element={<Customers />} />
-                <Route path="/public-customers" element={<PublicCustomers />} />
-                <Route path="/contacts" element={<Contacts />} />
-                <Route path="/follow-ups" element={<FollowUps />} />
-                <Route path="/orders" element={<Orders />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/contracts" element={<Contracts />} />
-                <Route path="/payments" element={<Payments />} />
-                <Route path="/invoices" element={<Invoices />} />
-                <Route path="/inventory" element={<Inventory />} />
-                <Route path="/analytics" element={<Analytics />} />
-                <Route path="/opportunities" element={<Opportunities />} />
-                <Route path="/tasks" element={<Tasks />} />
-                <Route path="/employees" element={<Employees />} />
-                <Route path="/departments" element={<Departments />} />
-                <Route path="/roles" element={<Roles />} />
-                <Route path="/approvals" element={<Approvals />} />
-                <Route path="/create-approval" element={<CreateApproval />} />
-                <Route path="/analytics/customer" element={<CustomerAnalytics />} />
-                <Route path="/analytics/funnel" element={<FunnelAnalytics />} />
-                <Route path="/analytics/followup" element={<FollowUpAnalytics />} />
-                <Route path="/analytics/contract" element={<ContractAnalytics />} />
-                <Route path="/analytics/department" element={<DepartmentAnalytics />} />
-                <Route path="/analytics/employee" element={<EmployeeAnalytics />} />
+                <Route path="/" element={withRoleGuard('/', <Dashboard />)} />
+                <Route path="/customers" element={withRoleGuard('/customers', <Customers />)} />
+                <Route path="/public-customers" element={withRoleGuard('/public-customers', <PublicCustomers />)} />
+                <Route path="/contacts" element={withRoleGuard('/contacts', <Contacts />)} />
+                <Route path="/follow-ups" element={withRoleGuard('/follow-ups', <FollowUps />)} />
+                <Route path="/orders" element={withRoleGuard('/orders', <Orders />)} />
+                <Route path="/products" element={withRoleGuard('/products', <Products />)} />
+                <Route path="/contracts" element={withRoleGuard('/contracts', <Contracts />)} />
+                <Route path="/payments" element={withRoleGuard('/payments', <Payments />)} />
+                <Route path="/invoices" element={withRoleGuard('/invoices', <Invoices />)} />
+                <Route path="/inventory" element={withRoleGuard('/inventory', <Inventory />)} />
+                <Route path="/analytics" element={withRoleGuard('/analytics', <Analytics />)} />
+                <Route path="/opportunities" element={withRoleGuard('/opportunities', <Opportunities />)} />
+                <Route path="/tasks" element={withRoleGuard('/tasks', <Tasks />)} />
+                <Route path="/employees" element={withRoleGuard('/employees', <Employees />)} />
+                <Route path="/departments" element={withRoleGuard('/departments', <Departments />)} />
+                <Route path="/roles" element={withRoleGuard('/roles', <Roles />)} />
+                <Route path="/approvals" element={withRoleGuard('/approvals', <Approvals />)} />
+                <Route path="/create-approval" element={withRoleGuard('/create-approval', <CreateApproval />)} />
+                <Route path="/create-approval/:id" element={withRoleGuard('/create-approval', <CreateApproval />)} />
+                <Route path="/analytics/customer" element={withRoleGuard('/analytics/customer', <CustomerAnalytics />)} />
+                <Route path="/analytics/funnel" element={withRoleGuard('/analytics/funnel', <FunnelAnalytics />)} />
+                <Route path="/analytics/followup" element={withRoleGuard('/analytics/followup', <FollowUpAnalytics />)} />
+                <Route path="/analytics/contract" element={withRoleGuard('/analytics/contract', <ContractAnalytics />)} />
+                <Route path="/analytics/department" element={withRoleGuard('/analytics/department', <DepartmentAnalytics />)} />
+                <Route path="/analytics/employee" element={withRoleGuard('/analytics/employee', <EmployeeAnalytics />)} />
               </Routes>
             </AppLayout>
           </ProtectedRoute>
@@ -111,4 +117,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-

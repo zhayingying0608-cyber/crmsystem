@@ -13,6 +13,11 @@
 日期: 2026-03-11
 """
 
+import os
+from pathlib import Path
+
+os.environ.setdefault('MPLCONFIGDIR', str(Path(__file__).parent / '.mpl_cache'))
+
 import graphviz
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -63,61 +68,54 @@ def generate_forecast_pipeline():
     """MongoDB 聚合管道数据分析流程图（第 5 章 5.2 节）"""
     g = graphviz.Digraph(format='pdf')
     g.attr(
-        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='line',
+        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='ortho',
         label='MongoDB 聚合管道数据分析流程图', labelloc='t',
         fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.3', ranksep='0.55'
+        pad='0.35', nodesep='0.45', ranksep='0.65'
     )
     g.attr('edge', color=TEXT_COLOR, fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
            penwidth='1.0', arrowsize='0.75')
 
     _start_node(g, 'start')
-    _process(g, 'req', '前端发起分析请求\n(GET /api/analytics)')
-    _process(g, 'ctrl', '后端控制器接收请求\n解析查询参数')
-    _process(g, 'promise', 'Promise.all 并行执行\n6 个聚合管道查询', bold=True)
+    _process(g, 'req', '前端发起分析请求\n获取经营分析数据')
+    _process(g, 'ctrl', '后端控制器接收请求\n解析时间范围与筛选条件')
+    _process(g, 'prepare', '构建聚合管道\n筛选、分组、排序、字段整理', bold=True)
+    _process(g, 'promise', '并行执行多个分析维度\n减少接口等待时间', bold=True)
 
     for nid, label in [
-        ('p1', '价格分布\n$bucket 分桶'),
-        ('p2', '制造商排名\n$group + $sort'),
-        ('p3', '燃料类型占比\n$group + $project'),
-        ('p4', '车况统计\n$group 计数'),
-        ('p5', '颜色分布\n$group 计数'),
-        ('p6', '车型 Top10\n$group + $limit'),
+        ('p1', '销售趋势分析\n按日期分组统计'),
+        ('p2', '价格区间分析\n按金额区间统计'),
+        ('p3', '车辆特征分析\n燃料、颜色、车况统计'),
+        ('p4', '客户结构分析\n类型与价值分布统计'),
     ]:
         _process(g, nid, label)
 
-    # 聚合管道阶段说明 - 用 note 而非主流节点
-    _note(g, 'pipeline_note',
-          '聚合管道处理阶段：\n$match 筛选 → $group 分组\n→ $sort 排序 → $project 投影')
-
-    _process(g, 'merge', '合并所有查询结果\n构建 JSON 响应对象')
-    _process(g, 'resp', '返回统一 JSON 响应\n(平均响应 286ms)')
-    _process(g, 'render', '前端 ECharts 渲染\n柱状图 / 饼图 / 折线图')
+    _process(g, 'merge', '合并查询结果\n生成统一响应对象')
+    _process(g, 'resp', '返回分析结果\n供前端组件消费')
+    _process(g, 'render', '前端 ECharts 渲染\n柱状图、饼图和折线图')
     _end_node(g, 'end')
 
     g.edge('start', 'req')
     g.edge('req', 'ctrl')
-    g.edge('ctrl', 'promise')
+    g.edge('ctrl', 'prepare')
+    g.edge('prepare', 'promise')
 
-    for p in ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']:
+    for p in ['p1', 'p2', 'p3', 'p4']:
         g.edge('promise', p)
         g.edge(p, 'merge')
-
-    # note 用虚线连到 promise，作为说明
-    g.edge('pipeline_note', 'promise', style='dashed', color='black',
-           penwidth='0.8', arrowhead='none')
 
     g.edge('merge', 'resp')
     g.edge('resp', 'render')
     g.edge('render', 'end')
 
     with g.subgraph() as s:
-        s.attr(rank='same'); s.node('p1'); s.node('p2'); s.node('p3')
-    with g.subgraph() as s:
-        s.attr(rank='same'); s.node('p4'); s.node('p5'); s.node('p6')
+        s.attr(rank='same')
+        s.node('p1'); s.node('p2'); s.node('p3'); s.node('p4')
 
     output_path = OUTPUT_DIR / 'forecast_pipeline.png'
-    g.render(get_render_stem(output_path), cleanup=True)
+    for fmt in ['pdf', 'png']:
+        g.format = fmt
+        g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] forecast_pipeline.png")
 
 
@@ -260,89 +258,54 @@ def generate_rfm_flow():
 
     说明：
       - F + M 决定 价值等级（高/中/低）
-      - R   决定 生命周期类型（新/活跃/休眠/流失/潜在）
-      - 两条分类是 独立的，最后合并写入客户记录
+      - R   形成 生命周期分类参考（新/活跃/休眠/流失/潜在）
+      - 两条分类独立计算，最后合并为前端分析结果
     """
     g = graphviz.Digraph(format='pdf')
     g.attr(
-        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='line',
+        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='ortho',
         label='RFM 客户价值分析流程图', labelloc='t',
         fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.35', ranksep='0.5'
+        pad='0.35', nodesep='0.55', ranksep='0.6'
     )
     g.attr('edge', color=TEXT_COLOR, fontname=FONT_NAME, fontsize=str(FONT_SIZE_SMALL),
            penwidth='1.0', arrowsize='0.75')
 
     _start_node(g, 'start')
-    _process(g, 'trigger', '订单事件触发\n(创建 / 修改 / 删除)')
-    _process(g, 'identify', '识别关联客户')
-    _process(g, 'aggregate', 'MongoDB 聚合管道\n统计客户数据')
+    _process(g, 'trigger', '数据分析请求触发')
+    _process(g, 'aggregate', '聚合客户订单数据\n提取 R、F、M 指标', bold=True)
 
-    _process(g, 'recency', '计算 Recency\n(最近购买天数)')
-    _process(g, 'frequency', '计算 Frequency\n(购买频次)')
-    _process(g, 'monetary', '计算 Monetary\n(累计金额)')
+    _process(g, 'value_rules',
+             '客户价值规则\n高价值：金额≥20000 或订单≥3\n中价值：金额≥8000 或订单≥2\n低价值：其余客户')
+    _process(g, 'life_rules',
+             '生命周期规则\n无订单：潜在\nR<30：新客户；R<90：活跃\nR<180：休眠；其余：流失')
 
-    # 价值等级（用 F + M）
-    _decision(g, 'd1', '金额≥20000\n或订单≥3?')
-    _process(g, 'high', '价值等级：高价值')
-    _decision(g, 'd2', '金额≥8000\n或订单≥2?')
-    _process(g, 'mid', '价值等级：中价值')
-    _process(g, 'low', '价值等级：低价值')
-
-    # 生命周期（用 R）
-    _decision(g, 'r1', '是否有订单?')
-    _process(g, 'potential', '生命周期：潜在')
-    _decision(g, 'r2', 'R < 30 天?')
-    _process(g, 'newC', '生命周期：新客户')
-    _decision(g, 'r3', 'R < 90 天?')
-    _process(g, 'active', '生命周期：活跃')
-    _decision(g, 'r4', 'R < 180 天?')
-    _process(g, 'dormant', '生命周期：休眠')
-    _process(g, 'lost', '生命周期：流失')
-
-    _process(g, 'save', '合并两类标签\n保存更新后的客户记录', bold=True)
+    _process(g, 'value_result', '形成客户价值等级')
+    _process(g, 'life_result', '形成生命周期分类')
+    _process(g, 'save', '合并分析结果\n返回前端展示', bold=True)
     _end_node(g, 'end')
 
     g.edge('start', 'trigger')
-    g.edge('trigger', 'identify')
-    g.edge('identify', 'aggregate')
-
-    g.edge('aggregate', 'recency')
-    g.edge('aggregate', 'frequency')
-    g.edge('aggregate', 'monetary')
-
-    # F + M 分支
-    g.edge('frequency', 'd1')
-    g.edge('monetary', 'd1')
-    g.edge('d1', 'high', label=' 是 ')
-    g.edge('d1', 'd2', label=' 否 ')
-    g.edge('d2', 'mid', label=' 是 ')
-    g.edge('d2', 'low', label=' 否 ')
-
-    # R 分支
-    g.edge('recency', 'r1')
-    g.edge('r1', 'potential', label=' 否 ')
-    g.edge('r1', 'r2', label=' 是 ')
-    g.edge('r2', 'newC', label=' 是 ')
-    g.edge('r2', 'r3', label=' 否 ')
-    g.edge('r3', 'active', label=' 是 ')
-    g.edge('r3', 'r4', label=' 否 ')
-    g.edge('r4', 'dormant', label=' 是 ')
-    g.edge('r4', 'lost', label=' 否 ')
-
-    # 全部汇聚到 save
-    for nid in ['high', 'mid', 'low',
-                'potential', 'newC', 'active', 'dormant', 'lost']:
-        g.edge(nid, 'save', style='dashed', penwidth='0.8', arrowsize='0.5')
-
+    g.edge('trigger', 'aggregate')
+    g.edge('aggregate', 'value_rules')
+    g.edge('aggregate', 'life_rules')
+    g.edge('value_rules', 'value_result')
+    g.edge('life_rules', 'life_result')
+    g.edge('value_result', 'save')
+    g.edge('life_result', 'save')
     g.edge('save', 'end')
 
     with g.subgraph() as s:
         s.attr(rank='same')
-        s.node('recency'); s.node('frequency'); s.node('monetary')
+        s.node('value_rules'); s.node('life_rules')
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('value_result'); s.node('life_result')
 
     output_path = OUTPUT_DIR / 'rfm_flow.png'
-    g.render(get_render_stem(output_path), cleanup=True)
+    for fmt in ['pdf', 'png']:
+        g.format = fmt
+        g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] rfm_flow.png")
 
 

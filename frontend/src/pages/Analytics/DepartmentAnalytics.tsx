@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Row, Col, Table, Tag } from 'antd';
 import {
-  TeamOutlined,
   TrophyFilled,
   ApartmentOutlined,
 } from '@ant-design/icons';
 import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import PageHeader from '../../components/PageHeader/PageHeader';
-
-const CHART_COLORS = ['#5b8ff9', '#5ad8a6', '#f6bd16', '#ff6b6b', '#7262fd', '#6dc8ec', '#ff9845', '#f08bb4'];
 
 const DepartmentAnalytics: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -126,8 +123,6 @@ const DepartmentAnalytics: React.FC = () => {
       ],
     }],
   };
-
-  const maxOrderAmount = stats.length > 0 ? stats[0].orderAmount : 1;
 
   const columns = [
     {

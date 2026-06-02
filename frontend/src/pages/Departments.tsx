@@ -7,6 +7,7 @@ import {
 import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, ApartmentOutlined } from '@ant-design/icons';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 
@@ -247,24 +248,28 @@ const Departments: React.FC = () => {
                 subtitle="组织架构、层级关系与负责人维护。"
                 accent="cyan"
             />
-            <Space style={{ marginBottom: 16 }}>
-                <Input
-                    placeholder="搜索部门名称或编码"
-                    prefix={<SearchOutlined />}
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    style={{ width: 250 }}
-                />
-                <Select
-                    placeholder="状态筛选"
-                    style={{ width: 120 }}
-                    allowClear
-                    value={statusFilter || undefined}
-                    onChange={(value) => setStatusFilter(value || '')}
-                >
-                    <Option value="正常">正常</Option>
-                    <Option value="停用">停用</Option>
-                </Select>
+            <Space style={{ marginBottom: 16 }} wrap>
+                <LabeledFilterItem label="关键词：" minWidth={310}>
+                    <Input
+                        placeholder="搜索部门名称或编码"
+                        prefix={<SearchOutlined />}
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        style={{ width: 250 }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态筛选"
+                        style={{ width: 120 }}
+                        allowClear
+                        value={statusFilter || undefined}
+                        onChange={(value) => setStatusFilter(value || '')}
+                    >
+                        <Option value="正常">正常</Option>
+                        <Option value="停用">停用</Option>
+                    </Select>
+                </LabeledFilterItem>
                 <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
                     新增部门
                 </Button>

@@ -5,11 +5,11 @@
 
 \subsubsection{总体技术架构}
 
-系统选了前后端分离的B/S模式，没有走传统的服务端模板渲染（比如JSP或Thymeleaf）。这个决定背后主要有两条考虑：第一，前后端可以各干各的活互不干扰，前端工程师调界面不需要重启后端服务；第二，后端只对外暴露JSON格式的API，将来如果要做移动端，App能直接复用同一套接口而不是重新写一套。
+系统采用前后端分离的B/S架构。该架构能够将界面交互与业务接口解耦，前端可独立完成页面开发和交互调试，后端则专注于业务逻辑、数据访问和接口响应。同时，后端统一提供JSON格式API，也便于后续移动端或第三方系统复用同一套接口。
 
-具体来说，前端基于React构建单页应用（SPA），所有页面切换都在浏览器内完成，不会有整页刷新带来的闪烁；后端基于Node.js和Express搭建RESTful API服务，处理业务逻辑、权限校验和数据校验等工作；数据层选MongoDB——前面第2章已经详细说过原因，主要看中嵌套文档和聚合管道两个特性。
+具体而言，前端基于React构建单页应用（SPA），页面切换在浏览器端完成，可减少整页刷新带来的体验损耗；后端基于Node.js和Express构建RESTful API服务，负责业务逻辑处理、权限校验和数据校验；数据层采用MongoDB，主要利用其嵌套文档存储和聚合管道分析能力。
 
-部署上，三层是各自独立的。前端编译后的产物是一堆静态文件，扔到Nginx或CDN上就能跑；后端跑在Node.js进程里监听3001端口；MongoDB跑在27017端口。前端到后端走HTTP协议，开发环境下由Vite的proxy转发解决跨域问题。这种分层方式带来的最大好处是耦合低——任何一层的替换不会牵动其他层，比如某天要把MongoDB换成PostgreSQL，前端代码可以一行不动。
+部署层面，表示层、业务逻辑层和数据层相互独立。前端构建产物可部署至Nginx或CDN等静态资源服务；后端运行于Node.js进程并监听3001端口；MongoDB默认运行于27017端口。前端通过HTTP/HTTPS协议调用后端API，开发环境下由Vite代理转发解决跨域问题。该分层方式能够降低系统耦合度，提高各层独立替换和维护的灵活性。
 
 总体架构如图\ref{fig:architecture}所示。
 
@@ -20,19 +20,19 @@
     \label{fig:architecture}
 \end{figure}
 
-图\ref{fig:architecture}从上到下把系统切成了三层：表示层是跑在浏览器里的React单页应用，负责界面渲染、用户交互和状态管理；业务逻辑层基于Express.js，包含JWT认证中间件、RESTful路由分发以及具体的业务处理逻辑；数据访问层通过Mongoose ORM跟MongoDB打交道，承担数据持久化和聚合查询的职责。前端通过HTTP/HTTPS协议调用后端API，三层之间职责互不重叠、接口边界清晰。
+图\ref{fig:architecture}展示了系统三层架构：表示层为运行于浏览器中的React单页应用，负责界面渲染、用户交互和状态管理；业务逻辑层基于Express.js实现，包含JWT认证中间件、RESTful路由分发和具体业务处理逻辑；数据访问层通过Mongoose与MongoDB交互，承担数据持久化和聚合查询职责。各层之间通过明确接口进行通信，职责边界相对清晰。
 
 \subsubsection{功能模块设计}
 
-按照第3章梳理出的需求，系统一共划成了九个功能模块。这九个模块按职责可以归到三类里：
+依据第3章需求分析结果，系统共划分为九个功能模块。按照职责不同，可归纳为以下三类：
 
-第一类是以客户为中心的核心业务模块。客户管理模块负责客户信息录入、查询、分类和价值评估，系统会根据订单数据自动维护每个客户的总订单数和累计金额。订单管理模块覆盖从下单到交付的完整流程——这里有个细节，车辆参数信息以嵌套文档的形式直接放在订单记录里，没有单独建表。销售机会管理模块跟踪每一个潜在交易的推进状态，从初步接触一路推到成交或丢失，一共7个阶段。
+以客户为中心的核心业务模块包括客户管理、订单管理和销售机会管理。客户管理模块负责客户信息录入、查询、分类和价值评估，系统根据订单数据自动维护客户总订单数和累计金额。订单管理模块覆盖从下单到交付的完整流程，并将车辆参数信息以嵌套文档形式存储在订单记录中。销售机会管理模块用于跟踪潜在交易从初步接触到成交或丢失的七个阶段。
 
-第二类是给业务提供支撑的辅助模块。产品管理模块维护9大类汽配产品的基础信息；库存管理模块记录每一次出入库操作并和产品数据打通；合同管理模块跟踪合同从签订到执行完毕的全过程，含付款计划维护；任务管理模块支持把工作派给团队成员并追踪完成情况。
+业务支撑模块包括产品管理、库存管理、合同管理和任务管理。产品管理模块维护9大类汽配产品基础信息；库存管理模块记录出入库操作并与产品数据关联；合同管理模块跟踪合同从签订到执行完毕的全过程，并支持付款计划维护；任务管理模块支持工作分配、优先级设置和完成情况跟踪。
 
-第三类只有一个——数据分析模块，这也是本系统跟普通CRUD应用拉开差距的地方。它通过MongoDB聚合管道对订单、客户、销售机会等数据做多维度统计，结果用ECharts图表呈现。
+数据分析模块通过MongoDB聚合管道对订单、客户和销售机会等数据进行多维度统计，并使用ECharts图表呈现分析结果，是系统实现数据决策支持的重要组成部分。
 
-各模块之间的数据交互全部走统一的RESTful API，前端用侧边栏导航菜单组织入口。设计API的时候我刻意保持了一致的风格——所有列表接口都接受相同的page/limit分页参数，相同的search搜索参数，相同的多条件筛选。这种“模板化”的好处是前端列表页可以共用同一套请求逻辑，开发效率提了不少。
+各模块之间的数据交互统一通过RESTful API完成，前端使用侧边栏导航菜单组织功能入口。API设计保持一致的调用风格，列表接口统一支持page、limit分页参数，search搜索参数以及多条件筛选参数。统一接口规范有助于前端列表页面复用请求逻辑，并降低后续维护成本。
 
 整个系统的功能层级见图\ref{fig:func-structure}。
 
@@ -43,21 +43,21 @@
     \label{fig:func-structure}
 \end{figure}
 
-图\ref{fig:func-structure}把功能结构展开成了三级树：顶层是整个CRM客户关系管理系统，第二层是九个功能模块，第三层进一步拆到具体的功能点。比如客户管理这一支下面挂了信息维护、分类管理、价值评估、搜索筛选、导入导出五个功能；订单管理下面挂了订单创建、状态流转、金额计算、车辆信息、付款跟踪五个功能；数据分析下面挂了销售趋势、客户价值、价格分布、车型热度、趋势预测五个功能。每个模块在前端都对应一个独立的页面组件，在后端对应一个独立的路由文件，这样模块边界清楚，谁负责什么一目了然。
+图\ref{fig:func-structure}以三级树形式展示系统功能结构：顶层为CRM客户关系管理系统，中间层为九个功能模块，底层为各模块下的具体功能点。例如，客户管理包括信息维护、分类管理、价值查看、搜索筛选和导入导出；订单管理包括订单创建、状态流转、金额计算、车辆信息和付款跟踪；数据分析包括销售趋势、客户细分、价格分布、车型热度和趋势预测。每个模块在前端对应独立页面组件，在后端对应独立路由文件，从而形成清晰的模块边界。
 
 \subsection{系统详细设计}
 
 \subsubsection{核心交互流程设计}
 
-第3章的活动图是从业务流程的角度画的，本节换一个角度——从代码层面说说前端、后端、中间件、数据库之间到底是怎么互相调用的。
+第3章活动图主要从业务流程角度描述系统运行过程，本节进一步从系统交互角度说明前端、后端、中间件和数据库之间的调用关系。
 
-先说客户信息维护。用户在React页面填完表点提交，前端通过Axios发一个POST请求到后端。请求首先经过JWT认证中间件——它从Authorization请求头里把Bearer Token抠出来，用jsonwebtoken库验签和检查过期时间，验过了就把userId和role挂到req.user上供后续路由使用。然后到达业务逻辑层，这一层做两件事：检查必填字段（姓名、邮箱、电话不能为空）和检查邮箱唯一性（直接依赖MongoDB的唯一索引——重复插入会抛E11000错误，后端捕获后返回友好提示）。校验都过了就调Mongoose的create方法写入数据库，最后把新建的客户记录返回。整个过程里还藏着一个不太显眼但很重要的细节：操作日志中间件覆写了res.json方法，在响应真正发出去之前悄悄往auditlogs集合塞一条记录，包含操作人、操作类型、对象ID和IP地址等。因为是异步写入，不会影响接口响应速度。
+以客户信息维护为例，用户在React页面填写表单并提交后，前端通过Axios向后端发送POST请求。请求进入后端后经过JWT认证中间件，系统从Authorization请求头中读取Bearer Token，并调用jsonwebtoken库完成签名验证和有效期检查。认证通过后，用户ID和角色信息被挂载到req.user中，供后续路由使用。业务逻辑层随后检查姓名、邮箱和电话等必填字段，并依赖MongoDB唯一索引完成邮箱唯一性校验。校验通过后，系统调用Mongoose的create方法写入数据库并返回新建客户记录。操作日志中间件通过覆写res.json方法，在响应返回前异步写入auditlogs集合，记录操作人、操作类型、对象ID和IP地址等信息。
 
-再看订单创建。它比客户管理多了一个关键环节——级联更新。后端保存完订单文档之后不能就此结束，还要做一件事：通过聚合管道重新统计这个客户名下的订单数、累计金额和最近订单日期，再按预设的阈值规则（累计金额超过2万或订单数超过3笔算高价值）更新客户的价值分层。我把这段逻辑抽成了一个独立函数updateCustomerStats，订单的创建、修改、删除路由里都会调用它，这样不管订单怎么变，客户的统计数据始终保持一致。
+订单创建流程在客户管理基础上增加了客户统计同步环节。后端保存订单文档后，会更新关联客户的订单数、累计金额和最近订单日期等统计字段。客户价值分层则主要在数据分析模块中依据订单统计结果进行计算和展示，用于辅助业务人员识别重点客户。
 
-最后说数据分析。这个模块的交互模式跟前两个不一样——它不是普通的CRUD请求，而是前端发一个请求、后端要并发跑好几个聚合查询。我的做法是在控制器里用Promise.all把价格分布、制造商排名、燃料类型占比等6个聚合管道一起发出去，等全部完成后合并成一个大JSON返回。这样做的优势是：只需要一次网络往返；各个查询在MongoDB内部基本是并行执行的，比串行快不少。实测下来，8500条订单的全维度分析平均响应在286ms左右。
+数据分析模块与普通CRUD请求不同，其特点是一次前端请求对应多个后端聚合查询。系统在控制器中使用Promise.all并行执行价格分布、制造商排名、燃料类型占比等多个MongoDB聚合管道，并在所有查询完成后合并结果返回前端。该方式减少了网络往返次数，并利用数据库侧并行执行能力提升响应效率。在8500条订单测试数据下，全维度分析接口平均响应时间约为286ms。
 
-下面挑客户管理、订单管理和数据分析三个核心模块各画一张交互顺序图，其余模块的顺序图统一收在附录A里。
+以下选取客户管理、订单管理和数据分析三个核心模块绘制交互顺序图，其余模块顺序图见附录A。
 
 客户管理模块的顺序图见图\ref{fig:seq-customer}。图中展示了前端React组件、Axios HTTP客户端、后端路由层、认证中间件、业务逻辑层和MongoDB数据库之间的消息传递。以新增客户为例，请求依次经过Token验证、参数校验、邮箱唯一性检查，最终写入数据库并返回创建结果，操作日志中间件在响应返回前异步记录审计信息。
 
@@ -68,16 +68,16 @@
     \label{fig:seq-customer}
 \end{figure}
 
-订单管理模块的顺序图见图\ref{fig:seq-order}。和客户管理相比，这里最关键的差异是数据级联更新——订单保存成功后，系统自动触发关联客户的统计重算（通过聚合管道得出订单数和累计金额），并依据阈值规则更新客户的价值分层。整个异步流程封装在独立的工具函数里，由订单路由统一调用。
+订单管理模块的顺序图见图\ref{fig:seq-order}。与客户管理相比，订单管理的关键差异在于客户统计同步。订单保存成功后，系统更新关联客户的订单数量、累计金额和最近订单日期等字段，从而为客户列表展示和后续分析提供基础数据。
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.78\textwidth,height=0.82\textheight,keepaspectratio]{images/order_sequence}
+    \includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{images/order_sequence}
     \caption{订单管理模块顺序图}
     \label{fig:seq-order}
 \end{figure}
 
-数据分析模块的顺序图见图\ref{fig:seq-analytics}。这个模块的交互特点可以概括为“一次请求、多路并行”——前端发起一个分析请求后，后端控制器通过Promise.all同时启动多个聚合管道查询（价格分布、制造商排名、燃料类型占比等），所有查询并发执行完毕后将结果合并成一个JSON对象返回前端，前端再把各项数据分发给对应的ECharts图表渲染。
+数据分析模块的顺序图见图\ref{fig:seq-analytics}。该模块的交互特点可概括为“一次请求、多路并行”。前端发起分析请求后，后端控制器通过Promise.all同时启动价格分布、制造商排名和燃料类型占比等多个聚合管道查询，所有查询完成后将结果合并为JSON对象返回前端，前端再将各项数据分发给对应ECharts图表进行渲染。
 
 \begin{figure}
     \centering
@@ -88,13 +88,13 @@
 
 \subsubsection{设计类图}
 
-类图从面向对象的角度描述各层的结构。简单说一下分层逻辑：模型层用Mongoose的Schema定义每个集合的字段和校验规则，相当于经典MVC里的Model；路由层接收前端的HTTP请求，做参数校验后调模型层完成具体操作，承担了Controller加上简单Service的职责；中间件层负责认证、日志这类横切关注点。我没有再单独抽出一层Service——系统的业务逻辑大多比较直接，硬塞一层抽象只会让代码变长，并不能带来明显收益。
+类图从面向对象角度描述系统各层结构。模型层使用Mongoose Schema定义各集合字段和校验规则，对应MVC架构中的Model；路由层接收前端HTTP请求，完成参数校验后调用模型层执行具体操作，承担Controller及部分Service职责；中间件层负责认证、日志等横切关注点。考虑到系统业务逻辑相对直接，本文未额外拆分独立Service层，以避免增加不必要的结构复杂度。
 
-订单、产品、库存、合同等模块的代码组织和客户管理基本一致，差别只在于各自的Schema字段以及一些特定的业务逻辑（比如订单多了级联更新，库存多了前后库存量的记录）。系统层面还统一设计了错误处理中间件和审计日志中间件——前者捕获所有未处理的异常并返回格式统一的错误响应，后者前面已经介绍过。
+订单、产品、库存、合同等模块的代码组织方式与客户管理模块基本一致，主要差异体现在各自Schema字段和特定业务逻辑上。例如，订单模块包含客户统计级联更新逻辑，库存模块记录变动前后库存量。系统层面统一设计错误处理中间件和审计日志中间件，前者用于捕获未处理异常并返回统一错误响应，后者用于记录关键写操作。
 
-下面挑客户管理、订单管理和数据分析三个核心模块各画一张设计类图，其余模块的类图统一放在附录A里。
+以下选取客户管理、订单管理和数据分析三个核心模块绘制设计类图，其余模块类图见附录A。
 
-客户管理模块的类图见图\ref{fig:cls-customer}。该模块由三个核心类组成：Customer模型类定义客户的属性（姓名、公司、邮箱、行业、客户类型、价值等级、订单统计等）和方法（增删改查、搜索、价值评估）；CustomerRoute路由类负责接收HTTP请求并分发到对应的处理方法（列表查询、创建、更新、删除、批量操作、导入导出）；AuthMiddleware认证中间件类提供Token验证和角色检查能力。路由类对模型类是组合关系，对认证中间件则是依赖关系——通过它来完成权限校验。
+客户管理模块的类图见图\ref{fig:cls-customer}。该模块由三个核心类组成：Customer模型类定义客户属性（姓名、公司、邮箱、行业、客户类型、价值等级、订单统计等）和方法（增删改查、搜索、价值评估）；CustomerRoute路由类负责接收HTTP请求并分发到对应处理方法（列表查询、创建、更新、删除、批量操作、导入导出）；AuthMiddleware认证中间件类提供Token验证和角色检查能力。路由类与模型类之间为组合关系，与认证中间件之间为依赖关系，系统通过认证中间件完成权限校验。
 
 \begin{figure}
     \centering
@@ -103,7 +103,7 @@
     \label{fig:cls-customer}
 \end{figure}
 
-订单管理模块的类图见图\ref{fig:cls-order}。该模块以Order类为中心：通过组合关系包含VehicleInfo嵌套文档类（存储制造商、车型、年份、燃料类型等车辆参数）；通过关联关系连接Customer类（多对一，一个订单对应一个客户）和Product类（多对多，借助products数组实现）。Order类的calcTotal方法负责根据产品明细自动算订单总金额；Customer类的updateStats方法在订单变动时被触发，用来同步更新客户的统计字段。
+订单管理模块的类图见图\ref{fig:cls-order}。该模块以Order类为中心。Order类通过组合关系包含VehicleInfo嵌套文档类，用于存储制造商、车型、年份和燃料类型等车辆参数；通过关联关系连接Customer类和Product类，其中一个订单对应一个客户，订单与产品通过products数组形成多对多关系。Order类的calcTotal方法负责根据产品明细自动计算订单总金额；Customer类保存订单数量、累计金额等统计字段，为订单创建后的客户统计同步和数据分析提供支撑。
 
 \begin{figure}
     \centering
@@ -112,7 +112,7 @@
     \label{fig:cls-order}
 \end{figure}
 
-数据分析模块的类图见图\ref{fig:cls-analytics}。该模块以AnalyticsRoute路由类为核心，对外提供销售概览、客户分析、产品分析、车辆分析、漏斗分析五个分析接口。路由类通过虚线依赖关系连接Order、Customer和Opportunity三个数据模型类，表示分析接口是通过聚合管道（aggregate方法）对这些集合的数据做统计计算，并不直接修改数据记录本身。
+数据分析模块的类图见图\ref{fig:cls-analytics}。该模块以AnalyticsRoute路由类为核心，对外提供销售概览、客户分析、产品分析、车辆分析和漏斗分析等接口。路由类通过依赖关系连接Order、Customer和Opportunity三个数据模型类，表示分析接口主要通过聚合管道（aggregate方法）对集合数据进行统计计算，不直接修改业务数据记录。
 
 \begin{figure}
     \centering
@@ -134,15 +134,15 @@
     \label{fig:er-diagram}
 \end{figure}
 
-观察图\ref{fig:er-diagram}可以看出，整张图以客户（Customer）为辐射中心，向外发散出多组一对多关系：一个客户可以拥有多个订单、多个合同、多个销售机会以及多条跟进记录。订单（Order）和产品（Product）之间通过订单项构成多对多，产品和库存变动（Inventory）则是一对多。用户（User）实体侧通过部门和角色组织起组织结构，并与任务（Task）、审批（Approval）建立关联。审计日志（AuditLog）则横向覆盖所有实体的操作历史。各实体的核心属性以及关系基数都在图中做了标注，为后面具体的集合文档结构设计提供了对照。
+由图\ref{fig:er-diagram}可知，系统实体关系以客户（Customer）为中心向外扩展。一个客户可关联多个订单、合同、销售机会和跟进记录；订单（Order）与产品（Product）之间通过订单项形成多对多关系；产品与库存变动（Inventory）之间为一对多关系。用户（User）通过部门和角色形成组织结构，并与任务（Task）、审批（Approval）建立关联。审计日志（AuditLog）覆盖各业务实体的关键操作历史。图中标注的核心属性和关系基数为后续集合文档结构设计提供了依据。
 
 \subsubsection{主要数据库集合设计}
 
-MongoDB按集合（Collection）组织数据，每个集合下的文档（Document）字段结构非常灵活。下面对各集合的设计要点做说明。
+MongoDB按照集合（Collection）组织数据，每个集合由多个文档（Document）构成。以下对主要集合的设计要点进行说明。
 
 \textbf{（1）用户集合（users）}
 
-用来存系统用户信息，配合JWT认证和RBAC权限。字段如表\ref{tab:users}所示。
+该集合用于存储系统用户信息，并与JWT认证和RBAC权限控制配合使用。字段如表\ref{tab:users}所示。
 
 \begin{table}[H]
     \centering
@@ -166,7 +166,7 @@ MongoDB按集合（Collection）组织数据，每个集合下的文档（Docume
 
 \textbf{（2）客户集合（customers）}
 
-存储客户基本信息和系统自动维护的统计数据，是整个系统的核心业务实体。字段如表\ref{tab:customers}所示。
+该集合用于存储客户基本信息及系统自动维护的统计数据，是系统核心业务实体之一。字段如表\ref{tab:customers}所示。
 
 \begin{table}[H]
     \centering
@@ -176,26 +176,22 @@ MongoDB按集合（Collection）组织数据，每个集合下的文档（Docume
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         name & String & 是 & 客户姓名 \\
         company & String & 是 & 公司名称 \\
         email & String & 是 & 邮箱，唯一索引 \\
         phone & String & 是 & 电话号码 \\
-        industry & String & 否 & \makecell[l]{行业，枚举: 汽车制造/新能源汽车/\\汽车零部件/维修/销售/改装} \\
-        address & Object & 否 & 嵌套对象: 省/市/区/详细地址 \\
-        customerType & String & 否 & \makecell[l]{枚举: 潜在/新/活跃/休眠/流失，\\默认: 潜在客户，索引} \\
+        customerType & String & 否 & 客户生命周期类型 \\
         customerValue & String & 否 & 枚举: 高/中/低价值，索引 \\
         totalOrders & Number & 否 & 总订单数，系统自动统计 \\
         totalAmount & Number & 否 & 总购买额，系统自动统计 \\
         lastOrderDate & Date & 否 & 最近订单日期，系统自动更新 \\
-        tags & Array & 否 & 客户标签数组 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \textbf{（3）订单集合（orders）}
 
-订单是系统数据分析的主要数据源。订单总金额$T$由系统根据产品明细自动算出，公式如式\eqref{eq:order-total}：
+订单集合是系统数据分析的主要数据来源。订单总金额$T$由系统根据产品明细自动计算，公式如式\eqref{eq:order-total}：
 
 \begin{equation}
 T = \sum_{k=1}^{n} q_k \cdot p_k
@@ -212,22 +208,19 @@ T = \sum_{k=1}^{n} q_k \cdot p_k
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         orderNumber & String & 是 & 订单编号，唯一索引 \\
         customerId & ObjectId & 是 & 关联客户，索引 \\
-        customerName & String & 否 & 冗余字段，提升查询性能 \\
-        products & Array & 是 & \makecell[l]{产品数组，嵌套: productId/\\productName/quantity/unitPrice/subtotal} \\
+        products & Array & 是 & 产品明细数组 \\
         totalAmount & Number & 是 & 总金额，自动计算，索引 \\
-        status & String & 否 & \makecell[l]{枚举: 待确认/生产中/已发货/\\已完成/已取消，索引} \\
+        status & String & 否 & 订单状态，索引 \\
         paymentStatus & String & 否 & 枚举: 未付款/部分付款/已付款 \\
         vehicleInfo & Object & 否 & 车辆信息嵌套文档，见表\ref{tab:vehicleinfo} \\
         orderDate & Date & 否 & 订单日期，索引 \\
-        deliveryDate & Date & 否 & 交付日期 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是汽车行业数据分析最关键的字段。结构如表\ref{tab:vehicleinfo}所示。
+vehicleInfo字段为嵌套文档，包含二十余项车辆参数，是汽车行业数据分析的重要字段。结构如表\ref{tab:vehicleinfo}所示。
 
 \begin{table}[H]
     \centering
@@ -239,24 +232,20 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \midrule
         manufacturer & String & 制造商 \\
         model & String & 车型 \\
-        modelType & String & 车型类型（Sedan/Hatchback/Jeep等） \\
         year & Number & 年份 \\
         miles & String & 里程描述（原始字符串） \\
-        milesNumber & Number & 里程数值（用于排序和筛选） \\
         color & String & 颜色 \\
         fuelType & String & 燃料类型 \\
         gearBox & String & 变速箱类型 \\
-        cylinders & Number & 气缸数 \\
         priceRange & String & 价格范围分类（计算字段） \\
         condition & String & 车况（计算字段） \\
-        isNewVehicle & Boolean & 是否新车（计算字段） \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \textbf{（4）产品集合（products）}
 
-存放产品信息，按9大汽配类目组织。字段如表\ref{tab:products}所示。
+该集合用于存储产品信息，并按照9大汽配类目组织。字段如表\ref{tab:products}所示。
 
 \begin{table}[H]
     \centering
@@ -266,17 +255,13 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         name & String & 是 & 产品名称 \\
         code & String & 是 & 产品代码，唯一索引 \\
-        category & String & 否 & \makecell[l]{分类，枚举: 发动机/传动/制动/\\悬挂/电气/滤清/车身/冷却/排气，索引} \\
-        unit & String & 否 & 单位，默认: 件 \\
+        category & String & 否 & 9类汽配分类，索引 \\
         price & Number & 是 & 销售价格 \\
         cost & Number & 否 & 成本价格 \\
         stock & Number & 否 & 库存数量，默认: 0 \\
-        specifications & Map & 否 & 规格参数（键值对） \\
         status & String & 否 & 枚举: 在售/停产/开发中，索引 \\
-        salesCount & Number & 否 & 累计销售次数 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -293,16 +278,12 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         productId & ObjectId & 是 & 关联产品，复合索引 \\
-        productName & String & 否 & 冗余字段 \\
         type & String & 是 & 枚举: 入库/出库/调整/盘点 \\
         quantity & Number & 是 & 变动数量 \\
         beforeStock & Number & 是 & 操作前库存 \\
         afterStock & Number & 是 & 操作后库存 \\
-        reason & String & 否 & \makecell[l]{枚举: 采购入库/销售出库/\\退货入库/损耗/盘点差异/其他} \\
         operator & ObjectId & 是 & 操作员ID，关联用户 \\
-        relatedOrderId & ObjectId & 否 & 关联订单ID \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -319,16 +300,13 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         contractNumber & String & 是 & 合同编号，唯一索引 \\
         customerId & ObjectId & 是 & 关联客户，索引 \\
-        customerName & String & 否 & 冗余字段 \\
         title & String & 是 & 合同标题 \\
-        type & String & 否 & 枚举: 销售/服务/框架/其他 \\
         amount & Number & 是 & 合同金额 \\
         startDate & Date & 是 & 开始日期 \\
         endDate & Date & 是 & 结束日期，索引 \\
-        status & String & 否 & \makecell[l]{枚举: 草稿/待审核/已签署/\\执行中/已完成/已终止，索引} \\
+        status & String & 否 & 合同状态，索引 \\
         paymentSchedule & Array & 否 & 付款计划数组（金额/日期/状态） \\
         \bottomrule
     \end{tabular}
@@ -346,17 +324,13 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         opportunityNumber & String & 是 & 机会编号，唯一索引 \\
         customerId & ObjectId & 是 & 关联客户，索引 \\
-        customerName & String & 否 & 冗余字段 \\
         title & String & 是 & 机会标题 \\
         expectedAmount & Number & 是 & 预期成交金额 \\
         probability & Number & 否 & 成功概率（0-100），默认: 50 \\
-        stage & String & 否 & \makecell[l]{枚举: 初步接触/需求分析/方案报价/\\商务谈判/合同签署/已成交/已丢失，索引} \\
-        source & String & 否 & \makecell[l]{枚举: 电话咨询/网络推广/\\客户推荐/展会/合作伙伴/其他} \\
+        stage & String & 否 & 销售阶段，索引 \\
         assignedTo & ObjectId & 否 & 负责人，关联用户 \\
-        expectedCloseDate & Date & 否 & 预期成交日期 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -373,23 +347,20 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
         title & String & 是 & 任务标题 \\
-        description & String & 否 & 任务描述 \\
-        type & String & 否 & \makecell[l]{枚举: 客户跟进/合同处理/\\订单处理/产品开发/会议/其他} \\
+        type & String & 否 & 任务类型 \\
         priority & String & 否 & 枚举: 低/中/高/紧急 \\
         status & String & 否 & 枚举: 待处理/进行中/已完成/已取消，索引 \\
         dueDate & Date & 否 & 截止日期，索引 \\
         assignedTo & ObjectId & 否 & 执行人ID，关联用户，索引 \\
         relatedTo & Object & 否 & 关联对象（type/id/name） \\
-        completedAt & Date & 否 & 完成时间，自动设置 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \textbf{（9）审计日志集合（auditlogs）}
 
-存放操作日志，由中间件自动写入，支持多维度查询。字段如表\ref{tab:auditlogs}所示。
+该集合用于存储操作日志，由中间件自动写入，并支持多维度查询。字段如表\ref{tab:auditlogs}所示。
 
 \begin{table}[H]
     \centering
@@ -399,22 +370,18 @@ vehicleInfo字段是一个嵌套文档，里面塞了20多项车辆参数，是�
         \toprule
         \textbf{字段名} & \textbf{类型} & \textbf{必填} & \textbf{说明} \\
         \midrule
-        \_id & ObjectId & 自动 & MongoDB自动生成主键 \\
-        action & String & 是 & \makecell[l]{操作类型，枚举: CREATE/UPDATE/\\DELETE/VIEW/EXPORT/LOGIN等} \\
-        module & String & 是 & \makecell[l]{模块，枚举: CUSTOMER/ORDER/\\PRODUCT等，复合索引} \\
+        action & String & 是 & 操作类型 \\
+        module & String & 是 & 所属模块，复合索引 \\
         entityType & String & 是 & 实体类型 \\
         entityId & String & 否 & 实体ID，复合索引 \\
         description & String & 是 & 操作描述 \\
-        changes & Map & 否 & 变更内容（键值对） \\
         userId & ObjectId & 是 & 操作用户，复合索引 \\
-        username & String & 否 & 用户名 \\
-        ipAddress & String & 否 & IP地址 \\
         status & String & 否 & 枚举: SUCCESS/FAILURE \\
         createdAt & Date & 否 & 创建时间，索引 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-除了上面这九个核心集合之外，系统还设计了联系人（contacts）、跟进记录（followups）、员工（employees）、部门（departments）、角色（roles）、发票（invoices）、收款（payments）等辅助集合，详细字段定义放在附录B里。
+除上述九个核心集合外，系统还设计了联系人（contacts）、跟进记录（followups）、员工（employees）、部门（departments）、角色（roles）、发票（invoices）、收款（payments）等辅助集合，详细字段定义见附录B。
 
-字段设计上充分用上了MongoDB嵌套文档和数组的优势——把关系紧密的数据揉到同一个文档里，可以省掉很多跨集合查询。同时通过有针对性的索引设计，保证了高频查询的执行效率。
+字段设计充分利用MongoDB嵌套文档和数组结构优势，将关系紧密的数据组织在同一文档中，以减少跨集合查询次数。同时，系统通过有针对性的索引设计提升高频查询执行效率。

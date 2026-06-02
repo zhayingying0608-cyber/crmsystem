@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Row, Col, DatePicker, Space, Spin } from 'antd';
+import { Row, Col, DatePicker, Space } from 'antd';
 import {
   UserOutlined,
   RiseOutlined,
@@ -11,16 +11,18 @@ import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import dayjs from 'dayjs';
 import PageHeader from '../../components/PageHeader/PageHeader';
+import InsightStatCard from '../../components/Surface/InsightStatCard';
+import InsightPanel from '../../components/Surface/InsightPanel';
 
 const { RangePicker } = DatePicker;
 
 const CHART_COLORS = ['#5b8ff9', '#5ad8a6', '#f6bd16', '#ff6b6b', '#7262fd', '#6dc8ec', '#ff9845', '#f08bb4'];
 
 const kpiConfigs = [
-  { key: 'total', title: '客户总数', icon: <UserOutlined />, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { key: 'active', title: '活跃客户', icon: <RiseOutlined />, gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' },
-  { key: 'potential', title: '潜在客户', icon: <TeamOutlined />, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-  { key: 'lost', title: '流失客户', icon: <FallOutlined />, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
+  { key: 'total', title: '客户总数', icon: <UserOutlined />, accent: 'violet' as const, suffix: '位' },
+  { key: 'active', title: '活跃客户', icon: <RiseOutlined />, accent: 'emerald' as const, suffix: '位' },
+  { key: 'potential', title: '潜在客户', icon: <TeamOutlined />, accent: 'cyan' as const, suffix: '位' },
+  { key: 'lost', title: '流失客户', icon: <FallOutlined />, accent: 'rose' as const, suffix: '位' },
 ];
 
 const CustomerAnalytics: React.FC = () => {
@@ -160,20 +162,13 @@ const CustomerAnalytics: React.FC = () => {
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         {kpiConfigs.map((cfg) => (
           <Col xs={24} sm={12} lg={6} key={cfg.key}>
-            <Card bordered={false} style={{ background: cfg.gradient, borderRadius: 12 }} styles={{ body: { padding: '20px 24px' } }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <div>
-                  <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, marginBottom: 8 }}>{cfg.title}</div>
-                  <div style={{ color: '#fff', fontSize: 28, fontWeight: 700 }}>
-                    {(kpiValues[cfg.key] || 0).toLocaleString()}
-                    <span style={{ fontSize: 14, fontWeight: 400, marginLeft: 4 }}>位</span>
-                  </div>
-                </div>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, color: '#fff' }}>
-                  {cfg.icon}
-                </div>
-              </div>
-            </Card>
+            <InsightStatCard
+              accent={cfg.accent}
+              label={cfg.title}
+              value={(kpiValues[cfg.key] || 0).toLocaleString()}
+              suffix={cfg.suffix}
+              icon={cfg.icon}
+            />
           </Col>
         ))}
       </Row>
@@ -181,23 +176,23 @@ const CustomerAnalytics: React.FC = () => {
       {/* 客户类型 + 客户价值 */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col xs={24} lg={12}>
-          <Card title="客户类型分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="客户类型分布" loading={loading}>
             <ReactECharts option={typeOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
         <Col xs={24} lg={12}>
-          <Card title="客户价值分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="客户价值分布" loading={loading}>
             <ReactECharts option={valueOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
 
       {/* 行业分布 */}
       <Row gutter={[16, 16]}>
         <Col span={24}>
-          <Card title="行业分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="行业分布" loading={loading}>
             <ReactECharts option={industryOption} style={{ height: 360 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
     </div>

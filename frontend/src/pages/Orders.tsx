@@ -14,7 +14,9 @@ import {
   Popconfirm,
   Drawer,
   Descriptions,
-  Upload
+  Upload,
+  Tooltip,
+  InputNumber
 } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined, EyeOutlined, DownloadOutlined, UploadOutlined, ShoppingCartOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
@@ -24,6 +26,21 @@ import PageHeader from '../components/PageHeader/PageHeader';
 const { Option } = Select;
 const { RangePicker } = DatePicker;
 
+const nowrapTitle = (label: string) => (
+  <span style={{ whiteSpace: 'nowrap' }}>{label}</span>
+);
+
+interface ProductOption {
+  _id: string;
+  name: string;
+  price: number;
+}
+
+interface OrderProductFormItem {
+  productId: string;
+  quantity: number;
+}
+
 const Orders: React.FC = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -32,7 +49,7 @@ const Orders: React.FC = () => {
   const [editingOrder, setEditingOrder] = useState<any>(null);
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
   const [customers, setCustomers] = useState([]);
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<ProductOption[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [form] = Form.useForm();
   const [pagination, setPagination] = useState({ current: 1, pageSize: 10, total: 0 });
@@ -129,7 +146,7 @@ const Orders: React.FC = () => {
       deliveryDate: record.deliveryDate ? dayjs(record.deliveryDate) : null,
       products: record.products.map((p: any) => ({
         productId: p.productId?._id || p.productId,
-        quantity: p.quantity
+        quantity: Number(p.quantity || 0)
       }))
     });
     setModalVisible(true);
@@ -191,8 +208,23 @@ const Orders: React.FC = () => {
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
+      const normalizedProducts = ((values.products || []) as OrderProductFormItem[]).map((item) => {
+        const product = products.find((entry) => entry._id === item.productId);
+        const quantity = Number(item.quantity || 0);
+        const unitPrice = Number(product?.price || 0);
+
+        return {
+          productId: item.productId,
+          productName: product?.name || '',
+          quantity,
+          unitPrice,
+          subtotal: quantity * unitPrice,
+        };
+      });
+
       const submitData = {
         ...values,
+        products: normalizedProducts,
         deliveryDate: values.deliveryDate ? values.deliveryDate.toISOString() : null
       };
       if (editingOrder) {
@@ -278,105 +310,131 @@ const Orders: React.FC = () => {
 
   const columns = [
     {
-      title: '订单号',
+      title: nowrapTitle('订单号'),
       dataIndex: 'orderNumber',
-      key: 'orderNumber'
+      key: 'orderNumber',
+      width: 160,
+      ellipsis: true
     },
     {
-      title: '客户',
+      title: nowrapTitle('客户'),
       key: 'customer',
+      width: 260,
       render: (_: any, record: any) => {
         const customer = record.customerId;
-        return customer ? `${customer.name} (${customer.company})` : record.customerName;
+        const customerName = customer?.name || record.customerName || '-';
+        const companyName = customer?.company || '';
+
+        return (
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}
+            >
+              {customerName}
+            </div>
+            {companyName && (
+              <Tooltip title={companyName}>
+                <div
+                  style={{
+                    marginTop: 4,
+                    fontSize: 12,
+                    color: '#71717a',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                  }}
+                >
+                  {companyName}
+                </div>
+              </Tooltip>
+            )}
+          </div>
+        );
       }
     },
     {
-      title: '车辆信息',
-      key: 'vehicle',
-      width: 200,
+      title: nowrapTitle('产品明细'),
+      key: 'products',
+      width: 260,
       render: (_: any, record: any) => {
-        const vehicle = record.vehicleInfo;
-        if (!vehicle) return '-';
+        const items = record.products || [];
+        if (items.length === 0) return '-';
+
+        const firstProduct = items[0];
+        const remainCount = items.length - 1;
+
         return (
-          <div>
-            <div style={{ fontWeight: 500 }}>
-              {vehicle.manufacturer} {vehicle.model}
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                fontWeight: 500,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}
+            >
+              {firstProduct.productName || '未命名产品'}
             </div>
-            <div style={{ fontSize: 12, color: '#666' }}>
-              {vehicle.year} • {vehicle.color}
-            </div>
-            <div style={{ marginTop: 4 }}>
-              {vehicle.isNewVehicle && (
-                <Tag color="green" style={{ marginRight: 4 }}>新车</Tag>
-              )}
-              {vehicle.isHighMileage && (
-                <Tag color="orange" style={{ marginRight: 4 }}>高里程</Tag>
-              )}
-              {vehicle.condition && (
-                <Tag color={
-                  vehicle.condition === 'Excellent' ? 'green' :
-                    vehicle.condition === 'Good' ? 'blue' :
-                      vehicle.condition === 'Fair' ? 'orange' : 'red'
-                }>
-                  {vehicle.condition === 'Excellent' ? '优秀' :
-                    vehicle.condition === 'Good' ? '良好' :
-                      vehicle.condition === 'Fair' ? '一般' : '较差'}
-                </Tag>
-              )}
+            <div style={{ marginTop: 4, fontSize: 12, color: '#666' }}>
+              {firstProduct.quantity || 0} 件
+              {remainCount > 0 && ` · 其余 ${remainCount} 项`}
             </div>
           </div>
         );
       }
     },
     {
-      title: '里程数',
-      key: 'miles',
+      title: nowrapTitle('付款状态'),
+      dataIndex: 'paymentStatus',
+      key: 'paymentStatus',
       width: 120,
-      sorter: true,
-      render: (_: any, record: any) => {
-        const miles = record.vehicleInfo?.milesNumber;
-        if (miles === undefined || miles === null) return '-';
-        return `${miles.toLocaleString()} miles`;
-      }
-    },
-    {
-      title: '价格范围',
-      key: 'priceRange',
-      width: 100,
-      filters: [
-        { text: '低', value: '低' },
-        { text: '中', value: '中' },
-        { text: '高', value: '高' },
-        { text: '豪华', value: '豪华' }
-      ],
-      render: (_: any, record: any) => {
-        const priceRange = record.vehicleInfo?.priceRange;
-        if (!priceRange) return '-';
+      render: (status: string) => {
         const colors: any = {
-          '低': 'default',
-          '中': 'blue',
-          '高': 'orange',
-          '豪华': 'gold'
+          '未付款': 'default',
+          '部分付款': 'orange',
+          '已付款': 'green'
         };
-        return <Tag color={colors[priceRange]}>{priceRange}</Tag>;
+        return <Tag color={colors[status] || 'default'}>{status || '未付款'}</Tag>;
       }
     },
     {
-      title: '产品数量',
+      title: nowrapTitle('付款方式'),
+      dataIndex: 'paymentMethod',
+      key: 'paymentMethod',
+      width: 120,
+      render: (method: string) => method || '-'
+    },
+    {
+      title: nowrapTitle('产品数量'),
       key: 'productCount',
+      width: 110,
       render: (_: any, record: any) => record.products?.length || 0
     },
     {
-      title: '订单金额',
+      title: nowrapTitle('订单金额'),
       dataIndex: 'totalAmount',
       key: 'totalAmount',
+      width: 150,
       sorter: true,
       render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
-      title: '状态',
+      title: nowrapTitle('订单日期'),
+      dataIndex: 'orderDate',
+      key: 'orderDate',
+      width: 130,
+      render: (date: string) => dayjs(date).format('YYYY-MM-DD')
+    },
+    {
+      title: nowrapTitle('状态'),
       dataIndex: 'status',
       key: 'status',
+      width: 110,
       render: (status: string) => {
         const colors: any = {
           '待确认': 'orange',
@@ -389,14 +447,10 @@ const Orders: React.FC = () => {
       }
     },
     {
-      title: '订单日期',
-      dataIndex: 'orderDate',
-      key: 'orderDate',
-      render: (date: string) => dayjs(date).format('YYYY-MM-DD')
-    },
-    {
-      title: '操作',
+      title: nowrapTitle('操作'),
       key: 'action',
+      width: 220,
+      fixed: 'right' as const,
       render: (_: any, record: any) => (
         <Space>
           <Button
@@ -602,6 +656,7 @@ const Orders: React.FC = () => {
         rowKey="_id"
         loading={loading}
         rowSelection={rowSelection}
+        tableLayout="fixed"
         pagination={{
           ...pagination,
           showSizeChanger: true,
@@ -625,6 +680,7 @@ const Orders: React.FC = () => {
             }
           }
         }}
+        scroll={{ x: 1500 }}
       />
 
       <Modal
@@ -649,14 +705,18 @@ const Orders: React.FC = () => {
               {(fields, { add, remove }) => (
                 <>
                   {fields.map((field) => (
-                    <Space key={field.key} style={{ display: 'flex', marginBottom: 8 }} align="baseline">
+                    <div
+                      key={field.key}
+                      style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'flex-start' }}
+                    >
                       <Form.Item
                         {...field}
                         name={[field.name, 'productId']}
                         rules={[{ required: true, message: '请选择产品' }]}
+                        style={{ marginBottom: 0 }}
                       >
                         <Select placeholder="选择产品" style={{ width: 200 }}>
-                          {products.map((product: any) => (
+                          {products.map((product) => (
                             <Option key={product._id} value={product._id}>
                               {product.name} (${product.price})
                             </Option>
@@ -666,12 +726,17 @@ const Orders: React.FC = () => {
                       <Form.Item
                         {...field}
                         name={[field.name, 'quantity']}
-                        rules={[{ required: true, message: '请输入数量' }]}
+                        rules={[{ required: true, type: 'number', min: 1, message: '请输入正确数量' }]}
+                        style={{ marginBottom: 0 }}
                       >
-                        <Input type="number" placeholder="数量" style={{ width: 100 }} min={1} />
+                        <InputNumber
+                          placeholder="数量"
+                          style={{ width: 100 }}
+                          min={1}
+                        />
                       </Form.Item>
                       <Button onClick={() => remove(field.name)}>删除</Button>
-                    </Space>
+                    </div>
                   ))}
                   <Button type="dashed" onClick={() => add()} block>
                     添加产品
@@ -890,4 +955,3 @@ const Orders: React.FC = () => {
 };
 
 export default Orders;
-

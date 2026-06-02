@@ -18,6 +18,7 @@ import { UserAddOutlined, ReloadOutlined, GlobalOutlined } from '@ant-design/ico
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -187,29 +188,33 @@ const PublicCustomers: React.FC = () => {
             </Row>
 
             <Card>
-                <Space style={{ marginBottom: 16 }}>
-                    <Search
-                        placeholder="搜索客户姓名、公司或邮箱"
-                        allowClear
-                        style={{ width: 300 }}
-                        onSearch={value => {
-                            setSearchText(value);
-                            setPagination(prev => ({ ...prev, current: 1 }));
-                        }}
-                    />
-                    <Select
-                        placeholder="客户价值"
-                        allowClear
-                        style={{ width: 120 }}
-                        onChange={value => {
-                            setFilters(prev => ({ ...prev, customerValue: value || '' }));
-                            setPagination(prev => ({ ...prev, current: 1 }));
-                        }}
-                    >
-                        <Option value="高价值">高价值</Option>
-                        <Option value="中价值">中价值</Option>
-                        <Option value="低价值">低价值</Option>
-                    </Select>
+                <Space style={{ marginBottom: 16 }} wrap>
+                    <LabeledFilterItem label="关键词：" minWidth={360}>
+                        <Search
+                            placeholder="搜索客户姓名、公司或邮箱"
+                            allowClear
+                            style={{ width: 300 }}
+                            onSearch={value => {
+                                setSearchText(value);
+                                setPagination(prev => ({ ...prev, current: 1 }));
+                            }}
+                        />
+                    </LabeledFilterItem>
+                    <LabeledFilterItem label="客户价值：" minWidth={220}>
+                        <Select
+                            placeholder="客户价值"
+                            allowClear
+                            style={{ width: 120 }}
+                            onChange={value => {
+                                setFilters(prev => ({ ...prev, customerValue: value || '' }));
+                                setPagination(prev => ({ ...prev, current: 1 }));
+                            }}
+                        >
+                            <Option value="高价值">高价值</Option>
+                            <Option value="中价值">中价值</Option>
+                            <Option value="低价值">低价值</Option>
+                        </Select>
+                    </LabeledFilterItem>
                     <Button
                         type="primary"
                         icon={<UserAddOutlined />}

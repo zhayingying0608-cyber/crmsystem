@@ -12,6 +12,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { shadcnPalette, accents } from '../theme/shadcnTheme';
+import { demoAccounts, getDefaultRouteForRole } from '../access/roleAccess';
 
 const features: { icon: React.ReactNode; title: string; desc: string }[] = [
   {
@@ -32,13 +33,15 @@ const features: { icon: React.ReactNode; title: string; desc: string }[] = [
 ];
 
 const Login: React.FC = () => {
+  const [form] = Form.useForm();
   const navigate = useNavigate();
   const { login } = useAuth();
 
   const onFinish = async (values: { email: string; password: string }) => {
     try {
       await login(values.email, values.password);
-      navigate('/');
+      const selectedAccount = demoAccounts.find((account) => account.email === values.email);
+      navigate(getDefaultRouteForRole(selectedAccount?.role));
     } catch {
       // 错误已在 AuthContext 处理
     }
@@ -304,6 +307,7 @@ const Login: React.FC = () => {
           </div>
 
           <Form
+            form={form}
             name="login"
             onFinish={onFinish}
             autoComplete="off"
@@ -386,8 +390,32 @@ const Login: React.FC = () => {
             </div>
             <div>
               <div style={{ fontWeight: 600, color: accents.violet.deep }}>测试账号</div>
-              <div style={{ color: '#6b21a8', fontFamily: 'monospace', fontSize: 12 }}>
-                admin@test.com / password123
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
+                {demoAccounts.map((account) => (
+                  <button
+                    key={account.email}
+                    type="button"
+                    onClick={() => {
+                      form.setFieldsValue({
+                        email: account.email,
+                        password: account.password,
+                      });
+                    }}
+                    style={{
+                      border: 'none',
+                      background: '#ffffff',
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                  >
+                    <div style={{ fontWeight: 600, color: accents.violet.deep }}>{account.roleLabel}</div>
+                    <div style={{ color: '#6b21a8', fontFamily: 'monospace', fontSize: 12 }}>
+                      {account.email} / {account.password}
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>

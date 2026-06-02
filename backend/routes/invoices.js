@@ -4,6 +4,7 @@ const Invoice = require('../models/Invoice');
 const Order = require('../models/Order');
 const Contract = require('../models/Contract');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 
 // 生成发票编号
 const generateInvoiceNumber = async () => {
@@ -16,7 +17,7 @@ const generateInvoiceNumber = async () => {
 };
 
 // 获取所有发票（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', status = '', type = '' } = req.query;
         const skip = (page - 1) * limit;
@@ -57,7 +58,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 获取发票统计（必须在 /:id 之前）
-router.get('/stats/overview', auth, async (req, res) => {
+router.get('/stats/overview', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const total = await Invoice.countDocuments();
         const totalAmount = await Invoice.aggregate([
@@ -83,7 +84,7 @@ router.get('/stats/overview', auth, async (req, res) => {
 });
 
 // 批量删除发票
-router.delete('/batch/delete', auth, async (req, res) => {
+router.delete('/batch/delete', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const { ids } = req.body;
         if (!ids || !Array.isArray(ids) || ids.length === 0) {
@@ -98,7 +99,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个发票详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const invoice = await Invoice.findById(req.params.id)
             .populate('customerId', 'name company email phone')
@@ -115,13 +116,13 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // 创建发票
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const invoiceNumber = await generateInvoiceNumber();
         const invoice = new Invoice({
             ...req.body,
             invoiceNumber,
-            createdBy: req.user.id
+            createdBy: req.user.userId
         });
         await invoice.save();
         res.status(201).json({ message: '发票创建成功', invoice });
@@ -131,7 +132,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // 更新发票
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const invoice = await Invoice.findByIdAndUpdate(
             req.params.id,
@@ -148,7 +149,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 删除发票
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, requireRoles('admin', 'manager', 'analyst'), async (req, res) => {
     try {
         const invoice = await Invoice.findByIdAndDelete(req.params.id);
         if (!invoice) {

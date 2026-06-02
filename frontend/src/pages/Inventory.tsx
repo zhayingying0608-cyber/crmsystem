@@ -24,6 +24,7 @@ import { PlusOutlined, SearchOutlined, EyeOutlined, WarningOutlined, DownloadOut
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 import ReactECharts from 'echarts-for-react';
 
 const { Option } = Select;
@@ -404,64 +405,72 @@ const Inventory: React.FC = () => {
         </Row>
       </Card>
 
-      <Space style={{ marginBottom: 16 }}>
-        <Input
-          placeholder="搜索产品名称或编码"
-          prefix={<SearchOutlined />}
-          style={{ width: 250 }}
-          value={filters.search}
-          onChange={(e) => {
-            setFilters(prev => ({ ...prev, search: e.target.value }));
-            setPagination(prev => ({ ...prev, current: 1 }));
-          }}
-          allowClear
-        />
-        <Select
-          placeholder="选择产品"
-          style={{ width: 200 }}
-          allowClear
-          value={filters.productId}
-          onChange={(value) => {
-            setFilters(prev => ({ ...prev, productId: value || '' }));
-            setPagination(prev => ({ ...prev, current: 1 }));
-          }}
-        >
-          {products.map((product: any) => (
-            <Option key={product._id} value={product._id}>
-              {product.name} ({product.code})
-            </Option>
-          ))}
-        </Select>
-        <Select
-          placeholder="操作类型"
-          style={{ width: 150 }}
-          allowClear
-          value={filters.type}
-          onChange={(value) => {
-            setFilters(prev => ({ ...prev, type: value || '' }));
-            setPagination(prev => ({ ...prev, current: 1 }));
-          }}
-        >
-          <Option value="入库">入库</Option>
-          <Option value="出库">出库</Option>
-          <Option value="调整">调整</Option>
-          <Option value="盘点">盘点</Option>
-        </Select>
-        <RangePicker
-          onChange={(dates) => {
-            if (dates && dates[0] && dates[1]) {
-              const startDate = dates[0].toISOString();
-              const endDate = dates[1].toISOString();
-              setFilters(prev => ({
-                ...prev,
-                dateRange: [startDate, endDate]
-              }));
-            } else {
-              setFilters(prev => ({ ...prev, dateRange: null }));
-            }
-            setPagination(prev => ({ ...prev, current: 1 }));
-          }}
-        />
+      <Space style={{ marginBottom: 16 }} wrap>
+        <LabeledFilterItem label="关键词：" minWidth={310}>
+          <Input
+            placeholder="搜索产品名称或编码"
+            prefix={<SearchOutlined />}
+            style={{ width: 250 }}
+            value={filters.search}
+            onChange={(e) => {
+              setFilters(prev => ({ ...prev, search: e.target.value }));
+              setPagination(prev => ({ ...prev, current: 1 }));
+            }}
+            allowClear
+          />
+        </LabeledFilterItem>
+        <LabeledFilterItem label="产品：" minWidth={280}>
+          <Select
+            placeholder="选择产品"
+            style={{ width: 200 }}
+            allowClear
+            value={filters.productId}
+            onChange={(value) => {
+              setFilters(prev => ({ ...prev, productId: value || '' }));
+              setPagination(prev => ({ ...prev, current: 1 }));
+            }}
+          >
+            {products.map((product: any) => (
+              <Option key={product._id} value={product._id}>
+                {product.name} ({product.code})
+              </Option>
+            ))}
+          </Select>
+        </LabeledFilterItem>
+        <LabeledFilterItem label="操作类型：" minWidth={230}>
+          <Select
+            placeholder="操作类型"
+            style={{ width: 150 }}
+            allowClear
+            value={filters.type}
+            onChange={(value) => {
+              setFilters(prev => ({ ...prev, type: value || '' }));
+              setPagination(prev => ({ ...prev, current: 1 }));
+            }}
+          >
+            <Option value="入库">入库</Option>
+            <Option value="出库">出库</Option>
+            <Option value="调整">调整</Option>
+            <Option value="盘点">盘点</Option>
+          </Select>
+        </LabeledFilterItem>
+        <LabeledFilterItem label="日期范围：" minWidth={330}>
+          <RangePicker
+            onChange={(dates) => {
+              if (dates && dates[0] && dates[1]) {
+                const startDate = dates[0].toISOString();
+                const endDate = dates[1].toISOString();
+                setFilters(prev => ({
+                  ...prev,
+                  dateRange: [startDate, endDate]
+                }));
+              } else {
+                setFilters(prev => ({ ...prev, dateRange: null }));
+              }
+              setPagination(prev => ({ ...prev, current: 1 }));
+            }}
+          />
+        </LabeledFilterItem>
         <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
           库存操作
         </Button>
@@ -792,4 +801,3 @@ const Inventory: React.FC = () => {
 };
 
 export default Inventory;
-

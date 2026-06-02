@@ -22,7 +22,6 @@ import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
 
 const { Option } = Select;
-const { RangePicker } = DatePicker;
 
 const Contracts: React.FC = () => {
   const [contracts, setContracts] = useState([]);
@@ -629,4 +628,3 @@ const Contracts: React.FC = () => {
 };
 
 export default Contracts;
-

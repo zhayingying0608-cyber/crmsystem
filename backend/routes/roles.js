@@ -3,9 +3,10 @@ const router = express.Router();
 const Role = require('../models/Role');
 const Employee = require('../models/Employee');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 
 // 获取所有角色（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin'), async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', status = '' } = req.query;
         const skip = (page - 1) * limit;
@@ -41,7 +42,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 获取所有启用的角色（用于下拉选择）
-router.get('/active/list', auth, async (req, res) => {
+router.get('/active/list', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const roles = await Role.find({ status: '启用' })
             .select('name code level')
@@ -53,7 +54,7 @@ router.get('/active/list', auth, async (req, res) => {
 });
 
 // 批量删除角色
-router.delete('/batch/delete', auth, async (req, res) => {
+router.delete('/batch/delete', auth, requireRoles('admin'), async (req, res) => {
     try {
         const { ids } = req.body;
         if (!ids || !Array.isArray(ids) || ids.length === 0) {
@@ -80,7 +81,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个角色详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin'), async (req, res) => {
     try {
         const role = await Role.findById(req.params.id);
         if (!role) {
@@ -93,7 +94,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // 创建角色
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, requireRoles('admin'), async (req, res) => {
     try {
         const role = new Role(req.body);
         await role.save();
@@ -104,7 +105,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // 更新角色
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, requireRoles('admin'), async (req, res) => {
     try {
         const role = await Role.findById(req.params.id);
         if (!role) {
@@ -137,7 +138,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 删除角色
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, requireRoles('admin'), async (req, res) => {
     try {
         const role = await Role.findById(req.params.id);
         if (!role) {

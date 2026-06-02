@@ -7,6 +7,7 @@ import {
 import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 
@@ -263,24 +264,28 @@ const Roles: React.FC = () => {
                 subtitle="系统角色定义、权限矩阵与层级配置。"
                 accent="violet"
             />
-            <Space style={{ marginBottom: 16 }}>
-                <Input
-                    placeholder="搜索角色名称或编码"
-                    prefix={<SearchOutlined />}
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    style={{ width: 250 }}
-                />
-                <Select
-                    placeholder="状态筛选"
-                    style={{ width: 120 }}
-                    allowClear
-                    value={statusFilter || undefined}
-                    onChange={(value) => setStatusFilter(value || '')}
-                >
-                    <Option value="启用">启用</Option>
-                    <Option value="停用">停用</Option>
-                </Select>
+            <Space style={{ marginBottom: 16 }} wrap>
+                <LabeledFilterItem label="关键词：" minWidth={310}>
+                    <Input
+                        placeholder="搜索角色名称或编码"
+                        prefix={<SearchOutlined />}
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        style={{ width: 250 }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态筛选"
+                        style={{ width: 120 }}
+                        allowClear
+                        value={statusFilter || undefined}
+                        onChange={(value) => setStatusFilter(value || '')}
+                    >
+                        <Option value="启用">启用</Option>
+                        <Option value="停用">停用</Option>
+                    </Select>
+                </LabeledFilterItem>
                 <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
                     新增角色
                 </Button>

@@ -67,7 +67,7 @@ const approvalSchema = new mongoose.Schema({
     // 审批状态
     status: {
         type: String,
-        enum: ['待审批', '审批中', '已通过', '已驳回', '已撤回'],
+        enum: ['草稿', '待审批', '审批中', '已通过', '已驳回', '已撤回'],
         default: '待审批'
     },
     // 当前审批节点
@@ -87,7 +87,7 @@ const approvalSchema = new mongoose.Schema({
         approverPosition: String,
         action: {
             type: String,
-            enum: ['待审批', '同意', '驳回', '转交'],
+            enum: ['未开始', '待审批', '同意', '驳回', '转交'],
             default: '待审批'
         },
         comment: String,

@@ -31,7 +31,8 @@ const orderSchema = new mongoose.Schema({
   }],
   totalAmount: {
     type: Number,
-    required: true
+    required: true,
+    default: 0
   },
   status: {
     type: String,
@@ -100,4 +101,3 @@ orderSchema.pre('save', function (next) {
 });
 
 module.exports = mongoose.model('Order', orderSchema);
-

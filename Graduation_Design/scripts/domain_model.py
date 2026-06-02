@@ -29,57 +29,99 @@ def _edge(g, src, dst, name, t_mult, h_mult, style='solid', penwidth='1.2'):
            style=style, arrowhead='none', arrowtail='none', dir='none')
 
 
+def _html_box(title, attrs, border='1.0'):
+    """生成 HTML-like 节点标签（兼容 Graphviz dot/neato）。"""
+    rows = [f'<TR><TD ALIGN="CENTER"><B>{title}</B></TD></TR>']
+    if attrs:
+        rows.append('<HR/>')
+        # 将所有属性拼成一行（用 <BR/> 分隔），减少行高
+        body = '<BR/>'.join(attrs)
+        rows.append(f'<TR><TD ALIGN="LEFT">{body}</TD></TR>')
+    inner = ''.join(rows)
+    return f'<<TABLE BORDER="{border}" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">{inner}</TABLE>>'
+
+
 def generate_domain_model():
     """生成业务领域模型图（用于 3.1 业务需求分析）"""
 
     g = graphviz.Digraph(format='pdf')
     g.attr(
         rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='polyline',
-        label='业务领域模型图', labelloc='t',
         fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.55', ranksep='0.8'
+        pad='0.18', nodesep='0.5', ranksep='0.65'
     )
 
-    # 核心实体（粗框）
-    core_attrs = dict(
-        shape='Mrecord', style='solid',
-        fillcolor='white', color='black',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 6), penwidth='1.8'
-    )
-    aux_attrs = dict(
-        shape='Mrecord', style='solid',
-        fillcolor='white', color='black',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 6), penwidth='1.2'
-    )
+    fs = str(FONT_SIZE_TITLE - 2)          # 字号放大：26pt
+    base = dict(shape='none', fontname=FONT_NAME, fontsize=fs)
 
-    g.node('customer', label='{客户 Customer|姓名、公司、邮箱、电话\\l行业、类型、价值等级\\l订单统计（自动维护）\\l}', **core_attrs)
-    g.node('order', label='{订单 Order|订单编号、产品明细\\l总金额、订单/付款状态\\l车辆信息（嵌套文档）\\l}', **core_attrs)
-    g.node('product', label='{产品 Product|名称、代码、分类(9 大类)\\l价格、成本、库存数量\\l规格参数\\l}', **core_attrs)
+    # ── 节点 ──────────────────────────────────────────
+    g.node('user',        label=_html_box('用户 User',      ['用户名、角色', '部门'],              border='1'), **base)
+    g.node('customer',    label=_html_box('客户 Customer',  ['姓名、公司、邮箱、电话', '行业、类型、价值等级', '订单统计（自动维护）'], border='2'), **base)
+    g.node('task',        label=_html_box('任务 Task',      ['标题、优先级', '状态、截止日期'],     border='1'), **base)
+    g.node('auditlog',    label=_html_box('审计日志 AuditLog', ['操作类型、模块', '描述、IP 地址'], border='1'), **base)
+    g.node('opportunity', label=_html_box('销售机会 Opportunity', ['预期金额、概率', '阶段(7 个)、来源'], border='1'), **base)
+    g.node('contract',    label=_html_box('合同 Contract',  ['合同编号、金额', '起止日期、状态', '付款计划'], border='1'), **base)
+    g.node('order',       label=_html_box('订单 Order',     ['订单编号、产品明细', '总金额、订单/付款状态', '车辆信息（嵌套文档）'], border='2'), **base)
+    g.node('product',     label=_html_box('产品 Product',   ['名称、代码、分类(9 大类)', '价格、成本、库存数量', '规格参数'], border='2'), **base)
+    g.node('inventory',   label=_html_box('库存变动 Inventory', ['类型、数量', '前后库存、操作员'], border='1'), **base)
 
-    g.node('contract', label='{合同 Contract|合同编号、金额\\l起止日期、状态\\l付款计划\\l}', **aux_attrs)
-    g.node('opportunity', label='{销售机会 Opportunity|预期金额、概率\\l阶段(7 个)、来源\\l}', **aux_attrs)
-    g.node('task', label='{任务 Task|标题、优先级\\l状态、截止日期\\l}', **aux_attrs)
-    g.node('inventory', label='{库存变动 Inventory|类型、数量\\l前后库存、操作员\\l}', **aux_attrs)
-    g.node('user', label='{用户 User|用户名、角色\\l部门\\l}', **aux_attrs)
-    g.node('auditlog', label='{审计日志 AuditLog|操作类型、模块\\l描述、IP 地址\\l}', **aux_attrs)
+    # ── 分层约束 ──────────────────────────────────────
+    # 第1行：User
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('user')
 
-    # 核心关系
-    _edge(g, 'customer', 'order', '下单', '1', '*', penwidth='1.6')
-    _edge(g, 'customer', 'contract', '签订', '1', '*', penwidth='1.6')
-    _edge(g, 'customer', 'opportunity', '跟进', '1', '*', penwidth='1.6')
+    # 第2行：Customer（中）+ Task（右侧，用 constraint=false 不强制此行排名）
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('customer')
+        s.node('task')
 
-    _edge(g, 'order', 'product', '包含', '*', '*')
-    _edge(g, 'product', 'inventory', '变动', '1', '*')
+    # 第3行：Opportunity（左）+ Contract（中）+ Order（右）+ AuditLog（最右）
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('opportunity')
+        s.node('contract')
+        s.node('order')
+        s.node('auditlog')
 
-    _edge(g, 'user', 'task', '分配', '1', '*')
-    _edge(g, 'user', 'auditlog', '记录', '1', '*')
-    _edge(g, 'user', 'customer', '管理', '*', '*', style='dashed')
+    # 第4行：Product
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('product')
 
-    _edge(g, 'opportunity', 'contract', '转化', '0..1', '0..1', style='dashed')
-    _edge(g, 'contract', 'order', '关联', '1', '*', style='dashed')
+    # 第5行：Inventory
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('inventory')
 
-    output_path = OUTPUT_DIR / 'domain_model.png'
-    g.render(get_render_stem(output_path), cleanup=True)
+    # ── 业务关系边 ────────────────────────────────────
+    def e(src, dst, name, t, h, style='solid', pw='1.2', constraint='true'):
+        g.edge(src, dst,
+               label=f' {name} ', taillabel=f' {t} ', headlabel=f' {h} ',
+               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
+               color=TEXT_COLOR, penwidth=pw,
+               style=style, arrowhead='none', arrowtail='none', dir='none',
+               constraint=constraint)
+
+    e('user', 'customer',    '管理',  '*',    '*',    style='dashed')
+    e('user', 'task',        '分配',  '1',    '*',    constraint='false')   # 侧边不强制排名
+    e('user', 'auditlog',    '',      '1',    '*',    constraint='false')   # 侧边不强制排名（去掉浮动标签）
+
+    e('customer', 'opportunity', '跟进', '1', '*',    pw='1.8')
+    e('customer', 'contract',    '签订', '1', '*',    pw='1.8')
+    e('customer', 'order',       '下单', '1', '*',    pw='1.8')
+
+    e('opportunity', 'contract', '转化', '0..1', '0..1', style='dashed', constraint='false')
+    e('contract',    'order',    '关联', '1',    '*',    style='dashed', constraint='false')
+
+    e('order',   'product',   '包含', '*', '*', pw='1.8')
+    e('product', 'inventory', '变动', '1', '*')
+
+    for fmt in ('pdf', 'png'):
+        g.format = fmt
+        output_path = OUTPUT_DIR / 'domain_model.png'
+        g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] domain_model.png")
 
 
@@ -95,15 +137,17 @@ def generate_domain_class_diagram():
     g.attr(
         rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='polyline',
         label='系统领域类图', labelloc='t',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.45', ranksep='0.7'
+        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE + 4),
+        pad='0.18', nodesep='0.22', ranksep='0.42',
+        margin='0.02', ratio='compress'
     )
 
     cls_attrs = dict(
         shape='box', style='solid',
         fillcolor='white', color='black',
-        fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL), penwidth='1.4',
-        margin='0.20,0.10'
+        fontname=FONT_NAME, fontcolor='black',
+        fontsize=str(FONT_SIZE_TITLE - 5), penwidth='1.8',
+        margin='0.16,0.08'
     )
 
     classes = [
@@ -131,32 +175,36 @@ def generate_domain_class_diagram():
         g.edge(s, t,
                label=f' {name} ',
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
-               color='black', penwidth='1.0',
+               fontname=FONT_NAME, fontcolor='black',
+               fontsize=str(FONT_SIZE_NORMAL),
+               color='black', penwidth='1.25',
                arrowhead='none', arrowtail='none', dir='none')
 
     def _agg(s, t, ts, hs):
         """聚合：空心菱形在整体端"""
         g.edge(s, t,
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
-               color='black', penwidth='1.0',
+               fontname=FONT_NAME, fontcolor='black',
+               fontsize=str(FONT_SIZE_NORMAL),
+               color='black', penwidth='1.25',
                arrowhead='none', arrowtail='odiamond', dir='back')
 
     def _comp(s, t, ts, hs):
         """组合：实心菱形在整体端"""
         g.edge(s, t,
                taillabel=f' {ts} ', headlabel=f' {hs} ',
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
-               color='black', penwidth='1.0',
+               fontname=FONT_NAME, fontcolor='black',
+               fontsize=str(FONT_SIZE_NORMAL),
+               color='black', penwidth='1.25',
                arrowhead='none', arrowtail='diamond', dir='back')
 
     def _dep(s, t, name=''):
         """依赖：虚线 + 开口箭头"""
         g.edge(s, t,
                label=(f' «{name}» ' if name else ''),
-               fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 4),
-               color='black', penwidth='1.0',
+               fontname=FONT_NAME, fontcolor='black',
+               fontsize=str(FONT_SIZE_NORMAL),
+               color='black', penwidth='1.25',
                style='dashed', arrowhead='vee', arrowsize='0.7')
 
     _assoc('user', 'role', '拥有', '*', '1')
@@ -186,7 +234,9 @@ def generate_domain_class_diagram():
     _assoc('user', 'auditlog', '产生', '1', '*')
 
     output_path = OUTPUT_DIR / 'domain_class_diagram.png'
-    g.render(get_render_stem(output_path), cleanup=True)
+    for fmt in ['pdf', 'png']:
+        g.format = fmt
+        g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] domain_class_diagram.png")
 
 

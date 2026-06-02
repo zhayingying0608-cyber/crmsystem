@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Row, Col, Spin } from 'antd';
+import { Row, Col } from 'antd';
 import {
   BulbOutlined,
   ShoppingCartOutlined,
@@ -10,12 +10,14 @@ import {
 import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import PageHeader from '../../components/PageHeader/PageHeader';
+import InsightStatCard from '../../components/Surface/InsightStatCard';
+import InsightPanel from '../../components/Surface/InsightPanel';
 
 const stageConfigs = [
-  { key: 0, icon: <BulbOutlined />, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { key: 1, icon: <ShoppingCartOutlined />, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-  { key: 2, icon: <FileTextOutlined />, gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' },
-  { key: 3, icon: <DollarOutlined />, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
+  { key: 0, icon: <BulbOutlined />, accent: 'violet' as const },
+  { key: 1, icon: <ShoppingCartOutlined />, accent: 'cyan' as const },
+  { key: 2, icon: <FileTextOutlined />, accent: 'emerald' as const },
+  { key: 3, icon: <DollarOutlined />, accent: 'rose' as const },
 ];
 
 const FUNNEL_COLORS = ['#5b8ff9', '#6dc8ec', '#5ad8a6', '#f6bd16'];
@@ -148,22 +150,13 @@ const FunnelAnalytics: React.FC = () => {
           const conv = calculateConversion(index);
           return (
             <Col xs={24} sm={12} lg={6} key={item.stage}>
-              <Card bordered={false} style={{ background: cfg.gradient, borderRadius: 12 }} styles={{ body: { padding: '20px 24px' } }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, marginBottom: 8 }}>{item.stage}</div>
-                    <div style={{ color: '#fff', fontSize: 28, fontWeight: 700 }}>{item.count}</div>
-                    {index > 0 && (
-                      <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 4 }}>
-                        转化率 {conv}%
-                      </div>
-                    )}
-                  </div>
-                  <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, color: '#fff' }}>
-                    {cfg.icon}
-                  </div>
-                </div>
-              </Card>
+              <InsightStatCard
+                accent={cfg.accent}
+                label={item.stage}
+                value={item.count}
+                icon={cfg.icon}
+                helper={index > 0 ? `转化率 ${conv}%` : '漏斗起点'}
+              />
             </Col>
           );
         })}
@@ -172,14 +165,14 @@ const FunnelAnalytics: React.FC = () => {
       {/* 漏斗图 + 转化率 */}
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={14}>
-          <Card title="销售漏斗" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="销售漏斗" loading={loading}>
             <ReactECharts option={funnelOption} style={{ height: 420 }} />
-          </Card>
+          </InsightPanel>
         </Col>
         <Col xs={24} lg={10}>
-          <Card title="阶段转化率" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="阶段转化率" loading={loading}>
             <ReactECharts option={conversionOption} style={{ height: 420 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
     </div>

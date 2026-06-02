@@ -3,9 +3,10 @@ const router = express.Router();
 const Contact = require('../models/Contact');
 const Customer = require('../models/Customer');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 
 // 获取所有联系人（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', customerId = '' } = req.query;
         const skip = (page - 1) * limit;
@@ -58,7 +59,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个联系人详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
     try {
         const contact = await Contact.findById(req.params.id)
             .populate('customerId', 'name company email phone');

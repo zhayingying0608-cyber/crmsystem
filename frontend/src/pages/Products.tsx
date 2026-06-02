@@ -18,8 +18,21 @@ import {
 import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, WarningOutlined, DownloadOutlined, UploadOutlined, AppstoreOutlined } from '@ant-design/icons';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
+
+const PRODUCT_CATEGORIES = [
+  '发动机系统',
+  '传动系统',
+  '制动系统',
+  '悬挂系统',
+  '电气系统',
+  '滤清系统',
+  '车身附件',
+  '冷却系统',
+  '排气系统',
+];
 
 const Products: React.FC = () => {
   const [products, setProducts] = useState([]);
@@ -251,11 +264,15 @@ const Products: React.FC = () => {
       key: 'category',
       render: (category: string) => {
         const colors: any = {
-          '原材料': 'blue',
-          '半成品': 'cyan',
-          '成品': 'green',
-          '配件': 'orange',
-          '其他': 'default'
+          '发动机系统': 'blue',
+          '传动系统': 'cyan',
+          '制动系统': 'volcano',
+          '悬挂系统': 'purple',
+          '电气系统': 'gold',
+          '滤清系统': 'green',
+          '车身附件': 'orange',
+          '冷却系统': 'geekblue',
+          '排气系统': 'magenta'
         };
         return <Tag color={colors[category]}>{category}</Tag>;
       }
@@ -362,47 +379,51 @@ const Products: React.FC = () => {
       )}
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Input
-            placeholder="搜索产品名称或编码"
-            prefix={<SearchOutlined />}
-            style={{ width: 300 }}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-            allowClear
-          />
-          <Select
-            placeholder="产品分类"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.category}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, category: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="原材料">原材料</Option>
-            <Option value="半成品">半成品</Option>
-            <Option value="成品">成品</Option>
-            <Option value="配件">配件</Option>
-            <Option value="其他">其他</Option>
-          </Select>
-          <Select
-            placeholder="产品状态"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.status}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, status: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="在售">在售</Option>
-            <Option value="停产">停产</Option>
-            <Option value="开发中">开发中</Option>
-          </Select>
+          <LabeledFilterItem label="关键词：" minWidth={340}>
+            <Input
+              placeholder="搜索产品名称或编码"
+              prefix={<SearchOutlined />}
+              style={{ width: 300 }}
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+            />
+          </LabeledFilterItem>
+          <LabeledFilterItem label="产品分类：" minWidth={230}>
+            <Select
+              placeholder="产品分类"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.category}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, category: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              {PRODUCT_CATEGORIES.map((category) => (
+                <Option key={category} value={category}>{category}</Option>
+              ))}
+            </Select>
+          </LabeledFilterItem>
+          <LabeledFilterItem label="产品状态：" minWidth={230}>
+            <Select
+              placeholder="产品状态"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.status}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, status: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="在售">在售</Option>
+              <Option value="停产">停产</Option>
+              <Option value="开发中">开发中</Option>
+            </Select>
+          </LabeledFilterItem>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Popconfirm
@@ -472,21 +493,19 @@ const Products: React.FC = () => {
           </Form.Item>
           <Form.Item name="category" label="产品分类">
             <Select>
-              <Option value="原材料">原材料</Option>
-              <Option value="半成品">半成品</Option>
-              <Option value="成品">成品</Option>
-              <Option value="配件">配件</Option>
-              <Option value="其他">其他</Option>
+              {PRODUCT_CATEGORIES.map((category) => (
+                <Option key={category} value={category}>{category}</Option>
+              ))}
             </Select>
           </Form.Item>
           <Form.Item name="price" label="单价" rules={[{ required: true, type: 'number' }]}>
-            <Input type="number" min={0} step={0.01} />
+            <InputNumber min={0} step={0.01} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="cost" label="成本">
-            <Input type="number" min={0} step={0.01} />
+            <InputNumber min={0} step={0.01} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="stock" label="库存">
-            <Input type="number" min={0} />
+            <InputNumber min={0} style={{ width: '100%' }} />
           </Form.Item>
           <Form.Item name="unit" label="单位">
             <Input placeholder="件" />
@@ -580,4 +599,3 @@ const Products: React.FC = () => {
 };
 
 export default Products;
-

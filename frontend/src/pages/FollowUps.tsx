@@ -17,6 +17,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, MessageOutlined } from '@an
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -294,43 +295,49 @@ const FollowUps: React.FC = () => {
                         批量删除 ({selectedRowKeys.length})
                     </Button>
                 </Popconfirm>
-                <Search
-                    placeholder="搜索主题、内容或客户"
-                    allowClear
-                    style={{ width: 250 }}
-                    onSearch={value => {
-                        setSearchText(value);
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                />
-                <Select
-                    placeholder="跟进类型"
-                    allowClear
-                    style={{ width: 120 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, type: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="电话">电话</Option>
-                    <Option value="邮件">邮件</Option>
-                    <Option value="拜访">拜访</Option>
-                    <Option value="会议">会议</Option>
-                    <Option value="其他">其他</Option>
-                </Select>
-                <Select
-                    placeholder="状态"
-                    allowClear
-                    style={{ width: 120 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, status: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="已完成">已完成</Option>
-                    <Option value="进行中">进行中</Option>
-                    <Option value="已取消">已取消</Option>
-                </Select>
+                <LabeledFilterItem label="关键词：" minWidth={320}>
+                    <Search
+                        placeholder="搜索主题、内容或客户"
+                        allowClear
+                        style={{ width: 250 }}
+                        onSearch={value => {
+                            setSearchText(value);
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="跟进类型：" minWidth={220}>
+                    <Select
+                        placeholder="跟进类型"
+                        allowClear
+                        style={{ width: 120 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, type: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="电话">电话</Option>
+                        <Option value="邮件">邮件</Option>
+                        <Option value="拜访">拜访</Option>
+                        <Option value="会议">会议</Option>
+                        <Option value="其他">其他</Option>
+                    </Select>
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态"
+                        allowClear
+                        style={{ width: 120 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, status: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="已完成">已完成</Option>
+                        <Option value="进行中">进行中</Option>
+                        <Option value="已取消">已取消</Option>
+                    </Select>
+                </LabeledFilterItem>
             </Space>
 
             <Table

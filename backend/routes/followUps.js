@@ -3,10 +3,12 @@ const router = express.Router();
 const FollowUp = require('../models/FollowUp');
 const Customer = require('../models/Customer');
 const Contact = require('../models/Contact');
+const User = require('../models/User');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 
 // 获取跟进统计（必须在 /:id 之前）
-router.get('/stats/overview', auth, async (req, res) => {
+router.get('/stats/overview', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
     try {
         const total = await FollowUp.countDocuments();
         const byType = await FollowUp.aggregate([
@@ -31,7 +33,7 @@ router.get('/stats/overview', auth, async (req, res) => {
 });
 
 // 获取所有跟进记录（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', customerId = '', type = '', status = '' } = req.query;
         const skip = (page - 1) * limit;
@@ -88,7 +90,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个跟进记录详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
     try {
         const followUp = await FollowUp.findById(req.params.id)
             .populate('customerId', 'name company email phone')
@@ -106,10 +108,15 @@ router.get('/:id', auth, async (req, res) => {
 // 创建跟进记录
 router.post('/', auth, async (req, res) => {
     try {
+        const user = await User.findById(req.user.userId).select('name username');
+        if (!user) {
+            return res.status(404).json({ message: '当前用户不存在' });
+        }
+
         const followUp = new FollowUp({
             ...req.body,
-            userId: req.user.id,
-            userName: req.user.name || req.user.username
+            userId: req.user.userId,
+            userName: user.name || user.username
         });
         await followUp.save();
         res.status(201).json({ message: '跟进记录创建成功', followUp });

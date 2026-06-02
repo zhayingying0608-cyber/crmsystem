@@ -22,6 +22,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, FileTextOutlined } from '@a
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -341,43 +342,49 @@ const Invoices: React.FC = () => {
                         批量删除 ({selectedRowKeys.length})
                     </Button>
                 </Popconfirm>
-                <Search
-                    placeholder="搜索发票编号或客户"
-                    allowClear
-                    style={{ width: 250 }}
-                    onSearch={value => {
-                        setSearchText(value);
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                />
-                <Select
-                    placeholder="状态"
-                    allowClear
-                    style={{ width: 120 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, status: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="待开具">待开具</Option>
-                    <Option value="已开具">已开具</Option>
-                    <Option value="已发送">已发送</Option>
-                    <Option value="已作废">已作废</Option>
-                </Select>
-                <Select
-                    placeholder="发票类型"
-                    allowClear
-                    style={{ width: 150 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, type: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="增值税专用发票">增值税专用发票</Option>
-                    <Option value="增值税普通发票">增值税普通发票</Option>
-                    <Option value="电子发票">电子发票</Option>
-                    <Option value="其他">其他</Option>
-                </Select>
+                <LabeledFilterItem label="关键词：" minWidth={320}>
+                    <Search
+                        placeholder="搜索发票编号或客户"
+                        allowClear
+                        style={{ width: 250 }}
+                        onSearch={value => {
+                            setSearchText(value);
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态"
+                        allowClear
+                        style={{ width: 120 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, status: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="待开具">待开具</Option>
+                        <Option value="已开具">已开具</Option>
+                        <Option value="已发送">已发送</Option>
+                        <Option value="已作废">已作废</Option>
+                    </Select>
+                </LabeledFilterItem>
+                <LabeledFilterItem label="发票类型：" minWidth={250}>
+                    <Select
+                        placeholder="发票类型"
+                        allowClear
+                        style={{ width: 150 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, type: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="增值税专用发票">增值税专用发票</Option>
+                        <Option value="增值税普通发票">增值税普通发票</Option>
+                        <Option value="电子发票">电子发票</Option>
+                        <Option value="其他">其他</Option>
+                    </Select>
+                </LabeledFilterItem>
             </Space>
 
             <Table

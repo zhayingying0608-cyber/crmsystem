@@ -1,5 +1,4 @@
 // Dashboard shadcn 风格回归测试：扁平 KPI 卡片、白底中性边框
-import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderWithProviders, screen, waitFor } from '../test/utils';
 

@@ -4,6 +4,7 @@ const Employee = require('../models/Employee');
 const Department = require('../models/Department');
 const Role = require('../models/Role');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 
 // 生成员工编号
 const generateEmployeeNumber = async () => {
@@ -16,7 +17,7 @@ const generateEmployeeNumber = async () => {
 };
 
 // 获取员工统计（必须在 /:id 之前）
-router.get('/stats/overview', auth, async (req, res) => {
+router.get('/stats/overview', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const total = await Employee.countDocuments();
         const byStatus = await Employee.aggregate([
@@ -46,6 +47,14 @@ router.get('/stats/overview', auth, async (req, res) => {
 router.get('/', auth, async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', departmentId = '', status = '' } = req.query;
+        const isLookupOnly = !search && !departmentId && status === '在职';
+        const canReadEmployees = ['admin', 'manager', 'analyst'].includes(req.user?.role);
+        const canUseEmployeeLookup = ['admin', 'manager', 'sales', 'analyst'].includes(req.user?.role);
+
+        if ((isLookupOnly && !canUseEmployeeLookup) || (!isLookupOnly && !canReadEmployees)) {
+            return res.status(403).json({ message: '无权限执行此操作' });
+        }
+
         const skip = (page - 1) * limit;
 
         const query = {};
@@ -84,7 +93,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 批量删除员工
-router.delete('/batch/delete', auth, async (req, res) => {
+router.delete('/batch/delete', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const { ids } = req.body;
         if (!ids || !Array.isArray(ids) || ids.length === 0) {
@@ -115,7 +124,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个员工详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const employee = await Employee.findById(req.params.id)
             .populate('departmentId', 'name code managerId')
@@ -130,7 +139,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // 创建员工
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const employeeNumber = await generateEmployeeNumber();
         const employee = new Employee({
@@ -154,7 +163,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // 更新员工
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const oldEmployee = await Employee.findById(req.params.id);
         if (!oldEmployee) {
@@ -188,7 +197,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 删除员工
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, requireRoles('admin', 'manager'), async (req, res) => {
     try {
         const employee = await Employee.findByIdAndDelete(req.params.id);
         if (!employee) {

@@ -15,7 +15,7 @@ rectangle "客户管理子系统" {
   usecase "删除客户" as UC_del
   usecase "批量导入客户" as UC_import
   usecase "导出客户数据" as UC_export
-  usecase "客户价值评估" as UC_eval
+  usecase "客户价值查看" as UC_eval
 }
 
 admin --> UC_import

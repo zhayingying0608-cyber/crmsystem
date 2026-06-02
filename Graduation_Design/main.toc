@@ -4,27 +4,27 @@
 \contentsline {subsubsection}{\numberline {1}国外研究现状}{2}{subsubsection.1.2.1}%
 \contentsline {subsubsection}{\numberline {2}国内研究现状}{2}{subsubsection.1.2.2}%
 \contentsline {subsection}{\numberline {（三）}研究内容}{3}{subsection.1.3}%
-\contentsline {section}{\numberline {二、}相关理论与技术综述}{4}{section.2}%
-\contentsline {subsection}{\numberline {（一）}客户关系管理（CRM）理论概述}{4}{subsection.2.1}%
-\contentsline {subsubsection}{\numberline {1}CRM的基本概念与发展历程}{4}{subsubsection.2.1.1}%
-\contentsline {subsubsection}{\numberline {2}CRM的核心功能体系}{4}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {3}客户生命周期管理理论}{4}{subsubsection.2.1.3}%
-\contentsline {subsubsection}{\numberline {4}RFM客户价值模型}{5}{subsubsection.2.1.4}%
-\contentsline {subsection}{\numberline {（二）}后端技术栈}{6}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {1}MongoDB文档数据库}{6}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2}Express.js后端框架}{6}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {3}身份认证与权限控制}{7}{subsubsection.2.2.3}%
-\contentsline {subsection}{\numberline {（三）}前端技术栈}{7}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {1}React前端框架}{7}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2}Vite构建工具}{8}{subsubsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {3}数据可视化技术}{8}{subsubsection.2.3.3}%
-\contentsline {subsubsection}{\numberline {4}Ant Design UI组件库}{8}{subsubsection.2.3.4}%
-\contentsline {subsection}{\numberline {（四）}数据分析与算法选型}{9}{subsection.2.4}%
-\contentsline {subsubsection}{\numberline {1}线性回归}{9}{subsubsection.2.4.1}%
-\contentsline {subsubsection}{\numberline {2}RFM聚类分析}{9}{subsubsection.2.4.2}%
+\contentsline {section}{\numberline {二、}相关理论与技术综述}{5}{section.2}%
+\contentsline {subsection}{\numberline {（一）}客户关系管理（CRM）理论概述}{5}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {1}CRM的基本概念与发展历程}{5}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2}CRM的核心功能体系}{5}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {3}客户生命周期管理理论}{5}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {4}RFM客户价值模型}{6}{subsubsection.2.1.4}%
+\contentsline {subsection}{\numberline {（二）}后端技术栈}{7}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {1}MongoDB文档数据库}{7}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2}Express.js后端框架}{7}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {3}身份认证与权限控制}{8}{subsubsection.2.2.3}%
+\contentsline {subsection}{\numberline {（三）}前端技术栈}{8}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {1}React前端框架}{8}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2}Vite构建工具}{9}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {3}数据可视化技术}{9}{subsubsection.2.3.3}%
+\contentsline {subsubsection}{\numberline {4}Ant Design UI组件库}{9}{subsubsection.2.3.4}%
+\contentsline {subsection}{\numberline {（四）}系统数据分析方法}{10}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {1}线性回归}{10}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2}RFM规则分层方法}{10}{subsubsection.2.4.2}%
 \contentsline {subsubsection}{\numberline {3}统计分析方法}{10}{subsubsection.2.4.3}%
-\contentsline {section}{\numberline {三、}系统需求分析}{11}{section.3}%
-\contentsline {subsection}{\numberline {（一）}业务需求分析}{11}{subsection.3.1}%
+\contentsline {section}{\numberline {三、}系统需求分析}{12}{section.3}%
+\contentsline {subsection}{\numberline {（一）}业务需求分析}{12}{subsection.3.1}%
 \contentsline {subsection}{\numberline {（二）}功能需求分析}{14}{subsection.3.2}%
 \contentsline {subsubsection}{\numberline {1}需求描述}{14}{subsubsection.3.2.1}%
 \contentsline {subsubsection}{\numberline {2}用例图设计}{15}{subsubsection.3.2.2}%
@@ -46,42 +46,42 @@
 \contentsline {subsection}{\numberline {（三）}数据库设计}{37}{subsection.4.3}%
 \contentsline {subsubsection}{\numberline {1}概念结构设计（E-R图）}{37}{subsubsection.4.3.1}%
 \contentsline {subsubsection}{\numberline {2}主要数据库集合设计}{39}{subsubsection.4.3.2}%
-\contentsline {section}{\numberline {五、}核心算法与模型设计}{46}{section.5}%
-\contentsline {subsection}{\numberline {（一）}客户价值评估模型}{46}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {1}RFM数据采集}{46}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {2}客户价值分层规则}{46}{subsubsection.5.1.2}%
-\contentsline {subsubsection}{\numberline {3}客户类型自动分类}{47}{subsubsection.5.1.3}%
-\contentsline {subsubsection}{\numberline {4}自动更新机制}{47}{subsubsection.5.1.4}%
-\contentsline {subsection}{\numberline {（二）}多维度数据分析}{49}{subsection.5.2}%
-\contentsline {subsection}{\numberline {（三）}销售趋势预测}{50}{subsection.5.3}%
-\contentsline {subsection}{\numberline {（四）}数据可视化实现}{51}{subsection.5.4}%
-\contentsline {section}{\numberline {六、}系统实现与测试}{54}{section.6}%
-\contentsline {subsection}{\numberline {（一）}开发环境}{54}{subsection.6.1}%
-\contentsline {subsection}{\numberline {（二）}核心功能模块实现}{55}{subsection.6.2}%
-\contentsline {subsubsection}{\numberline {1}客户信息管理模块}{55}{subsubsection.6.2.1}%
-\contentsline {subsubsection}{\numberline {2}订单管理模块}{56}{subsubsection.6.2.2}%
-\contentsline {subsubsection}{\numberline {3}数据分析与可视化模块}{56}{subsubsection.6.2.3}%
-\contentsline {subsubsection}{\numberline {4}系统管理模块}{57}{subsubsection.6.2.4}%
-\contentsline {subsubsection}{\numberline {5}AI智能助手模块}{58}{subsubsection.6.2.5}%
-\contentsline {subsubsection}{\numberline {6}数据导入导出}{58}{subsubsection.6.2.6}%
-\contentsline {subsection}{\numberline {（三）}系统测试}{59}{subsection.6.3}%
-\contentsline {subsubsection}{\numberline {1}测试概述}{59}{subsubsection.6.3.1}%
-\contentsline {subsubsection}{\numberline {2}功能测试}{61}{subsubsection.6.3.2}%
-\contentsline {subsubsection}{\numberline {3}非功能测试}{64}{subsubsection.6.3.3}%
-\contentsline {subsubsection}{\numberline {4}测试结论}{66}{subsubsection.6.3.4}%
-\contentsline {section}{\numberline {七、}总结与展望}{68}{section.7}%
-\contentsline {subsection}{\numberline {（一）}全文总结}{68}{subsection.7.1}%
-\contentsline {subsection}{\numberline {（二）}研究不足}{68}{subsection.7.2}%
-\contentsline {subsection}{\numberline {（三）}未来展望}{69}{subsection.7.3}%
-\contentsline {section}{参考文献}{70}{subsection.7.3}%
-\contentsline {section}{谢词}{71}{subsection.7.3}%
+\contentsline {section}{\numberline {五、}数据分析功能设计与实现}{44}{section.5}%
+\contentsline {subsection}{\numberline {（一）}客户价值评估模型}{44}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {1}RFM数据采集}{44}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {2}客户价值分层规则}{44}{subsubsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {3}客户类型分类规则}{45}{subsubsection.5.1.3}%
+\contentsline {subsubsection}{\numberline {4}统计更新与分析机制}{45}{subsubsection.5.1.4}%
+\contentsline {subsection}{\numberline {（二）}多维度数据分析}{46}{subsection.5.2}%
+\contentsline {subsection}{\numberline {（三）}销售趋势预测}{48}{subsection.5.3}%
+\contentsline {subsection}{\numberline {（四）}数据可视化实现}{49}{subsection.5.4}%
+\contentsline {section}{\numberline {六、}系统实现与测试}{52}{section.6}%
+\contentsline {subsection}{\numberline {（一）}开发环境}{52}{subsection.6.1}%
+\contentsline {subsection}{\numberline {（二）}核心功能模块实现}{53}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {1}客户信息管理模块}{53}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {2}订单管理模块}{54}{subsubsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {3}数据分析与可视化模块}{54}{subsubsection.6.2.3}%
+\contentsline {subsubsection}{\numberline {4}系统管理模块}{55}{subsubsection.6.2.4}%
+\contentsline {subsubsection}{\numberline {5}AI智能助手模块}{55}{subsubsection.6.2.5}%
+\contentsline {subsubsection}{\numberline {6}数据导入导出}{56}{subsubsection.6.2.6}%
+\contentsline {subsection}{\numberline {（三）}系统测试}{56}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {1}测试概述}{56}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {2}功能测试}{58}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {3}非功能测试}{60}{subsubsection.6.3.3}%
+\contentsline {subsubsection}{\numberline {4}测试结论}{62}{subsubsection.6.3.4}%
+\contentsline {section}{\numberline {七、}总结与展望}{63}{section.7}%
+\contentsline {subsection}{\numberline {（一）}全文总结}{63}{subsection.7.1}%
+\contentsline {subsection}{\numberline {（二）}研究不足}{63}{subsection.7.2}%
+\contentsline {subsection}{\numberline {（三）}未来展望}{64}{subsection.7.3}%
+\contentsline {section}{参考文献}{65}{subsection.7.3}%
+\contentsline {section}{谢词}{66}{subsection.7.3}%
 \setcounter {tocdepth}{0}
-\contentsline {section}{附录}{72}{section*.53}%
-\contentsline {section}{\numberline {A}各模块UML设计图}{72}{appendix.A}%
-\contentsline {subsection}{\numberline {（一）}用例图}{72}{subsection.A.1}%
-\contentsline {subsection}{\numberline {（二）}类图}{73}{subsection.A.2}%
-\contentsline {subsection}{\numberline {（三）}顺序图}{75}{subsection.A.3}%
-\contentsline {subsection}{\numberline {（四）}活动图}{76}{subsection.A.4}%
-\contentsline {section}{\numberline {B}辅助数据库集合设计}{78}{appendix.B}%
-\contentsline {section}{\numberline {C}数据库集合文档结构}{81}{appendix.C}%
+\contentsline {section}{附录}{67}{section*.53}%
+\contentsline {section}{\numberline {A}各模块UML设计图}{67}{appendix.A}%
+\contentsline {subsection}{\numberline {（一）}用例图}{67}{subsection.A.1}%
+\contentsline {subsection}{\numberline {（二）}类图}{68}{subsection.A.2}%
+\contentsline {subsection}{\numberline {（三）}顺序图}{70}{subsection.A.3}%
+\contentsline {subsection}{\numberline {（四）}活动图}{71}{subsection.A.4}%
+\contentsline {section}{\numberline {B}辅助数据库集合设计}{73}{appendix.B}%
+\contentsline {section}{\numberline {C}数据库集合文档结构}{75}{appendix.C}%
 \contentsfinish 

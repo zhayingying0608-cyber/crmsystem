@@ -4,13 +4,14 @@ const multer = require('multer');
 const Customer = require('../models/Customer');
 const Order = require('../models/Order');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 const { exportToExcel, importFromExcel, validateRequiredFields } = require('../utils/importExport');
 
 // 配置multer用于文件上传
 const upload = multer({ storage: multer.memoryStorage() });
 
 // 获取所有客户（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const { page = 1, limit = 10, search = '', customerType = '', customerValue = '' } = req.query;
     const skip = (page - 1) * limit;
@@ -48,7 +49,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 获取客户统计
-router.get('/stats/overview', auth, async (req, res) => {
+router.get('/stats/overview', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const totalCustomers = await Customer.countDocuments();
     const customersByType = await Customer.aggregate([
@@ -73,7 +74,7 @@ router.get('/stats/overview', auth, async (req, res) => {
 });
 
 // 导出客户数据
-router.get('/export', auth, async (req, res) => {
+router.get('/export', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const customers = await Customer.find().sort({ createdAt: -1 });
 
@@ -108,7 +109,7 @@ router.get('/export', auth, async (req, res) => {
 });
 
 // 下载客户导入模板
-router.get('/import/template', auth, async (req, res) => {
+router.get('/import/template', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const headers = [
       { key: 'name', label: '姓名' },
@@ -138,7 +139,7 @@ router.get('/import/template', auth, async (req, res) => {
 });
 
 // 获取单个客户详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const customer = await Customer.findById(req.params.id);
     if (!customer) {
@@ -160,7 +161,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // 获取客户订单历史
-router.get('/:id/orders', auth, async (req, res) => {
+router.get('/:id/orders', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const { page = 1, limit = 10 } = req.query;
     const skip = (page - 1) * limit;
@@ -187,7 +188,7 @@ router.get('/:id/orders', auth, async (req, res) => {
 });
 
 // 创建客户
-router.post('/', auth, async (req, res) => {
+router.post('/', auth, requireRoles('admin', 'manager', 'sales'), async (req, res) => {
   try {
     const customer = new Customer(req.body);
     await customer.save();
@@ -198,7 +199,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // 导入客户数据
-router.post('/import', auth, upload.single('file'), async (req, res) => {
+router.post('/import', auth, requireRoles('admin', 'manager', 'sales'), upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: '请上传文件' });
@@ -273,7 +274,7 @@ router.post('/import', auth, upload.single('file'), async (req, res) => {
 });
 
 // 批量更新客户
-router.put('/batch/update', auth, async (req, res) => {
+router.put('/batch/update', auth, requireRoles('admin', 'manager', 'sales'), async (req, res) => {
   try {
     const { ids, updates } = req.body;
     if (!ids || !Array.isArray(ids) || ids.length === 0) {
@@ -292,7 +293,7 @@ router.put('/batch/update', auth, async (req, res) => {
 });
 
 // 更新客户
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, requireRoles('admin', 'manager', 'sales'), async (req, res) => {
   try {
     const customer = await Customer.findByIdAndUpdate(
       req.params.id,
@@ -309,7 +310,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 批量删除客户
-router.delete('/batch/delete', auth, async (req, res) => {
+router.delete('/batch/delete', auth, requireRoles('admin', 'manager', 'sales'), async (req, res) => {
   try {
     const { ids } = req.body;
     if (!ids || !Array.isArray(ids) || ids.length === 0) {
@@ -324,7 +325,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 删除客户
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, requireRoles('admin', 'manager', 'sales'), async (req, res) => {
   try {
     const customer = await Customer.findByIdAndDelete(req.params.id);
     if (!customer) {

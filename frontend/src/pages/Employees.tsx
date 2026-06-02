@@ -8,6 +8,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, IdcardOutli
 import api from '../services/api';
 import dayjs from 'dayjs';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 
@@ -328,36 +329,42 @@ const Employees: React.FC = () => {
                 </Col>
             </Row>
 
-            <Space style={{ marginBottom: 16 }}>
-                <Input
-                    placeholder="搜索员工姓名、编号、邮箱或手机"
-                    prefix={<SearchOutlined />}
-                    value={searchText}
-                    onChange={(e) => setSearchText(e.target.value)}
-                    style={{ width: 300 }}
-                />
-                <Select
-                    placeholder="状态筛选"
-                    style={{ width: 120 }}
-                    allowClear
-                    value={statusFilter || undefined}
-                    onChange={(value) => setStatusFilter(value || '')}
-                >
-                    <Option value="在职">在职</Option>
-                    <Option value="离职">离职</Option>
-                    <Option value="休假">休假</Option>
-                </Select>
-                <Select
-                    placeholder="部门筛选"
-                    style={{ width: 150 }}
-                    allowClear
-                    value={departmentFilter || undefined}
-                    onChange={(value) => setDepartmentFilter(value || '')}
-                >
-                    {departments.map(dept => (
-                        <Option key={dept._id} value={dept._id}>{dept.name}</Option>
-                    ))}
-                </Select>
+            <Space style={{ marginBottom: 16 }} wrap>
+                <LabeledFilterItem label="关键词：" minWidth={360}>
+                    <Input
+                        placeholder="搜索员工姓名、编号、邮箱或手机"
+                        prefix={<SearchOutlined />}
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        style={{ width: 300 }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态筛选"
+                        style={{ width: 120 }}
+                        allowClear
+                        value={statusFilter || undefined}
+                        onChange={(value) => setStatusFilter(value || '')}
+                    >
+                        <Option value="在职">在职</Option>
+                        <Option value="离职">离职</Option>
+                        <Option value="休假">休假</Option>
+                    </Select>
+                </LabeledFilterItem>
+                <LabeledFilterItem label="部门：" minWidth={240}>
+                    <Select
+                        placeholder="部门筛选"
+                        style={{ width: 150 }}
+                        allowClear
+                        value={departmentFilter || undefined}
+                        onChange={(value) => setDepartmentFilter(value || '')}
+                    >
+                        {departments.map(dept => (
+                            <Option key={dept._id} value={dept._id}>{dept.name}</Option>
+                        ))}
+                    </Select>
+                </LabeledFilterItem>
                 <Button type="primary" icon={<PlusOutlined />} onClick={handleAdd}>
                     新增员工
                 </Button>

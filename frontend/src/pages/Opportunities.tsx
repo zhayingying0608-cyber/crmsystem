@@ -21,6 +21,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import EllipsisTextCell from '../components/Tables/EllipsisTextCell';
 
 const { Option } = Select;
 
@@ -259,12 +260,16 @@ const Opportunities: React.FC = () => {
     {
       title: '机会名称',
       dataIndex: 'title',
-      key: 'title'
+      key: 'title',
+      width: 240,
+      render: (title: string) => <EllipsisTextCell text={title} fontWeight={600} />
     },
     {
       title: '客户',
       dataIndex: 'customerName',
-      key: 'customerName'
+      key: 'customerName',
+      width: 220,
+      render: (customerName: string) => <EllipsisTextCell text={customerName} />
     },
     {
       title: '预期金额',
@@ -421,11 +426,13 @@ const Opportunities: React.FC = () => {
         rowKey="_id"
         loading={loading}
         rowSelection={rowSelection}
+        tableLayout="fixed"
         pagination={{
           ...pagination,
           showSizeChanger: true,
           showTotal: (total) => `共 ${total} 条记录`
         }}
+        scroll={{ x: 1400 }}
         onChange={(pagination) => {
           setPagination(prev => ({
             ...prev,
@@ -613,4 +620,3 @@ const Opportunities: React.FC = () => {
 };
 
 export default Opportunities;
-

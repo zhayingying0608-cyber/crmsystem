@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Row, Col } from 'antd';
+import { Row, Col } from 'antd';
 import {
   PhoneOutlined,
   CheckCircleOutlined,
@@ -11,14 +11,16 @@ import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import dayjs from 'dayjs';
 import PageHeader from '../../components/PageHeader/PageHeader';
+import InsightStatCard from '../../components/Surface/InsightStatCard';
+import InsightPanel from '../../components/Surface/InsightPanel';
 
 const CHART_COLORS = ['#5b8ff9', '#5ad8a6', '#f6bd16', '#ff6b6b', '#7262fd', '#6dc8ec', '#ff9845', '#f08bb4'];
 
 const kpiConfigs = [
-  { key: 'total', title: '跟进总数', icon: <PhoneOutlined />, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { key: 'done', title: '已完成', icon: <CheckCircleOutlined />, gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' },
-  { key: 'ongoing', title: '进行中', icon: <SyncOutlined />, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-  { key: 'avgPerDay', title: '平均跟进频率', icon: <FieldTimeOutlined />, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', suffix: '次/天' },
+  { key: 'total', title: '跟进总数', icon: <PhoneOutlined />, accent: 'violet' as const },
+  { key: 'done', title: '已完成', icon: <CheckCircleOutlined />, accent: 'emerald' as const },
+  { key: 'ongoing', title: '进行中', icon: <SyncOutlined />, accent: 'cyan' as const },
+  { key: 'avgPerDay', title: '平均跟进频率', icon: <FieldTimeOutlined />, accent: 'rose' as const, suffix: '次/天' },
 ];
 
 const FollowUpAnalytics: React.FC = () => {
@@ -159,20 +161,13 @@ const FollowUpAnalytics: React.FC = () => {
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         {kpiConfigs.map((cfg) => (
           <Col xs={24} sm={12} lg={6} key={cfg.key}>
-            <Card bordered={false} style={{ background: cfg.gradient, borderRadius: 12 }} styles={{ body: { padding: '20px 24px' } }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <div>
-                  <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, marginBottom: 8 }}>{cfg.title}</div>
-                  <div style={{ color: '#fff', fontSize: 28, fontWeight: 700 }}>
-                    {kpiValues[cfg.key]}
-                    {cfg.suffix && <span style={{ fontSize: 14, fontWeight: 400, marginLeft: 4 }}>{cfg.suffix}</span>}
-                  </div>
-                </div>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, color: '#fff' }}>
-                  {cfg.icon}
-                </div>
-              </div>
-            </Card>
+            <InsightStatCard
+              accent={cfg.accent}
+              label={cfg.title}
+              value={kpiValues[cfg.key]}
+              suffix={cfg.suffix}
+              icon={cfg.icon}
+            />
           </Col>
         ))}
       </Row>
@@ -180,23 +175,23 @@ const FollowUpAnalytics: React.FC = () => {
       {/* 趋势图 */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col span={24}>
-          <Card title="跟进趋势（最近30天）" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="跟进趋势（最近30天）" loading={loading}>
             <ReactECharts option={trendOption} style={{ height: 320 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
 
       {/* 方式 + 状态 */}
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={12}>
-          <Card title="跟进方式分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="跟进方式分布" loading={loading}>
             <ReactECharts option={typeOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
         <Col xs={24} lg={12}>
-          <Card title="跟进状态分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="跟进状态分布" loading={loading}>
             <ReactECharts option={statusOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
     </div>

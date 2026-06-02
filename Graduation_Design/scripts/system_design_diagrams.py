@@ -18,75 +18,84 @@ from config import (
 # 系统功能结构图
 # ============================================================
 def generate_function_structure():
-    """系统功能结构图（树形层级展开，全黑白）"""
+    """系统功能结构图（三层模块卡片结构，全黑白）"""
     g = graphviz.Digraph(format='pdf')
     g.attr(
-        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='line',
+        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='ortho',
         label='系统功能结构图', labelloc='t',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.25', nodesep='0.20', ranksep='0.42'
+        fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
+        pad='0.18', nodesep='0.30', ranksep='0.45',
     )
 
     # 根节点
-    g.node('root', label='CRM 客户关系\n管理系统', shape='box',
+    g.node('root', label='基于数据分析的制造企业\nCRM 客户关系管理系统', shape='box',
            style='solid,bold', color='black',
-           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 5), penwidth='2.0')
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 2),
+           penwidth='2.0', margin='0.20,0.12')
 
-    # 二级模块样式
-    mod_attrs = dict(shape='box', style='rounded',
-                     color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 7),
-                     penwidth='1.5')
+    # 分组节点样式
+    group_attrs = dict(shape='box', style='rounded,bold',
+                       color='black', fontname=FONT_NAME,
+                       fontsize=str(FONT_SIZE_NORMAL + 2),
+                       penwidth='1.8', margin='0.16,0.10')
 
-    # 三级功能样式
-    func_attrs = dict(shape='box', style='rounded',
-                      color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 7),
-                      penwidth='0.8')
+    # 模块卡片样式（字号放大到 FONT_SIZE_NORMAL）
+    mod_attrs = dict(shape='record', style='rounded',
+                     color='black', fontname=FONT_NAME,
+                     fontsize=str(FONT_SIZE_NORMAL),
+                     penwidth='1.3', margin='0.14,0.09')
 
-    edge_attrs = dict(color=TEXT_COLOR, penwidth='1.0', arrowsize='0.7')
+    edge_attrs = dict(color=TEXT_COLOR, penwidth='1.1', arrowsize='0.7')
 
     modules = {
         'm1': ('客户管理', ['信息维护', '分类管理', '价值评估', '搜索筛选', '导入导出']),
         'm2': ('订单管理', ['订单创建', '状态流转', '金额计算', '车辆信息', '付款跟踪']),
         'm3': ('产品管理', ['产品信息', '分类管理', '规格参数', '价格成本']),
         'm4': ('库存管理', ['出入库', '库存调整', '变动历史', '库存预警']),
-        'm5': ('合同管理', ['合同维护', '状态跟踪', '付款计划', '到期提醒']),
+        'm5': ('合同管理', ['合同维护', '状态跟踪', '付款计划', '日期维护']),
         'm6': ('销售机会', ['机会创建', '阶段推进', '负责分配', '转化分析']),
         'm7': ('任务管理', ['任务分配', '优先级', '进度跟踪', '关联对象']),
-        'm8': ('数据分析', ['销售趋势', '客户价值', '价格分布', '车型热度', '趋势预测']),
-        'm9': ('系统管理', ['用户认证', '角色权限', '审计日志', '数据备份']),
+        'm8': ('数据分析', ['销售趋势', '客户细分', '价格分布', '车型热度', '趋势预测']),
+        'm9': ('系统管理', ['用户认证', '角色权限', '审计日志', '组织管理']),
     }
-    module_rows = [
-        ['m1', 'm2', 'm3'],
-        ['m4', 'm5', 'm6'],
-        ['m7', 'm8', 'm9'],
-    ]
+    groups = {
+        'g1': ('核心业务模块', ['m1', 'm2', 'm6']),
+        'g2': ('业务支撑模块', ['m3', 'm4', 'm5', 'm7']),
+        'g3': ('分析与系统模块', ['m8', 'm9']),
+    }
 
-    for mid, (mname, funcs) in modules.items():
-        g.node(mid, label=mname, **mod_attrs)
-        for i, fname in enumerate(funcs):
-            fid = f'{mid}_f{i}'
-            g.node(fid, label=fname, **func_attrs)
-            g.edge(mid, fid, **edge_attrs)
+    for gid, (gname, mids) in groups.items():
+        g.node(gid, label=gname, **group_attrs)
+        g.edge('root', gid, **edge_attrs)
+        for mid in mids:
+            mname, funcs = modules[mid]
+            func_lines = '\\l'.join(funcs) + '\\l'
+            g.node(mid, label=f'{{{mname}|{func_lines}}}', **mod_attrs)
+            g.edge(gid, mid, **edge_attrs)
 
-    for row in module_rows:
+    with g.subgraph() as r:
+        r.attr(rank='same')
+        for gid in groups:
+            r.node(gid)
+
+    for mids in [groups['g1'][1], groups['g2'][1], groups['g3'][1]]:
         with g.subgraph() as r:
             r.attr(rank='same')
-            for mid in row:
+            for mid in mids:
                 r.node(mid)
 
-    for mid in module_rows[0]:
-        g.edge('root', mid, **edge_attrs)
-    for mid in module_rows[1] + module_rows[2]:
-        g.edge('root', mid, constraint='false', **edge_attrs)
-
-    for left, right in [('m1', 'm2'), ('m2', 'm3'),
-                        ('m4', 'm5'), ('m5', 'm6'),
-                        ('m7', 'm8'), ('m8', 'm9')]:
-        g.edge(left, right, style='invis', weight='6')
-    for upper, lower in [('m3', 'm4'), ('m6', 'm7')]:
-        g.edge(upper, lower, style='invis', weight='10')
+    # 用不可见边控制三组从左到右排列，减少 Graphviz 自动布局抖动。
+    g.edge('g1', 'g2', style='invis', weight='8')
+    g.edge('g2', 'g3', style='invis', weight='8')
+    for left, right in [('m1', 'm2'), ('m2', 'm6'),
+                        ('m3', 'm4'), ('m4', 'm5'), ('m5', 'm7'),
+                        ('m8', 'm9')]:
+        g.edge(left, right, style='invis', weight='5')
 
     output_path = OUTPUT_DIR / 'function_structure.png'
+    g.format = 'pdf'
+    g.render(get_render_stem(output_path), cleanup=True)
+    g.format = 'png'
     g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] function_structure.png")
 
@@ -235,10 +244,10 @@ def generate_module_overview():
     """核心模块结构图（功能模块 + 公共服务，业务模块经公共服务访问数据库）"""
     g = graphviz.Digraph(format='pdf')
     g.attr(
-        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='line',
+        rankdir='TB', dpi=GRAPHVIZ_DPI, bgcolor='white', splines='ortho',
         label='系统核心模块结构图', labelloc='t',
         fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE),
-        pad='0.35', nodesep='0.28', ranksep='0.55',
+        pad='0.35', nodesep='0.32', ranksep='0.65',
         compound='true'
     )
 
@@ -266,7 +275,7 @@ def generate_module_overview():
         for mid, mlabel in modules:
             c.node(mid, label=mlabel, **mod_attrs)
 
-        # 排成 3 行 3 列
+        # 排成 3 行 3 列，避免单行过宽
         with c.subgraph() as r:
             r.attr(rank='same')
             r.node('m_customer'); r.node('m_order'); r.node('m_product')
@@ -276,6 +285,11 @@ def generate_module_overview():
         with c.subgraph() as r:
             r.attr(rank='same')
             r.node('m_task'); r.node('m_analytics'); r.node('m_system')
+
+    # 统一路由层
+    g.node('api', label='统一 REST API 路由层\n(请求分发 / 参数解析 / 响应封装)',
+           shape='box', style='rounded', color='black',
+           fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL), penwidth='1.4')
 
     # 公共服务层
     with g.subgraph(name='cluster_common') as c:
@@ -287,39 +301,46 @@ def generate_module_overview():
                          color='black', fontname=FONT_NAME, fontsize=str(FONT_SIZE_NORMAL - 3),
                          penwidth='1.2')
 
-        c.node('s_auth', label='JWT 认证', **svc_attrs)
-        c.node('s_audit', label='操作日志', **svc_attrs)
-        c.node('s_error', label='错误处理', **svc_attrs)
+        c.node('s_auth', label='JWT认证', **svc_attrs)
         c.node('s_validate', label='数据校验', **svc_attrs)
+        c.node('s_error', label='错误处理', **svc_attrs)
+        c.node('s_audit', label='操作日志', **svc_attrs)
 
         with c.subgraph() as r:
             r.attr(rank='same')
-            r.node('s_auth'); r.node('s_audit')
-            r.node('s_error'); r.node('s_validate')
+            r.node('s_auth'); r.node('s_validate')
+            r.node('s_error'); r.node('s_audit')
 
     # 数据库
     g.node('db', label='MongoDB 数据库\n(9 核心集合 + 7 辅助集合)',
            shape='cylinder', style='solid', color='black',
            fontname=FONT_NAME, fontsize=str(FONT_SIZE_TITLE - 4), penwidth='1.4')
 
-    edge_attrs = dict(color=TEXT_COLOR, penwidth='1.0', arrowsize='0.7')
+    edge_attrs = dict(color=TEXT_COLOR, penwidth='1.1', arrowsize='0.7')
 
-    # 业务模块 → 公共服务（横切，虚线）
+    # 业务模块 → 统一路由层。多条线汇聚到一个节点，避免模块直接连到多个公共服务造成交叉。
     for mid in ['m_customer', 'm_order', 'm_product', 'm_inventory',
                 'm_contract', 'm_opportunity', 'm_task', 'm_analytics',
                 'm_system']:
-        g.edge(mid, 's_auth', style='dashed', color='black', penwidth='0.8',
-               arrowsize='0.5')
+        g.edge(mid, 'api', color='black', penwidth='0.8', arrowsize='0.5')
 
-    # 业务模块 → 数据库（实线）
-    for mid in ['m_customer', 'm_order', 'm_product', 'm_inventory',
-                'm_contract', 'm_opportunity', 'm_task', 'm_analytics']:
-        g.edge(mid, 'db', **edge_attrs)
+    # API 层依次经过公共服务并访问数据库
+    g.edge('api', 's_auth', style='dashed', color='black', penwidth='0.9',
+           arrowsize='0.6')
+    g.edge('api', 's_validate', style='dashed', color='black', penwidth='0.9',
+           arrowsize='0.6')
+    g.edge('api', 's_error', style='dashed', color='black', penwidth='0.9',
+           arrowsize='0.6')
+    g.edge('api', 's_audit', style='dashed', color='black', penwidth='0.9',
+           arrowsize='0.6')
 
-    # 操作日志 → 数据库（日志服务确实写库）
+    g.edge('api', 'db', **edge_attrs)
     g.edge('s_audit', 'db', **edge_attrs)
 
     output_path = OUTPUT_DIR / 'impl_module_overview.png'
+    g.format = 'pdf'
+    g.render(get_render_stem(output_path), cleanup=True)
+    g.format = 'png'
     g.render(get_render_stem(output_path), cleanup=True)
     print(f"  [OK] impl_module_overview.png")
 

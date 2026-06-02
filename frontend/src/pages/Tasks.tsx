@@ -20,6 +20,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 
@@ -370,64 +371,72 @@ const Tasks: React.FC = () => {
       />
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <Space wrap>
-          <Input
-            placeholder="搜索任务标题或描述"
-            prefix={<SearchOutlined />}
-            style={{ width: 300 }}
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-            allowClear
-          />
-          <Select
-            placeholder="任务状态"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.status}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, status: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="待处理">待处理</Option>
-            <Option value="进行中">进行中</Option>
-            <Option value="已完成">已完成</Option>
-            <Option value="已取消">已取消</Option>
-          </Select>
-          <Select
-            placeholder="优先级"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.priority}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, priority: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="低">低</Option>
-            <Option value="中">中</Option>
-            <Option value="高">高</Option>
-            <Option value="紧急">紧急</Option>
-          </Select>
-          <Select
-            placeholder="任务类型"
-            style={{ width: 150 }}
-            allowClear
-            value={filters.type}
-            onChange={(value) => {
-              setFilters(prev => ({ ...prev, type: value || '' }));
-              setPagination(prev => ({ ...prev, current: 1 }));
-            }}
-          >
-            <Option value="客户跟进">客户跟进</Option>
-            <Option value="合同处理">合同处理</Option>
-            <Option value="订单处理">订单处理</Option>
-            <Option value="产品开发">产品开发</Option>
-            <Option value="会议">会议</Option>
-            <Option value="其他">其他</Option>
-          </Select>
+          <LabeledFilterItem label="关键词：" minWidth={360}>
+            <Input
+              placeholder="搜索任务标题或描述"
+              prefix={<SearchOutlined />}
+              style={{ width: 300 }}
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+              allowClear
+            />
+          </LabeledFilterItem>
+          <LabeledFilterItem label="任务状态：" minWidth={230}>
+            <Select
+              placeholder="任务状态"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.status}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, status: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="待处理">待处理</Option>
+              <Option value="进行中">进行中</Option>
+              <Option value="已完成">已完成</Option>
+              <Option value="已取消">已取消</Option>
+            </Select>
+          </LabeledFilterItem>
+          <LabeledFilterItem label="优先级：" minWidth={230}>
+            <Select
+              placeholder="优先级"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.priority}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, priority: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="低">低</Option>
+              <Option value="中">中</Option>
+              <Option value="高">高</Option>
+              <Option value="紧急">紧急</Option>
+            </Select>
+          </LabeledFilterItem>
+          <LabeledFilterItem label="任务类型：" minWidth={230}>
+            <Select
+              placeholder="任务类型"
+              style={{ width: 150 }}
+              allowClear
+              value={filters.type}
+              onChange={(value) => {
+                setFilters(prev => ({ ...prev, type: value || '' }));
+                setPagination(prev => ({ ...prev, current: 1 }));
+              }}
+            >
+              <Option value="客户跟进">客户跟进</Option>
+              <Option value="合同处理">合同处理</Option>
+              <Option value="订单处理">订单处理</Option>
+              <Option value="产品开发">产品开发</Option>
+              <Option value="会议">会议</Option>
+              <Option value="其他">其他</Option>
+            </Select>
+          </LabeledFilterItem>
           {selectedRowKeys.length > 0 && (
             <Space>
               <Popconfirm
@@ -636,4 +645,3 @@ const Tasks: React.FC = () => {
 };
 
 export default Tasks;
-

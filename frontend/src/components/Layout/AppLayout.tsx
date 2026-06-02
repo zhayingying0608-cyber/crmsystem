@@ -39,6 +39,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import AIAssistant from '../AIAssistant/AIAssistant';
 import { shadcnPalette, accents } from '../../theme/shadcnTheme';
+import { getRoleLabel, hasRouteAccess } from '../../access/roleAccess';
 
 const { Header, Sider, Content } = Layout;
 
@@ -52,6 +53,8 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout } = useAuth();
+
+  const roleLabel = getRoleLabel(user?.role, user?.roleName);
 
   const menuItems = [
     { key: '/', icon: <DashboardOutlined />, label: '仪表盘' },
@@ -114,6 +117,17 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       ],
     },
   ];
+
+  const filteredMenuItems = menuItems
+    .map((item) => {
+      if ('children' in item && item.children) {
+        const children = item.children.filter((child) => hasRouteAccess(user?.role, child.key));
+        return children.length > 0 ? { ...item, children } : null;
+      }
+
+      return hasRouteAccess(user?.role, item.key) ? item : null;
+    })
+    .filter(Boolean);
 
   const userMenuItems = [
     {
@@ -194,7 +208,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           mode="inline"
           theme="light"
           selectedKeys={[location.pathname]}
-          items={menuItems}
+          items={filteredMenuItems}
           onClick={({ key }) => {
             if (!key.startsWith('/')) return;
             navigate(key);
@@ -259,6 +273,23 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 }}
               />
               在线
+            </span>
+            <span
+              data-testid="role-pill"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '3px 10px',
+                borderRadius: 999,
+                background: accents.violet.soft,
+                color: accents.violet.deep,
+                border: `1px solid ${accents.violet.ring}`,
+                fontSize: 11.5,
+                fontWeight: 600,
+                lineHeight: 1.2,
+              }}
+            >
+              {roleLabel}
             </span>
           </Space>
 

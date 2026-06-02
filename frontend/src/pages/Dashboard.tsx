@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Row, Col, Card, Spin, message, Tag, Progress } from 'antd';
+import { Row, Col, Card, Spin, message, Progress } from 'antd';
 import {
   UserOutlined,
   ShoppingCartOutlined,
   DollarOutlined,
   RiseOutlined,
-  ArrowUpOutlined,
-  ArrowDownOutlined,
   CrownFilled,
   TrophyFilled,
   FireFilled,
@@ -107,16 +105,6 @@ const Dashboard: React.FC = () => {
   const overview = data?.overview || {};
   const avgOrderAmount = overview.totalOrders > 0
     ? overview.totalRevenue / overview.totalOrders
-    : 0;
-
-  const customerGrowth = data?.trends?.customerGrowth || [];
-  const yearsCount = customerGrowth.length;
-  const totalNewCustomers = customerGrowth.reduce((sum: number, item: any) => sum + (item.count || 0), 0);
-  const avgYearlyNew = yearsCount ? totalNewCustomers / yearsCount : 0;
-  const lastYear = customerGrowth[yearsCount - 1];
-  const prevYear = customerGrowth[yearsCount - 2];
-  const yearGrowthRate = prevYear && prevYear.count > 0
-    ? ((lastYear.count - prevYear.count) / prevYear.count) * 100
     : 0;
 
   const kpiValues: Record<string, number> = {
@@ -297,52 +285,6 @@ const Dashboard: React.FC = () => {
       },
       label: { show: true, position: 'right', color: '#666', formatter: '{c} 家' },
       data: sortedIndustry.map((item: any) => item.count),
-    }],
-  };
-
-  // 5. 客户增长趋势 - 面积图
-  const customerGrowthOption = {
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(255,255,255,0.95)',
-      borderColor: '#eee',
-      borderWidth: 1,
-      textStyle: { color: '#333' },
-    },
-    grid: { top: 20, right: 20, bottom: 30, left: 50 },
-    xAxis: {
-      type: 'category',
-      data: customerGrowth.map((item: any) => `${item._id.year}年`),
-      axisLine: { lineStyle: { color: '#e0e0e0' } },
-      axisLabel: { color: '#999' },
-      boundaryGap: false,
-    },
-    yAxis: {
-      type: 'value',
-      name: '新增客户数',
-      nameTextStyle: { color: '#999' },
-      splitLine: { lineStyle: { color: '#f0f0f0', type: 'dashed' } },
-      axisLabel: { color: '#999' },
-    },
-    series: [{
-      name: '新增客户',
-      type: 'line',
-      smooth: true,
-      symbol: 'circle',
-      symbolSize: 10,
-      lineStyle: { width: 3, color: COLORS.purple },
-      itemStyle: { color: COLORS.purple, borderWidth: 3, borderColor: '#fff' },
-      areaStyle: {
-        color: {
-          type: 'linear',
-          x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(114,98,253,0.3)' },
-            { offset: 1, color: 'rgba(114,98,253,0.02)' },
-          ],
-        },
-      },
-      data: customerGrowth.map((item: any) => item.count),
     }],
   };
 
@@ -565,77 +507,6 @@ const Dashboard: React.FC = () => {
             styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }}
           >
             <ReactECharts option={industryOption} style={{ height: 360 }} />
-          </Card>
-        </Col>
-      </Row>
-
-      {/* 客户增长趋势 */}
-      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
-        <Col span={24}>
-          <Card
-            title="客户增长趋势"
-            variant="outlined"
-            style={{ borderRadius: 12 }}
-            styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }}
-            extra={
-              yearsCount > 1 && (
-                <Tag
-                  color={yearGrowthRate >= 0 ? 'green' : 'red'}
-                  icon={yearGrowthRate >= 0 ? <ArrowUpOutlined /> : <ArrowDownOutlined />}
-                  style={{ fontSize: 13, padding: '2px 10px' }}
-                >
-                  同比 {yearGrowthRate.toFixed(1)}%
-                </Tag>
-              )
-            }
-          >
-            <Row gutter={24}>
-              <Col xs={24} md={16}>
-                <ReactECharts option={customerGrowthOption} style={{ height: 300 }} />
-              </Col>
-              <Col xs={24} md={8}>
-                <div style={{
-                  display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: 14, padding: '20px 0',
-                }}>
-                  {[
-                    { label: '累计新增客户', value: totalNewCustomers, suffix: '位', accent: accents.violet },
-                    { label: '年均新增', value: avgYearlyNew.toFixed(1), suffix: '位/年', accent: accents.indigo },
-                    { label: '最近一年新增', value: lastYear?.count || 0, suffix: '位', accent: accents.emerald },
-                  ].map((s) => (
-                    <div
-                      key={s.label}
-                      style={{
-                        background: s.accent.soft,
-                        border: `1px solid ${s.accent.ring}`,
-                        borderRadius: 10,
-                        padding: '14px 18px',
-                        position: 'relative',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      <div
-                        aria-hidden
-                        style={{
-                          position: 'absolute',
-                          left: 0, top: 0, bottom: 0,
-                          width: 3,
-                          background: s.accent.base,
-                        }}
-                      />
-                      <div style={{ color: s.accent.deep, fontSize: 12.5, marginBottom: 4, fontWeight: 500 }}>
-                        {s.label}
-                      </div>
-                      <div style={{ fontSize: 24, fontWeight: 700, color: shadcnPalette.foreground, letterSpacing: '-0.02em' }}>
-                        {s.value}{' '}
-                        <span style={{ fontSize: 12.5, fontWeight: 400, color: shadcnPalette.mutedForeground }}>
-                          {s.suffix}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Col>
-            </Row>
           </Card>
         </Col>
       </Row>

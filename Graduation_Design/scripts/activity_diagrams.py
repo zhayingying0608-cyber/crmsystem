@@ -88,64 +88,84 @@ def generate_customer_activity():
     """客户管理活动图"""
     g = _new_graph('客户管理活动图')
 
+    # ── 节点 ──────────────────────────────────────────
     n_start(g, 'start')
     n_action(g, 'enter', '进入客户管理页面')
     n_decision(g, 'op', '操作类型?')
 
     # 新增分支
-    n_action(g, 'fill', '填写客户信息')
-    n_decision(g, 'valid', '校验通过?')
-    n_action(g, 'submit', '提交后端保存')
-    n_action(g, 'evalAdd', '自动评估客户价值')
-    n_action(g, 'showError', '提示校验错误')
+    n_action(g, 'fill',      '填写客户信息')
+    n_decision(g, 'valid',   '校验通过?')
+    n_action(g, 'showError', '提示校验错误\n重新填写')
+    n_action(g, 'submit',    '提交后端保存')
+    n_action(g, 'evalAdd',   '记录客户基础分类')
 
     # 编辑分支
-    n_action(g, 'modify', '修改客户信息')
+    n_action(g, 'modify',       '修改客户信息')
     n_action(g, 'updateSubmit', '提交更新')
-    n_action(g, 'evalEdit', '重新评估客户价值')
+    n_action(g, 'evalEdit',     '更新客户分类信息')
 
     # 删除分支
-    n_action(g, 'confirm', '弹出确认对话框')
-    n_decision(g, 'related', '存在关联订单?')
-    n_action(g, 'reject', '拒绝删除\n（提示有关联）')
+    n_action(g, 'confirm',  '弹出确认对话框')
+    n_decision(g, 'related','存在关联订单?')
+    n_action(g, 'reject',   '拒绝删除\n（提示有关联）')
     n_action(g, 'doDelete', '执行删除')
 
-    # 汇聚
+    # 汇聚后
     n_merge(g, 'm1')
     n_action(g, 'refresh', '刷新客户列表')
-    n_action(g, 'audit', '写入审计日志')
+    n_action(g, 'audit',   '写入审计日志')
     n_end(g, 'end')
 
+    # ── 同行约束：三条分支平行展开 ─────────────────────
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('fill'); s.node('modify'); s.node('confirm')
+
+    # ── 边 ────────────────────────────────────────────
     e(g, 'start', 'enter')
     e(g, 'enter', 'op')
-    e(g, 'op', 'fill', '新增')
-    e(g, 'op', 'modify', '编辑')
+    e(g, 'op', 'fill',    '新增')
+    e(g, 'op', 'modify',  '编辑')
     e(g, 'op', 'confirm', '删除')
 
-    e(g, 'fill', 'valid')
-    e(g, 'valid', 'submit', '通过')
-    e(g, 'valid', 'showError', '失败')
-    e(g, 'showError', 'fill', '重新填写')
+    # 新增流程
+    e(g, 'fill',      'valid')
+    e(g, 'valid',     'submit',    '通过')
+    e(g, 'valid',     'showError', '失败')
+    # 校验失败：回到填写（constraint=false 避免引入额外空行）
+    g.edge('showError', 'fill', label='  重新填写  ',
+           constraint='false',
+           style='dashed',
+           color=TEXT_COLOR,
+           fontname=FONT_NAME,
+           fontsize=str(FONT_SIZE_NORMAL - 3),
+           penwidth='1.1', arrowsize='0.85')
     e(g, 'submit', 'evalAdd')
 
-    e(g, 'modify', 'updateSubmit')
+    # 编辑流程
+    e(g, 'modify',       'updateSubmit')
     e(g, 'updateSubmit', 'evalEdit')
 
+    # 删除流程
     e(g, 'confirm', 'related')
-    e(g, 'related', 'reject', '是')
+    e(g, 'related', 'reject',   '是')
     e(g, 'related', 'doDelete', '否')
 
-    e(g, 'evalAdd', 'm1')
-    e(g, 'evalEdit', 'm1')
-    e(g, 'doDelete', 'm1')
-    e(g, 'reject', 'm1')
+    # 汇聚
+    e(g, 'evalAdd',   'm1')
+    e(g, 'evalEdit',  'm1')
+    e(g, 'doDelete',  'm1')
+    e(g, 'reject',    'm1')
 
-    e(g, 'm1', 'refresh')
+    e(g, 'm1',     'refresh')
     e(g, 'refresh', 'audit')
-    e(g, 'audit', 'end')
+    e(g, 'audit',   'end')
 
     output = get_output_path('customer', 'activity')
-    g.render(get_render_stem(output), cleanup=True)
+    for fmt in ('pdf', 'png'):
+        g.format = fmt
+        g.render(get_render_stem(output), cleanup=True)
     print(f"  [OK] {output.name}")
 
 
@@ -162,7 +182,7 @@ def generate_order_activity():
     n_action(g, 'fix', '提示错误并修正')
     n_action(g, 'save', '保存订单（待确认）')
     n_action(g, 'updateStat', '更新客户统计信息')
-    n_action(g, 'reEval', '触发客户价值重评估')
+    n_action(g, 'reEval', '支撑客户价值分析')
     n_action(g, 'audit', '写入审计日志')
     n_end(g, 'end')
 

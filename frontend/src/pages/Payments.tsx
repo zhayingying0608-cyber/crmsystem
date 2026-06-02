@@ -22,6 +22,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, DollarOutlined } from '@ant
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -324,45 +325,51 @@ const Payments: React.FC = () => {
                         批量删除 ({selectedRowKeys.length})
                     </Button>
                 </Popconfirm>
-                <Search
-                    placeholder="搜索回款编号、客户或交易号"
-                    allowClear
-                    style={{ width: 280 }}
-                    onSearch={value => {
-                        setSearchText(value);
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                />
-                <Select
-                    placeholder="状态"
-                    allowClear
-                    style={{ width: 120 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, status: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="待确认">待确认</Option>
-                    <Option value="已确认">已确认</Option>
-                    <Option value="已完成">已完成</Option>
-                    <Option value="已退款">已退款</Option>
-                </Select>
-                <Select
-                    placeholder="支付方式"
-                    allowClear
-                    style={{ width: 120 }}
-                    onChange={value => {
-                        setFilters(prev => ({ ...prev, paymentMethod: value || '' }));
-                        setPagination(prev => ({ ...prev, current: 1 }));
-                    }}
-                >
-                    <Option value="现金">现金</Option>
-                    <Option value="银行转账">银行转账</Option>
-                    <Option value="支票">支票</Option>
-                    <Option value="信用卡">信用卡</Option>
-                    <Option value="支付宝">支付宝</Option>
-                    <Option value="微信支付">微信支付</Option>
-                </Select>
+                <LabeledFilterItem label="关键词：" minWidth={340}>
+                    <Search
+                        placeholder="搜索回款编号、客户或交易号"
+                        allowClear
+                        style={{ width: 280 }}
+                        onSearch={value => {
+                            setSearchText(value);
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    />
+                </LabeledFilterItem>
+                <LabeledFilterItem label="状态：" minWidth={200}>
+                    <Select
+                        placeholder="状态"
+                        allowClear
+                        style={{ width: 120 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, status: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="待确认">待确认</Option>
+                        <Option value="已确认">已确认</Option>
+                        <Option value="已完成">已完成</Option>
+                        <Option value="已退款">已退款</Option>
+                    </Select>
+                </LabeledFilterItem>
+                <LabeledFilterItem label="支付方式：" minWidth={230}>
+                    <Select
+                        placeholder="支付方式"
+                        allowClear
+                        style={{ width: 120 }}
+                        onChange={value => {
+                            setFilters(prev => ({ ...prev, paymentMethod: value || '' }));
+                            setPagination(prev => ({ ...prev, current: 1 }));
+                        }}
+                    >
+                        <Option value="现金">现金</Option>
+                        <Option value="银行转账">银行转账</Option>
+                        <Option value="支票">支票</Option>
+                        <Option value="信用卡">信用卡</Option>
+                        <Option value="支付宝">支付宝</Option>
+                        <Option value="微信支付">微信支付</Option>
+                    </Select>
+                </LabeledFilterItem>
             </Space>
 
             <Table

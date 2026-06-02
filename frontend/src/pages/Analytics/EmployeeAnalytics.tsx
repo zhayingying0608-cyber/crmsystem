@@ -10,6 +10,7 @@ import {
 import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import PageHeader from '../../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../../components/Filters/LabeledFilterItem';
 
 const CHART_COLORS = ['#5b8ff9', '#5ad8a6', '#f6bd16', '#ff6b6b', '#7262fd', '#6dc8ec', '#ff9845', '#f08bb4'];
 
@@ -204,17 +205,19 @@ const EmployeeAnalytics: React.FC = () => {
       {/* 筛选器 */}
       <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
         <FilterOutlined style={{ color: '#999' }} />
-        <Select
-          placeholder="选择部门筛选"
-          style={{ width: 220 }}
-          allowClear
-          value={department || undefined}
-          onChange={(val) => setDepartment(val || '')}
-        >
-          {departments.map(dept => (
-            <Select.Option key={dept._id} value={dept._id}>{dept.name}</Select.Option>
-          ))}
-        </Select>
+        <LabeledFilterItem label="部门：" minWidth={300}>
+          <Select
+            placeholder="选择部门筛选"
+            style={{ width: 220 }}
+            allowClear
+            value={department || undefined}
+            onChange={(val) => setDepartment(val || '')}
+          >
+            {departments.map(dept => (
+              <Select.Option key={dept._id} value={dept._id}>{dept.name}</Select.Option>
+            ))}
+          </Select>
+        </LabeledFilterItem>
       </div>
 
       {/* TOP10 横向柱状图 + 雷达图 */}

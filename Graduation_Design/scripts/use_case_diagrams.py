@@ -88,7 +88,7 @@ def generate_customer_use_case():
         ('uc_delete', '删除客户'),
         ('uc_import', '批量导入客户'),
         ('uc_export', '导出客户数据'),
-        ('uc_value', '客户价值评估'),
+        ('uc_value', '客户价值查看'),
     ]
     for uc_id, label in use_cases:
         add_use_case(g, uc_id, label)
@@ -235,7 +235,7 @@ def generate_contract_use_case():
         ('uc_sign', '签署合同'),
         ('uc_status', '更新合同状态'),
         ('uc_payment', '付款计划管理'),
-        ('uc_expire', '到期提醒'),
+        ('uc_expire', '到期日期维护'),
         ('uc_export', '导出合同数据'),
     ]
     for uc_id, label in use_cases:
@@ -251,7 +251,7 @@ def generate_contract_use_case():
     add_association(g, 'admin', 'uc_export')
 
     add_include(g, 'uc_create', 'uc_payment')
-    # 到期提醒是查看列表的扩展用例
+    # 到期日期维护是查看列表的扩展用例
     add_extend(g, 'uc_expire', 'uc_list')
 
     output = get_output_path('contract', 'use_case')

@@ -99,26 +99,8 @@ def add_dependency(g, from_id, to_id, label='use'):
 # 各模块类图
 # ============================================================
 def generate_customer_class():
-    """客户管理类图"""
+    """客户管理类图（参照数据分析类图风格：精简内容 + 横向布局）"""
     g = create_class_graph('客户管理模块类图')
-
-    add_class_node(g, 'Customer', 'Customer', [
-        ('+', 'name', 'String'),
-        ('+', 'company', 'String'),
-        ('+', 'email', 'String'),
-        ('+', 'phone', 'String'),
-        ('+', 'industry', 'String'),
-        ('+', 'customerType', 'String'),
-        ('+', 'customerValue', 'String'),
-        ('+', 'totalOrders', 'Number'),
-        ('+', 'totalAmount', 'Number'),
-    ], [
-        ('+', 'create()', 'void'),
-        ('+', 'update()', 'void'),
-        ('+', 'delete()', 'void'),
-        ('+', 'search()', 'List'),
-        ('+', 'evaluateValue()', 'void'),
-    ])
 
     add_class_node(g, 'CustomerRoute', 'CustomerRoute', [
         ('-', 'router', 'Router'),
@@ -128,9 +110,18 @@ def generate_customer_class():
         ('+', 'create()', 'Response'),
         ('+', 'update()', 'Response'),
         ('+', 'delete()', 'Response'),
-        ('+', 'batchDelete()', 'Response'),
-        ('+', 'export()', 'Response'),
-        ('+', 'import()', 'Response'),
+    ])
+
+    add_class_node(g, 'Customer', 'Customer', [
+        ('+', 'name', 'String'),
+        ('+', 'company', 'String'),
+        ('+', 'email', 'String'),
+        ('+', 'customerType', 'String'),
+        ('+', 'customerValue', 'String'),
+    ], [
+        ('+', 'create()', 'void'),
+        ('+', 'update()', 'void'),
+        ('+', 'evaluateValue()', 'void'),
     ])
 
     add_class_node(g, 'AuthMiddleware', 'AuthMiddleware', [
@@ -140,27 +131,33 @@ def generate_customer_class():
         ('+', 'checkRole()', 'void'),
     ])
 
-    # 路由层调用模型 → 依赖
+    # 路由层依赖模型
     add_dependency(g, 'CustomerRoute', 'Customer', 'use')
     add_dependency(g, 'CustomerRoute', 'AuthMiddleware', 'use')
 
+    # 底部两个类并排
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('Customer')
+        s.node('AuthMiddleware')
+
     output = get_output_path('customer', 'class')
-    g.render(get_render_stem(output), cleanup=True)
+    for fmt in ('pdf', 'png'):
+        g.format = fmt
+        g.render(get_render_stem(output), cleanup=True)
     print(f"  [OK] {output.name}")
 
 
 def generate_order_class():
-    """订单管理类图"""
+    """订单管理类图（参照数据分析类图风格：与图19大小一致）"""
     g = create_class_graph('订单管理模块类图')
 
     add_class_node(g, 'Order', 'Order', [
         ('+', 'orderNumber', 'String'),
         ('+', 'customerId', 'ObjectId'),
-        ('+', 'customerName', 'String'),
         ('+', 'products', 'Array'),
         ('+', 'totalAmount', 'Number'),
         ('+', 'status', 'String'),
-        ('+', 'paymentStatus', 'String'),
         ('+', 'vehicleInfo', 'Object'),
     ], [
         ('+', 'create()', 'void'),
@@ -173,8 +170,6 @@ def generate_order_class():
         ('+', 'model', 'String'),
         ('+', 'year', 'Number'),
         ('+', 'fuelType', 'String'),
-        ('+', 'miles', 'String'),
-        ('+', 'condition', 'String'),
         ('+', 'priceRange', 'String'),
     ], [
         ('+', 'validate()', 'Boolean'),
@@ -196,15 +191,22 @@ def generate_order_class():
         ('+', 'updateSales()', 'void'),
     ])
 
-    # 订单组合车辆信息（嵌套文档）
+    # 关系
     add_composition(g, 'Order', 'VehicleInfo', tail_mult='1', head_mult='1')
-    # 订单关联客户（多对一）
     add_assoc(g, 'Order', 'Customer', tail_mult='*', head_mult='1', label='归属')
-    # 订单关联产品（多对多）
-    add_assoc(g, 'Order', 'Product', tail_mult='*', head_mult='*', label='包含')
+    add_assoc(g, 'Order', 'Product',  tail_mult='*', head_mult='*', label='包含')
+
+    # 底部三个类并排（与图19一致）
+    with g.subgraph() as s:
+        s.attr(rank='same')
+        s.node('VehicleInfo')
+        s.node('Customer')
+        s.node('Product')
 
     output = get_output_path('order', 'class')
-    g.render(get_render_stem(output), cleanup=True)
+    for fmt in ('pdf', 'png'):
+        g.format = fmt
+        g.render(get_render_stem(output), cleanup=True)
     print(f"  [OK] {output.name}")
 
 

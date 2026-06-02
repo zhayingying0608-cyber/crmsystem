@@ -2,7 +2,36 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const Employee = require('../models/Employee');
 const { body, validationResult } = require('express-validator');
+
+const buildAuthPayload = async (user) => {
+  let employeeId = user.employeeId?.toString();
+  let roleName = '';
+
+  if (!employeeId) {
+    const employee = await Employee.findOne({ email: user.email }).select('_id roleName departmentName');
+    if (employee) {
+      user.employeeId = employee._id;
+      await user.save();
+      employeeId = employee._id.toString();
+      roleName = employee.roleName || '';
+    }
+  } else {
+    const employee = await Employee.findById(user.employeeId).select('roleName');
+    roleName = employee?.roleName || '';
+  }
+
+  return {
+    id: user._id,
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    roleName,
+    employeeId,
+    name: user.name
+  };
+};
 
 // 注册
 router.post('/register', [
@@ -35,12 +64,7 @@ router.post('/register', [
     res.status(201).json({
       message: '注册成功',
       token,
-      user: {
-        id: user._id,
-        username: user.username,
-        email: user.email,
-        role: user.role
-      }
+      user: await buildAuthPayload(user)
     });
   } catch (error) {
     res.status(500).json({ message: '注册失败', error: error.message });
@@ -79,13 +103,7 @@ router.post('/login', [
     res.json({
       message: '登录成功',
       token,
-      user: {
-        id: user._id,
-        username: user.username,
-        email: user.email,
-        role: user.role,
-        name: user.name
-      }
+      user: await buildAuthPayload(user)
     });
   } catch (error) {
     res.status(500).json({ message: '登录失败', error: error.message });
@@ -93,4 +111,3 @@ router.post('/login', [
 });
 
 module.exports = router;
-

@@ -1,5 +1,4 @@
 // PageHeader 业务页头组件回归测试
-import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { TeamOutlined } from '@ant-design/icons';
 import { renderWithProviders, screen } from '../../test/utils';

@@ -19,6 +19,8 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, SearchOutlined, EyeOutlined
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import StandardFormModal from '../components/Forms/StandardFormModal';
+import { Tooltip } from 'antd';
 
 const { Option } = Select;
 
@@ -221,22 +223,52 @@ const Customers: React.FC = () => {
     {
       title: '客户姓名',
       dataIndex: 'name',
-      key: 'name'
+      key: 'name',
+      width: 120
     },
     {
       title: '公司名称',
       dataIndex: 'company',
-      key: 'company'
+      key: 'company',
+      width: 260,
+      render: (company: string) => (
+        <Tooltip title={company}>
+          <div
+            style={{
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}
+          >
+            {company}
+          </div>
+        </Tooltip>
+      )
     },
     {
       title: '邮箱',
       dataIndex: 'email',
-      key: 'email'
+      key: 'email',
+      width: 240,
+      render: (email: string) => (
+        <Tooltip title={email}>
+          <div
+            style={{
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}
+          >
+            {email}
+          </div>
+        </Tooltip>
+      )
     },
     {
       title: '电话',
       dataIndex: 'phone',
-      key: 'phone'
+      key: 'phone',
+      width: 140
     },
     {
       title: '客户类型',
@@ -269,12 +301,14 @@ const Customers: React.FC = () => {
     {
       title: '总订单数',
       dataIndex: 'totalOrders',
-      key: 'totalOrders'
+      key: 'totalOrders',
+      width: 110
     },
     {
       title: '总金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
+      width: 140,
       render: (amount: number) => `$${amount?.toLocaleString() || 0}`
     },
     {
@@ -426,11 +460,13 @@ const Customers: React.FC = () => {
         rowKey="_id"
         loading={loading}
         rowSelection={rowSelection}
+        tableLayout="fixed"
         pagination={{
           ...pagination,
           showSizeChanger: true,
           showTotal: (total) => `共 ${total} 条记录`
         }}
+        scroll={{ x: 1400 }}
         onChange={(pagination) => {
           setPagination(prev => ({
             ...prev,
@@ -440,8 +476,9 @@ const Customers: React.FC = () => {
         }}
       />
 
-      <Modal
+      <StandardFormModal
         title={editingCustomer ? '编辑客户' : '新增客户'}
+        subtitle="统一使用分组明确、垂直布局的客户资料表单。"
         open={modalVisible}
         onOk={handleSubmit}
         onCancel={() => setModalVisible(false)}
@@ -462,12 +499,12 @@ const Customers: React.FC = () => {
           </Form.Item>
           <Form.Item name="industry" label="行业">
             <Select>
-              <Option value="制造业">制造业</Option>
-              <Option value="汽车">汽车</Option>
-              <Option value="电子">电子</Option>
-              <Option value="机械">机械</Option>
-              <Option value="化工">化工</Option>
-              <Option value="其他">其他</Option>
+              <Option value="汽车制造">汽车制造</Option>
+              <Option value="新能源汽车">新能源汽车</Option>
+              <Option value="汽车零部件">汽车零部件</Option>
+              <Option value="汽车维修">汽车维修</Option>
+              <Option value="汽车销售">汽车销售</Option>
+              <Option value="汽车改装">汽车改装</Option>
             </Select>
           </Form.Item>
           <Form.Item name="customerType" label="客户类型">
@@ -497,7 +534,7 @@ const Customers: React.FC = () => {
             <Input.TextArea rows={4} />
           </Form.Item>
         </Form>
-      </Modal>
+      </StandardFormModal>
 
       <Drawer
         title="客户详情"
@@ -649,4 +686,3 @@ const Customers: React.FC = () => {
 };
 
 export default Customers;
-

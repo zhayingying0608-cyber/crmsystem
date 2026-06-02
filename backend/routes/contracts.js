@@ -4,6 +4,7 @@ const multer = require('multer');
 const Contract = require('../models/Contract');
 const Customer = require('../models/Customer');
 const auth = require('../middleware/auth');
+const requireRoles = require('../middleware/requireRoles');
 const { exportToExcel, importFromExcel, validateRequiredFields } = require('../utils/importExport');
 
 // 配置multer用于文件上传
@@ -16,7 +17,7 @@ const generateContractNumber = async () => {
 };
 
 // 获取所有合同（支持分页和搜索）
-router.get('/', auth, async (req, res) => {
+router.get('/', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const { page = 1, limit = 10, search = '', status = '', type = '' } = req.query;
     const skip = (page - 1) * limit;
@@ -55,7 +56,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 获取合同统计
-router.get('/stats/summary', auth, async (req, res) => {
+router.get('/stats/summary', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const total = await Contract.countDocuments();
     const byStatus = await Contract.aggregate([
@@ -79,7 +80,7 @@ router.get('/stats/summary', auth, async (req, res) => {
 });
 
 // 导出合同数据
-router.get('/export', auth, async (req, res) => {
+router.get('/export', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const contracts = await Contract.find()
       .populate('customerId', 'name company')
@@ -112,7 +113,7 @@ router.get('/export', auth, async (req, res) => {
 });
 
 // 下载合同导入模板
-router.get('/import/template', auth, async (req, res) => {
+router.get('/import/template', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const headers = [
       { key: 'contractNumber', label: '合同编号' },
@@ -174,7 +175,7 @@ router.delete('/batch/delete', auth, async (req, res) => {
 });
 
 // 获取单个合同详情
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', auth, requireRoles('admin', 'manager', 'sales', 'analyst'), async (req, res) => {
   try {
     const contract = await Contract.findById(req.params.id).populate('customerId', 'name company email phone');
     if (!contract) {

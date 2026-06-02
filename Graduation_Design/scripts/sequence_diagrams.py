@@ -12,6 +12,13 @@
 日期: 2026-03-10
 """
 
+import os
+from pathlib import Path
+
+os.environ.setdefault('MPLCONFIGDIR', str(Path(__file__).parent / '.mpl_cache'))
+
+import matplotlib
+matplotlib.use('Agg')   # 非交互后端，避免在无显示环境下挂起
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from config import (
@@ -59,7 +66,7 @@ def _compute_activations(n_participants, messages):
 # ============================================================
 # 主绘制函数
 # ============================================================
-def draw_sequence_diagram(title, participants, messages, output_path):
+def draw_sequence_diagram(title, participants, messages, output_path, show_legend=False):
     """
     绘制通用顺序图
 
@@ -75,7 +82,7 @@ def draw_sequence_diagram(title, participants, messages, output_path):
     n_participants = len(participants)
     n_messages = len(messages)
 
-    fig_width = max(12, n_participants * 3.3)
+    fig_width = max(12, n_participants * 2.7)
     fig_height = max(7.8, n_messages * 0.82 + 3.4)
     fig, ax = plt.subplots(1, 1, figsize=(fig_width, fig_height))
 
@@ -180,7 +187,41 @@ def draw_sequence_diagram(title, participants, messages, output_path):
                               edgecolor='black', linewidth=0.6))
 
     pdf_path = str(output_path).replace('.png', '.pdf')
+
+    # ----------- 4) 底部图例（可选）-----------
+    if show_legend:
+        legend_y = -n_messages - 1.45
+        xlim = ax.get_xlim()
+        xlim_w = xlim[1] - xlim[0]
+
+        # 实线图例（左半）
+        x0 = xlim[0] + 0.1
+        x1 = x0 + min(1.5, xlim_w * 0.3)
+        ax.annotate('', xy=(x1, legend_y), xytext=(x0, legend_y),
+                    arrowprops=dict(arrowstyle='-', color='black', lw=1.3))
+        ax.text(x1 + 0.1, legend_y, '实线：请求/处理',
+                va='center', fontsize=FONT_SIZE_SMALL, color='black')
+
+        # 虚线图例（右半，始终在 xlim 中间往右）
+        x2 = xlim[0] + xlim_w * 0.50
+        x3 = x2 + min(1.5, xlim_w * 0.3)
+        ax.annotate('', xy=(x3, legend_y), xytext=(x2, legend_y),
+                    arrowprops=dict(arrowstyle='-', color='black', lw=1.3,
+                                    linestyle=(0, (5, 3))))
+        ax.text(x3 + 0.1, legend_y, '虚线：返回结果',
+                va='center', fontsize=FONT_SIZE_SMALL, color='black')
+
+        # 图例外框
+        legend_box = patches.FancyBboxPatch(
+            (xlim[0] + 0.05, legend_y - 0.3),
+            xlim_w * 0.96, 0.6,
+            boxstyle='square,pad=0.05',
+            facecolor='white', edgecolor='black', linewidth=0.8
+        )
+        ax.add_patch(legend_box)
+
     plt.savefig(pdf_path, facecolor='white', edgecolor='none')
+    plt.savefig(output_path, facecolor='white', edgecolor='none', dpi=180)
     plt.close(fig)
 
 
@@ -188,53 +229,56 @@ def draw_sequence_diagram(title, participants, messages, output_path):
 # 各模块顺序图（消息按"请求-响应"配对，确保 activation bar 正确）
 # ============================================================
 def generate_customer_sequence():
-    """客户管理顺序图"""
+    """客户管理顺序图（参照订单顺序图风格：业务命名参与者 + 图例）"""
     participants = [
-        ('frontend', 'React\n前端'),
-        ('backend', 'Express\n路由层'),
-        ('middleware', 'Auth\n中间件'),
-        ('db', 'MongoDB\n数据库'),
+        ('user',     '业务人员'),
+        ('frontend', '客户页面'),
+        ('route',    '客户接口'),
+        ('db',       '客户集合'),
+        ('audit',    '审计日志'),
     ]
     messages = [
-        (0, 1, 'POST /api/customers', 'solid'),
-        (1, 2, 'JWT Token 验证', 'solid'),
-        (2, 1, '验证通过', 'dashed'),
-        (1, 3, '检查邮箱唯一性', 'solid'),
-        (3, 1, '返回查询结果', 'dashed'),
-        (1, 3, 'Customer.create()', 'solid'),
-        (3, 1, '返回新客户数据', 'dashed'),
-        (1, 3, '写入审计日志', 'solid'),
-        (3, 1, '日志写入完成', 'dashed'),
-        (1, 0, '返回 201 Created', 'dashed'),
+        (0, 1, '填写客户信息',              'solid'),
+        (1, 2, 'POST /api/customers',       'solid'),
+        (2, 2, '身份认证与字段校验',         'solid'),
+        (2, 2, '校验完成',                  'dashed'),
+        (2, 3, '检查邮箱唯一性',             'solid'),
+        (3, 2, '返回查询结果',               'dashed'),
+        (2, 3, '保存客户记录',               'solid'),
+        (3, 2, '返回客户数据',               'dashed'),
+        (2, 4, '写入审计日志',               'solid'),
+        (4, 2, '日志写入完成',               'dashed'),
+        (2, 1, '返回创建成功结果',            'dashed'),
+        (1, 0, '刷新列表并提示成功',          'dashed'),
     ]
     output = get_output_path('customer', 'sequence')
-    draw_sequence_diagram('客户管理交互时序图', participants, messages, output)
+    draw_sequence_diagram('客户管理模块顺序图', participants, messages, output, show_legend=True)
     print(f"  [OK] {output.stem}.pdf")
 
 
 def generate_order_sequence():
     """订单管理顺序图"""
     participants = [
-        ('frontend', 'React\n前端'),
-        ('backend', 'Express\n路由层'),
-        ('middleware', 'Auth\n中间件'),
-        ('db', 'MongoDB\n数据库'),
+        ('user', '业务人员'),
+        ('frontend', '订单页面'),
+        ('route', '订单接口'),
+        ('orders', '订单集合'),
+        ('customers', '客户集合'),
+        ('audit', '审计日志'),
     ]
     messages = [
-        (0, 1, 'POST /api/orders', 'solid'),
-        (1, 2, 'JWT Token 验证', 'solid'),
-        (2, 1, '验证通过', 'dashed'),
-        (1, 1, '参数校验 + 计算总金额', 'solid'),
-        (1, 1, '校验完成', 'dashed'),
-        (1, 3, 'Order.create()', 'solid'),
-        (3, 1, '返回订单数据', 'dashed'),
-        (1, 3, '聚合更新客户统计', 'solid'),
-        (3, 1, '统计更新完成', 'dashed'),
-        (1, 3, '触发客户价值评估', 'solid'),
-        (3, 1, '评估完成', 'dashed'),
-        (1, 3, '写入审计日志', 'solid'),
-        (3, 1, '日志写入完成', 'dashed'),
-        (1, 0, '返回 201 Created', 'dashed'),
+        (0, 1, '填写客户、产品与车辆信息', 'solid'),
+        (1, 2, 'POST /api/orders', 'solid'),
+        (2, 2, '认证、校验并计算金额', 'solid'),
+        (2, 2, '校验完成', 'dashed'),
+        (2, 3, '保存订单与产品明细', 'solid'),
+        (3, 2, '返回订单记录', 'dashed'),
+        (2, 4, '同步订单数量和累计金额', 'solid'),
+        (4, 2, '客户统计更新完成', 'dashed'),
+        (2, 5, '记录订单创建日志', 'solid'),
+        (5, 2, '日志写入完成', 'dashed'),
+        (2, 1, '返回创建成功结果', 'dashed'),
+        (1, 0, '刷新列表并提示成功', 'dashed'),
     ]
     output = get_output_path('order', 'sequence')
     draw_sequence_diagram('订单管理交互时序图', participants, messages, output)
@@ -406,31 +450,31 @@ def generate_task_sequence():
 
 
 def generate_analytics_sequence():
-    """数据分析顺序图"""
+    """数据分析顺序图（参照订单顺序图风格：业务命名参与者 + 图例）"""
     participants = [
-        ('frontend', 'React\n前端'),
-        ('backend', 'Express\n路由层'),
-        ('middleware', 'Auth\n中间件'),
-        ('db', 'MongoDB\n数据库'),
+        ('user',     '业务人员'),
+        ('frontend', '分析页面'),
+        ('route',    '分析接口'),
+        ('db',       'MongoDB\n数据库'),
     ]
     messages = [
-        (0, 1, 'GET /api/analytics/overview', 'solid'),
-        (1, 2, 'JWT Token 验证', 'solid'),
-        (2, 1, '验证通过', 'dashed'),
-        (1, 1, 'Promise.all 并行聚合', 'solid'),
-        (1, 3, '销售趋势聚合管道', 'solid'),
-        (3, 1, '返回销售聚合结果', 'dashed'),
-        (1, 3, '客户价值聚合管道', 'solid'),
-        (3, 1, '返回客户聚合结果', 'dashed'),
-        (1, 3, '车辆数据聚合管道', 'solid'),
-        (3, 1, '返回车辆聚合结果', 'dashed'),
-        (1, 1, '合并为统一 JSON', 'dashed'),
-        (1, 0, '返回分析数据', 'dashed'),
-        (0, 0, 'ECharts 渲染图表', 'solid'),
-        (0, 0, '渲染完成', 'dashed'),
+        (0, 1, '选择分析维度',                 'solid'),
+        (1, 2, 'GET /api/analytics/overview',  'solid'),
+        (2, 2, '身份认证与参数解析',             'solid'),
+        (2, 2, '认证通过',                      'dashed'),
+        (2, 3, '销售趋势聚合管道',               'solid'),
+        (3, 2, '返回销售聚合结果',               'dashed'),
+        (2, 3, '客户价值聚合管道',               'solid'),
+        (3, 2, '返回客户聚合结果',               'dashed'),
+        (2, 3, '车辆数据聚合管道',               'solid'),
+        (3, 2, '返回车辆聚合结果',               'dashed'),
+        (2, 2, '合并聚合结果为 JSON',            'solid'),
+        (2, 2, '合并完成',                      'dashed'),
+        (2, 1, '返回分析数据',                  'dashed'),
+        (1, 0, '渲染 ECharts 图表',             'dashed'),
     ]
     output = get_output_path('analytics', 'sequence')
-    draw_sequence_diagram('数据分析交互时序图', participants, messages, output)
+    draw_sequence_diagram('数据分析模块顺序图', participants, messages, output, show_legend=True)
     print(f"  [OK] {output.stem}.pdf")
 
 

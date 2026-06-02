@@ -5,7 +5,6 @@ import {
     Button,
     Input,
     Space,
-    Modal,
     Form,
     Select,
     Tag,
@@ -18,6 +17,7 @@ import { PlusOutlined, EditOutlined, DeleteOutlined, ContactsOutlined } from '@a
 import dayjs from 'dayjs';
 import api from '../services/api';
 import PageHeader from '../components/PageHeader/PageHeader';
+import StandardFormModal from '../components/Forms/StandardFormModal';
 
 const { Option } = Select;
 const { Search } = Input;
@@ -282,8 +282,9 @@ const Contacts: React.FC = () => {
                 scroll={{ x: 1400 }}
             />
 
-            <Modal
+            <StandardFormModal
                 title={editingContact ? '编辑联系人' : '新增联系人'}
+                subtitle="统一联系人表单结构，先选所属客户，再补充身份与联系方式。"
                 open={modalVisible}
                 onOk={handleSubmit}
                 onCancel={() => setModalVisible(false)}
@@ -359,7 +360,7 @@ const Contacts: React.FC = () => {
                         <Input.TextArea rows={3} placeholder="请输入备注" />
                     </Form.Item>
                 </Form>
-            </Modal>
+            </StandardFormModal>
         </div>
     );
 };

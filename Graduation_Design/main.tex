@@ -40,6 +40,9 @@
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip = 0pt plus 1pt
 \newfontfamily\coverenglishfont{Arial}
+\IfFontExistsTF{Calibri}
+  {\newfontfamily\abstractenglishfont[BoldFont={Calibri Bold}]{Calibri}}
+  {\newfontfamily\abstractenglishfont{Times New Roman}}
 
 % ========== 3. 行距与段落 ==========
 \usepackage{setspace}
@@ -53,47 +56,51 @@
 \renewcommand{\thesubsection}{（\chinese{subsection}）}
 \renewcommand{\thesubsubsection}{\arabic{subsubsection}}
 \titleformat{\section} % 一级标题 (章，如“1 绪论”)
-  {\centering\bfseries\zihao{3}} % 三号黑体居中
+  {\centering\CJKfamily{zhhei}\bfseries\zihao{3}} % 三号黑体居中
   {\thesection}{0em}{}
 \titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
 
 \titleformat{\subsection} % 二级标题 (节，如“1.1 研究背景”)
-  {\bfseries\zihao{4}} % 四号黑体居左顶格
+  {\CJKfamily{zhhei}\bfseries\fontsize{14pt}{16.8pt}\selectfont} % 四号黑体，1.5倍行距，居左顶格
   {\thesubsection}{0.5em}{}
 \titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 
 \titleformat{\subsubsection} % 三级标题
-  {\bfseries\zihao{-4}} % 小四号黑体居左顶格
+  {\CJKfamily{zhhei}\bfseries\zihao{-4}} % 小四号黑体居左顶格
   {\thesubsubsection}{0.75em}{}
 \titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 
 % 在目录中显示到第三级标题
 \setcounter{tocdepth}{3}
 % 重定义目录标题格式为小二号黑体居中
-\renewcommand{\contentsname}{\centerline{\zihao{-2}\CJKfamily{zhhei}\bfseries 目录}}
+\renewcommand{\contentsname}{\centerline{\zihao{-2}\CJKfamily{zhhei}\bfseries 目\quad 录}}
 % 重定义目录格式
 \usepackage{titletoc}
+% 目录格式（精确对应目录格式.pdf 的缩进，字体统一用标准宋体）
+% 一级：宋体四号(14pt)，从文字区起，Δ=0
+% 二级：宋体小四(12pt)，Δ=24pt=2.0em@12pt
+% 三级：楷体小四(12pt)，标号Δ=48pt，文字Δ=63pt=5.25em@12pt
 \newcommand{\tocsectionstyle}{\zihao{4}\CJKfamily{zhsong}}
 \newcommand{\tocsubsectionstyle}{\zihao{-4}\CJKfamily{zhsong}}
 \newcommand{\tocsubsubsectionstyle}{\zihao{-4}\CJKfamily{zhkai}}
 \titlecontents{section}
-              [3em]
+              [0em]
               {\tocsectionstyle}
-              {\contentslabel{2.3em}}
+              {\thecontentslabel}
               {}
-              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{4}\CJKfamily{zhsong}\contentspage}
 \titlecontents{subsection}
-              [5em]
+              [0em]
               {\tocsubsectionstyle}
-              {\contentslabel{2.3em}}
+              {\hspace*{2.0em}\thecontentslabel}
               {}
-              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{-4}\CJKfamily{zhsong}\contentspage}
 \titlecontents{subsubsection}
-              [7em]
+              [5.25em]
               {\tocsubsubsectionstyle}
-              {\contentslabel{2.0em}}
+              {\hspace*{-1.25em}\makebox[1.25em][l]{\thecontentslabel}}
               {}
-              {\titlerule*[0.35em]{.}\zihao{-4}\contentspage}
+              {\titlerule*[0.35em]{.}\zihao{-4}\CJKfamily{zhkai}\contentspage}
 
 % ========== 5. 图表格式定制（严格对应五号字、题注黑体要求） ==========
 \usepackage{caption}
@@ -116,7 +123,9 @@
 % ========== 6. 数学公式、代码、算法环境（保持原模板优势） ==========
 \usepackage{xcolor} % 颜色支持（必须在listings之前加载）
 \usepackage{amsmath} % 数学公式
-\newcommand{\eqnum}[1]{\tag{\theequation#1}} % 公式编号
+% 公式按章节编号，格式为（2-1）、（2-2）等
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
 \usepackage{listings} % 代码
 \lstset{
     basicstyle=\zihao{5}\ttfamily, % 代码五号

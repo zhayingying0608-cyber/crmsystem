@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Row, Col } from 'antd';
+import { Row, Col } from 'antd';
 import {
   FileTextOutlined,
   DollarOutlined,
@@ -10,14 +10,16 @@ import {
 import ReactECharts from 'echarts-for-react';
 import api from '../../services/api';
 import PageHeader from '../../components/PageHeader/PageHeader';
+import InsightStatCard from '../../components/Surface/InsightStatCard';
+import InsightPanel from '../../components/Surface/InsightPanel';
 
 const CHART_COLORS = ['#5b8ff9', '#5ad8a6', '#f6bd16', '#ff6b6b', '#7262fd', '#6dc8ec', '#ff9845', '#f08bb4'];
 
 const kpiConfigs = [
-  { key: 'totalContracts', title: '合同总数', icon: <FileTextOutlined />, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', suffix: '份' },
-  { key: 'totalContractAmount', title: '合同总金额', icon: <DollarOutlined />, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', suffix: '元', isMoney: true },
-  { key: 'totalPaymentAmount', title: '回款总额', icon: <CheckCircleOutlined />, gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', suffix: '元', isMoney: true },
-  { key: 'paymentRate', title: '回款率', icon: <PercentageOutlined />, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', suffix: '%' },
+  { key: 'totalContracts', title: '合同总数', icon: <FileTextOutlined />, accent: 'violet' as const, suffix: '份' },
+  { key: 'totalContractAmount', title: '合同总金额', icon: <DollarOutlined />, accent: 'cyan' as const, suffix: '元', isMoney: true },
+  { key: 'totalPaymentAmount', title: '回款总额', icon: <CheckCircleOutlined />, accent: 'emerald' as const, suffix: '元', isMoney: true },
+  { key: 'paymentRate', title: '回款率', icon: <PercentageOutlined />, accent: 'rose' as const, suffix: '%' },
 ];
 
 const ContractAnalytics: React.FC = () => {
@@ -45,21 +47,12 @@ const ContractAnalytics: React.FC = () => {
         return acc;
       }, {});
 
-      const paymentByMonth = paymentData.reduce((acc: any, p: any) => {
-        const month = new Date(p.paymentDate).toISOString().slice(0, 7);
-        acc[month] = (acc[month] || 0) + p.amount;
-        return acc;
-      }, {});
-
       setStats({
         totalContracts: contractData.length,
         totalContractAmount,
         totalPaymentAmount,
         paymentRate,
         byStatus: Object.entries(byStatus).map(([status, count]) => ({ status, count })),
-        paymentTrend: Object.entries(paymentByMonth)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([month, amount]) => ({ month, amount })),
       });
     } catch (error) {
       console.error('获取数据失败', error);
@@ -68,52 +61,6 @@ const ContractAnalytics: React.FC = () => {
   };
 
   const formatMoney = (val: number) => val >= 10000 ? `${(val / 10000).toFixed(2)}万` : val.toFixed(2);
-
-  // 回款趋势面积图
-  const trendOption = {
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(255,255,255,0.95)',
-      borderColor: '#eee',
-      borderWidth: 1,
-      textStyle: { color: '#333' },
-      formatter: (params: any) => {
-        const p = params[0];
-        return `${p.name}<br/>${p.marker} 回款金额: \uFFE5${Number(p.value).toLocaleString()}`;
-      },
-    },
-    grid: { top: 20, right: 20, bottom: 30, left: 60 },
-    xAxis: {
-      type: 'category',
-      data: (stats.paymentTrend || []).map((i: any) => i.month),
-      boundaryGap: false,
-      axisLine: { lineStyle: { color: '#e0e0e0' } },
-      axisLabel: { color: '#999' },
-    },
-    yAxis: {
-      type: 'value',
-      splitLine: { lineStyle: { color: '#f0f0f0', type: 'dashed' } },
-      axisLabel: { color: '#999', formatter: (v: number) => v >= 10000 ? `${(v / 10000).toFixed(0)}万` : v },
-    },
-    series: [{
-      type: 'line',
-      smooth: true,
-      symbol: 'circle',
-      symbolSize: 8,
-      lineStyle: { width: 3, color: '#5b8ff9' },
-      itemStyle: { color: '#5b8ff9', borderWidth: 2, borderColor: '#fff' },
-      areaStyle: {
-        color: {
-          type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
-          colorStops: [
-            { offset: 0, color: 'rgba(91,143,249,0.3)' },
-            { offset: 1, color: 'rgba(91,143,249,0.02)' },
-          ],
-        },
-      },
-      data: (stats.paymentTrend || []).map((i: any) => i.amount),
-    }],
-  };
 
   // 合同状态环形图
   const statusOption = {
@@ -187,45 +134,29 @@ const ContractAnalytics: React.FC = () => {
           const displayVal = cfg.isMoney ? formatMoney(raw) : typeof raw === 'number' ? raw.toLocaleString() : raw;
           return (
             <Col xs={24} sm={12} lg={6} key={cfg.key}>
-              <Card bordered={false} style={{ background: cfg.gradient, borderRadius: 12 }} styles={{ body: { padding: '20px 24px' } }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, marginBottom: 8 }}>{cfg.title}</div>
-                    <div style={{ color: '#fff', fontSize: 28, fontWeight: 700 }}>
-                      {displayVal}
-                      <span style={{ fontSize: 14, fontWeight: 400, marginLeft: 4 }}>{cfg.suffix}</span>
-                    </div>
-                  </div>
-                  <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, color: '#fff' }}>
-                    {cfg.icon}
-                  </div>
-                </div>
-              </Card>
+              <InsightStatCard
+                accent={cfg.accent}
+                label={cfg.title}
+                value={displayVal}
+                suffix={cfg.suffix}
+                icon={cfg.icon}
+              />
             </Col>
           );
         })}
       </Row>
 
-      {/* 回款趋势 */}
-      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
-        <Col span={24}>
-          <Card title="回款趋势" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
-            <ReactECharts option={trendOption} style={{ height: 320 }} />
-          </Card>
-        </Col>
-      </Row>
-
       {/* 合同状态 + 回款率仪表盘 */}
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={12}>
-          <Card title="合同状态分布" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="合同状态分布" loading={loading}>
             <ReactECharts option={statusOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
         <Col xs={24} lg={12}>
-          <Card title="回款进度" bordered={false} style={{ borderRadius: 12 }} styles={{ header: { borderBottom: 'none', paddingBottom: 0 } }} loading={loading}>
+          <InsightPanel title="回款进度" loading={loading}>
             <ReactECharts option={gaugeOption} style={{ height: 340 }} />
-          </Card>
+          </InsightPanel>
         </Col>
       </Row>
     </div>

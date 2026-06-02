@@ -6,12 +6,13 @@ import {
 } from 'antd';
 import {
     PlusOutlined, SearchOutlined, EyeOutlined, DeleteOutlined,
-    CheckOutlined, CloseOutlined, RollbackOutlined, AuditOutlined
+    CheckOutlined, CloseOutlined, RollbackOutlined, AuditOutlined, EditOutlined
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import dayjs from 'dayjs';
 import PageHeader from '../components/PageHeader/PageHeader';
+import LabeledFilterItem from '../components/Filters/LabeledFilterItem';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -31,10 +32,41 @@ interface Approval {
     applicantDepartment: string;
     status: string;
     urgency: string;
-    approvalFlow: any[];
+    approvalFlow: ApprovalFlowNode[];
     createdAt: string;
 }
 
+interface ApprovalFlowNode {
+    approverId?: string | { _id?: string };
+    approverName?: string;
+    approverPosition?: string;
+    action: string;
+}
+
+const ACTIVE_STATUSES = ['待审批', '审批中'];
+
+const getEmptyStateText = (view: string) => {
+    if (view === 'pending') {
+        return '当前没有待你审批的记录，已处理的单据可在“我已审批”查看。';
+    }
+
+    if (view === 'approved') {
+        return '当前没有已审批记录。';
+    }
+
+    if (view === 'cc') {
+        return '当前没有抄送给你的审批。';
+    }
+
+    if (view === 'my') {
+        return '当前没有你发起的审批。';
+    }
+
+    return '暂无审批数据。';
+};
+/**
+ * 审批中心列表页，负责展示与当前用户相关的审批并承接审批、撤回、编辑等操作入口。
+ */
 const Approvals: React.FC = () => {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
@@ -57,6 +89,10 @@ const Approvals: React.FC = () => {
         fetchApprovals();
         fetchStats();
     }, [searchText, pagination.current, pagination.pageSize, typeFilter, statusFilter, urgencyFilter, currentView]);
+
+    useEffect(() => {
+        setSelectedRowKeys([]);
+    }, [currentView]);
 
     const fetchApprovals = async () => {
         setLoading(true);
@@ -116,8 +152,15 @@ const Approvals: React.FC = () => {
             });
             message.success('审批成功');
             setApproveVisible(false);
-            fetchApprovals();
-            fetchStats();
+            setCurrentApproval(null);
+            setApproveComment('');
+
+            if (currentView === 'pending') {
+                setCurrentView('approved');
+            } else {
+                fetchApprovals();
+                fetchStats();
+            }
         } catch (error: any) {
             message.error(error.response?.data?.message || '审批失败');
         }
@@ -132,6 +175,10 @@ const Approvals: React.FC = () => {
         } catch (error: any) {
             message.error(error.response?.data?.message || '撤回失败');
         }
+    };
+
+    const handleEdit = (id: string) => {
+        navigate(`/create-approval?id=${id}`);
     };
 
     const handleDelete = async (id: string) => {
@@ -216,6 +263,7 @@ const Approvals: React.FC = () => {
             width: 100,
             render: (status: string) => {
                 const colors: Record<string, string> = {
+                    '草稿': 'default',
                     '待审批': 'default',
                     '审批中': 'processing',
                     '已通过': 'success',
@@ -247,7 +295,7 @@ const Approvals: React.FC = () => {
                     >
                         详情
                     </Button>
-                    {currentView === 'pending' && record.status === '审批中' && (
+                    {currentView === 'pending' && ACTIVE_STATUSES.includes(record.status) && (
                         <>
                             <Button
                                 type="link"
@@ -268,7 +316,7 @@ const Approvals: React.FC = () => {
                             </Button>
                         </>
                     )}
-                    {currentView === 'my' && record.status === '待审批' && (
+                    {currentView === 'my' && ACTIVE_STATUSES.includes(record.status) && (
                         <Popconfirm
                             title="确定要撤回吗？"
                             onConfirm={() => handleWithdraw(record._id)}
@@ -284,7 +332,17 @@ const Approvals: React.FC = () => {
                             </Button>
                         </Popconfirm>
                     )}
-                    {currentView === 'my' && (
+                    {currentView === 'my' && ['草稿', '待审批'].includes(record.status) && (
+                        <Button
+                            type="link"
+                            size="small"
+                            icon={<EditOutlined />}
+                            onClick={() => handleEdit(record._id)}
+                        >
+                            编辑
+                        </Button>
+                    )}
+                    {currentView === 'my' && !ACTIVE_STATUSES.includes(record.status) && (
                         <Popconfirm
                             title="确定要删除吗？"
                             onConfirm={() => handleDelete(record._id)}
@@ -308,11 +366,14 @@ const Approvals: React.FC = () => {
 
     const rowSelection = {
         selectedRowKeys,
-        onChange: (keys: React.Key[]) => setSelectedRowKeys(keys)
+        onChange: (keys: React.Key[]) => setSelectedRowKeys(keys),
+        getCheckboxProps: (record: Approval) => ({
+            disabled: ACTIVE_STATUSES.includes(record.status)
+        })
     };
 
     const tabItems = [
-        { key: 'all', label: `全部 (${stats.myApprovals || 0})` },
+        { key: 'all', label: `全部 (${stats.allApprovals || 0})` },
         { key: 'my', label: `我发起的` },
         { key: 'pending', label: `待我审批 (${stats.pendingApprovals || 0})` },
         { key: 'approved', label: `我已审批 (${stats.approvedByMe || 0})` },
@@ -372,51 +433,60 @@ const Approvals: React.FC = () => {
                     }
                 />
 
-                <Space style={{ marginBottom: 16 }}>
-                    <Input
-                        placeholder="搜索审批编号、标题、申请人"
-                        prefix={<SearchOutlined />}
-                        value={searchText}
-                        onChange={(e) => setSearchText(e.target.value)}
-                        style={{ width: 250 }}
-                    />
-                    <Select
-                        placeholder="审批类型"
-                        style={{ width: 120 }}
-                        allowClear
-                        value={typeFilter || undefined}
-                        onChange={(value) => setTypeFilter(value || '')}
-                    >
-                        <Option value="人事">人事</Option>
-                        <Option value="考勤">考勤</Option>
-                        <Option value="财务">财务</Option>
-                        <Option value="行政">行政</Option>
-                    </Select>
-                    <Select
-                        placeholder="审批状态"
-                        style={{ width: 120 }}
-                        allowClear
-                        value={statusFilter || undefined}
-                        onChange={(value) => setStatusFilter(value || '')}
-                    >
-                        <Option value="待审批">待审批</Option>
-                        <Option value="审批中">审批中</Option>
-                        <Option value="已通过">已通过</Option>
-                        <Option value="已驳回">已驳回</Option>
-                        <Option value="已撤回">已撤回</Option>
-                    </Select>
-                    <Select
-                        placeholder="紧急程度"
-                        style={{ width: 120 }}
-                        allowClear
-                        value={urgencyFilter || undefined}
-                        onChange={(value) => setUrgencyFilter(value || '')}
-                    >
-                        <Option value="普通">普通</Option>
-                        <Option value="紧急">紧急</Option>
-                        <Option value="特急">特急</Option>
-                    </Select>
-                    {selectedRowKeys.length > 0 && (
+                <Space style={{ marginBottom: 16 }} wrap>
+                    <LabeledFilterItem label="关键词：" minWidth={310}>
+                        <Input
+                            placeholder="搜索审批编号、标题、申请人"
+                            prefix={<SearchOutlined />}
+                            value={searchText}
+                            onChange={(e) => setSearchText(e.target.value)}
+                            style={{ width: 250 }}
+                        />
+                    </LabeledFilterItem>
+                    <LabeledFilterItem label="审批类型：" minWidth={210}>
+                        <Select
+                            placeholder="审批类型"
+                            style={{ width: 120 }}
+                            allowClear
+                            value={typeFilter || undefined}
+                            onChange={(value) => setTypeFilter(value || '')}
+                        >
+                            <Option value="人事">人事</Option>
+                            <Option value="考勤">考勤</Option>
+                            <Option value="财务">财务</Option>
+                            <Option value="行政">行政</Option>
+                        </Select>
+                    </LabeledFilterItem>
+                    <LabeledFilterItem label="审批状态：" minWidth={210}>
+                        <Select
+                            placeholder="审批状态"
+                            style={{ width: 120 }}
+                            allowClear
+                            value={statusFilter || undefined}
+                            onChange={(value) => setStatusFilter(value || '')}
+                        >
+                            <Option value="草稿">草稿</Option>
+                            <Option value="待审批">待审批</Option>
+                            <Option value="审批中">审批中</Option>
+                            <Option value="已通过">已通过</Option>
+                            <Option value="已驳回">已驳回</Option>
+                            <Option value="已撤回">已撤回</Option>
+                        </Select>
+                    </LabeledFilterItem>
+                    <LabeledFilterItem label="紧急程度：" minWidth={210}>
+                        <Select
+                            placeholder="紧急程度"
+                            style={{ width: 120 }}
+                            allowClear
+                            value={urgencyFilter || undefined}
+                            onChange={(value) => setUrgencyFilter(value || '')}
+                        >
+                            <Option value="普通">普通</Option>
+                            <Option value="紧急">紧急</Option>
+                            <Option value="特急">特急</Option>
+                        </Select>
+                    </LabeledFilterItem>
+                    {currentView === 'my' && selectedRowKeys.length > 0 && (
                         <Popconfirm
                             title={`确定要删除选中的 ${selectedRowKeys.length} 条审批吗？`}
                             onConfirm={handleBatchDelete}
@@ -432,11 +502,12 @@ const Approvals: React.FC = () => {
                     rowSelection={currentView === 'my' ? rowSelection : undefined}
                     columns={columns}
                     dataSource={approvals}
-                    rowKey="_id"
-                    loading={loading}
-                    pagination={{
-                        ...pagination,
-                        showSizeChanger: true,
+                rowKey="_id"
+                loading={loading}
+                locale={{ emptyText: getEmptyStateText(currentView) }}
+                pagination={{
+                    ...pagination,
+                    showSizeChanger: true,
                         showTotal: (total) => `共 ${total} 条记录`
                     }}
                     onChange={(newPagination) => {

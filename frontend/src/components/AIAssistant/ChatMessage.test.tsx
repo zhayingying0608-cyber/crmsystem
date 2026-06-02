@@ -1,5 +1,4 @@
 // ChatMessage shadcn × Violet 风格回归测试
-import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { renderWithProviders, screen } from '../../test/utils';
 import ChatMessage from './ChatMessage';

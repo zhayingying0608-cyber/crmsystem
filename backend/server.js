@@ -4,8 +4,9 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const fs = require('fs');
 const path = require('path');
+const util = require('util');
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 
@@ -21,6 +22,18 @@ const logFile = path.join(logDir, `server-${new Date().toISOString().split('T')[
 // 保存原始的 console 方法
 const originalLog = console.log.bind(console);
 const originalError = console.error.bind(console);
+
+const formatLogArg = (arg) => {
+  if (arg instanceof Error) {
+    return arg.stack || arg.message;
+  }
+
+  if (typeof arg === 'string') {
+    return arg;
+  }
+
+  return util.inspect(arg, { depth: null, breakLength: Infinity });
+};
 
 // 日志函数：同时输出到控制台和文件
 const log = (message, type = 'info') => {
@@ -40,12 +53,12 @@ const log = (message, type = 'info') => {
 
 // 重写 console.log 和 console.error 以同时写入文件
 console.log = (...args) => {
-  const message = args.join(' ');
+  const message = args.map(formatLogArg).join(' ');
   log(message, 'info');
 };
 
 console.error = (...args) => {
-  const message = args.join(' ');
+  const message = args.map(formatLogArg).join(' ');
   log(message, 'error');
 };
 
@@ -76,25 +89,9 @@ app.use('/api/roles', require('./routes/roles'));
 app.use('/api/approvals', require('./routes/approvals'));
 app.use('/api/ai', require('./routes/ai'));
 
-// 数据库连接
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/crm_system', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-  .then(() => {
-    console.log('MongoDB连接成功');
-    log('MongoDB连接成功', 'info');
-  })
-  .catch(err => {
-    console.error('MongoDB连接失败:', err);
-    log(`MongoDB连接失败: ${err.message}`, 'error');
-  });
-
 // 错误处理中间件（必须放在所有路由之后）
 app.use((err, req, res, next) => {
   console.error('服务器错误:', err);
-  log(`服务器错误: ${err.message}`, 'error');
-  log(`错误堆栈: ${err.stack}`, 'error');
   res.status(err.status || 500).json({
     message: err.message || '服务器内部错误',
     error: process.env.NODE_ENV === 'development' ? err : {}
@@ -104,22 +101,30 @@ app.use((err, req, res, next) => {
 // 处理未捕获的 Promise 拒绝
 process.on('unhandledRejection', (reason, promise) => {
   console.error('未处理的 Promise 拒绝:', reason);
-  log(`未处理的 Promise 拒绝: ${reason}`, 'error');
 });
 
 // 处理未捕获的异常
 process.on('uncaughtException', (err) => {
   console.error('未捕获的异常:', err);
-  log(`未捕获的异常: ${err.message}`, 'error');
-  log(`错误堆栈: ${err.stack}`, 'error');
   process.exit(1);
 });
 
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/crm_system';
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-  console.log(`服务器运行在端口 ${PORT}`);
-  log(`服务器运行在端口 ${PORT}`, 'info');
-  log(`日志文件: ${logFile}`, 'info');
-});
+const startServer = async () => {
+  try {
+    await mongoose.connect(MONGODB_URI);
+    console.log('MongoDB连接成功');
 
+    app.listen(PORT, () => {
+      console.log(`服务器运行在端口 ${PORT}`);
+      console.log(`日志文件: ${logFile}`);
+    });
+  } catch (err) {
+    console.error('MongoDB连接失败:', err);
+    process.exit(1);
+  }
+};
+
+startServer();

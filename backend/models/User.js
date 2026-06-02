@@ -24,6 +24,10 @@ const userSchema = new mongoose.Schema({
     enum: ['admin', 'sales', 'manager', 'analyst'],
     default: 'sales'
   },
+  employeeId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Employee'
+  },
   name: String,
   department: String,
   createdAt: {
@@ -45,4 +49,3 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
 };
 
 module.exports = mongoose.model('User', userSchema);
-

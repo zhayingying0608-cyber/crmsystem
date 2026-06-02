@@ -2,7 +2,48 @@ const express = require('express');
 const router = express.Router();
 const Approval = require('../models/Approval');
 const Employee = require('../models/Employee');
+const User = require('../models/User');
 const auth = require('../middleware/auth');
+const {
+    APPROVAL_ACTIONS,
+    APPROVAL_STATUSES,
+    getCurrentPendingNodeIndex,
+    isActiveApprovalStatus,
+    normalizeApprovalFlowForStatus,
+    normalizeApprovalForDisplay
+} = require('../utils/approvalWorkflow');
+
+const getCurrentEmployee = async (req) => {
+    const user = await User.findById(req.user.userId).select('email employeeId');
+    if (!user) {
+        return null;
+    }
+
+    if (user.employeeId) {
+        const employee = await Employee.findById(user.employeeId);
+        if (employee) {
+            return employee;
+        }
+    }
+
+    const employee = await Employee.findOne({ email: user.email });
+    if (employee) {
+        user.employeeId = employee._id;
+        await user.save();
+    }
+
+    return employee;
+};
+
+const buildCurrentPendingQuery = (employeeId) => ({
+    $expr: {
+        $and: [
+            { $eq: [{ $arrayElemAt: ['$approvalFlow.approverId', '$currentNode'] }, employeeId] },
+            { $eq: [{ $arrayElemAt: ['$approvalFlow.action', '$currentNode'] }, APPROVAL_ACTIONS.PENDING] }
+        ]
+    },
+    status: { $in: [APPROVAL_STATUSES.PENDING, APPROVAL_STATUSES.IN_PROGRESS] }
+});
 
 // 生成审批编号
 const generateApprovalNumber = async (type) => {
@@ -23,27 +64,40 @@ const generateApprovalNumber = async (type) => {
 // 获取审批统计（必须在 /:id 之前）
 router.get('/stats/overview', auth, async (req, res) => {
     try {
-        const userId = req.user.userId;
+        const employee = await getCurrentEmployee(req);
+        if (!employee) {
+            return res.status(404).json({ message: '当前用户未关联员工信息' });
+        }
+        const employeeId = employee._id;
 
         // 我发起的
-        const myApprovals = await Approval.countDocuments({ applicantId: userId });
+        const myApprovals = await Approval.countDocuments({ applicantId: employeeId });
+
+        // 与我相关的全部
+        const allApprovals = await Approval.countDocuments({
+            $or: [
+                { applicantId: employeeId },
+                { approvalFlow: { $elemMatch: { approverId: employeeId } } },
+                { 'ccList.employeeId': employeeId }
+            ]
+        });
 
         // 待我审批
-        const pendingApprovals = await Approval.countDocuments({
-            'approvalFlow.approverId': userId,
-            'approvalFlow.action': '待审批',
-            status: { $in: ['待审批', '审批中'] }
-        });
+        const pendingApprovals = await Approval.countDocuments(buildCurrentPendingQuery(employeeId));
 
         // 我已审批
         const approvedByMe = await Approval.countDocuments({
-            'approvalFlow.approverId': userId,
-            'approvalFlow.action': { $in: ['同意', '驳回'] }
+            approvalFlow: {
+                $elemMatch: {
+                    approverId: employeeId,
+                    action: { $in: [APPROVAL_ACTIONS.APPROVED, APPROVAL_ACTIONS.REJECTED] }
+                }
+            }
         });
 
         // 抄送我的
         const ccToMe = await Approval.countDocuments({
-            'ccList.employeeId': userId
+            'ccList.employeeId': employeeId
         });
 
         // 按类型统计
@@ -57,6 +111,7 @@ router.get('/stats/overview', auth, async (req, res) => {
         ]);
 
         res.json({
+            allApprovals,
             myApprovals,
             pendingApprovals,
             approvedByMe,
@@ -95,30 +150,55 @@ router.get('/', auth, async (req, res) => {
             view = 'all' // all: 全部, my: 我发起的, pending: 待我审批, approved: 我已审批, cc: 抄送我的
         } = req.query;
         const skip = (page - 1) * limit;
-        const userId = req.user.userId;
+        const employee = await getCurrentEmployee(req);
+        if (!employee) {
+            return res.status(404).json({ message: '当前用户未关联员工信息' });
+        }
+        const employeeId = employee._id;
 
         let query = {};
 
         // 根据视图类型筛选
-        if (view === 'my') {
-            query.applicantId = userId;
+        if (req.user.role === 'admin' && view === 'all') {
+            query = {};
+        } else if (view === 'my') {
+            query.applicantId = employeeId;
         } else if (view === 'pending') {
-            query.approvalFlow = { $elemMatch: { approverId: userId, action: '待审批' } };
-            query.status = { $in: ['待审批', '审批中'] };
+            query = { ...query, ...buildCurrentPendingQuery(employeeId) };
         } else if (view === 'approved') {
-            query['approvalFlow.approverId'] = userId;
-            query['approvalFlow.action'] = { $in: ['同意', '驳回'] };
+            query.approvalFlow = {
+                $elemMatch: {
+                    approverId: employeeId,
+                    action: { $in: [APPROVAL_ACTIONS.APPROVED, APPROVAL_ACTIONS.REJECTED] }
+                }
+            };
         } else if (view === 'cc') {
-            query['ccList.employeeId'] = userId;
+            query['ccList.employeeId'] = employeeId;
+        } else if (view === 'all') {
+            query.$or = [
+                { applicantId: employeeId },
+                { approvalFlow: { $elemMatch: { approverId: employeeId } } },
+                { 'ccList.employeeId': employeeId }
+            ];
         }
 
         // 搜索
         if (search) {
-            query.$or = [
+            const searchConditions = [
                 { approvalNumber: { $regex: search, $options: 'i' } },
                 { title: { $regex: search, $options: 'i' } },
                 { applicantName: { $regex: search, $options: 'i' } }
             ];
+
+            if (query.$or) {
+                query.$and = [
+                    { $or: query.$or },
+                    { $or: searchConditions }
+                ];
+                delete query.$or;
+            } else {
+                query.$or = searchConditions;
+            }
         }
 
         // 筛选
@@ -137,7 +217,7 @@ router.get('/', auth, async (req, res) => {
         const total = await Approval.countDocuments(query);
 
         res.json({
-            approvals,
+            approvals: approvals.map(normalizeApprovalForDisplay),
             pagination: {
                 page: parseInt(page),
                 limit: parseInt(limit),
@@ -162,7 +242,7 @@ router.get('/:id', auth, async (req, res) => {
             return res.status(404).json({ message: '审批不存在' });
         }
 
-        res.json({ approval });
+        res.json({ approval: normalizeApprovalForDisplay(approval) });
     } catch (error) {
         res.status(500).json({ message: '获取审批详情失败', error: error.message });
     }
@@ -171,17 +251,13 @@ router.get('/:id', auth, async (req, res) => {
 // 创建审批
 router.post('/', auth, async (req, res) => {
     try {
+        const approvalStatus = req.body.status === APPROVAL_STATUSES.DRAFT
+            ? APPROVAL_STATUSES.DRAFT
+            : APPROVAL_STATUSES.PENDING;
+        const approvalFlow = normalizeApprovalFlowForStatus(req.body.approvalFlow, approvalStatus);
         const approvalNumber = await generateApprovalNumber(req.body.type);
 
-        // 通过用户邮箱查找员工信息
-        const User = require('../models/User');
-        const user = await User.findById(req.user.userId);
-        if (!user) {
-            return res.status(404).json({ message: '用户不存在' });
-        }
-
-        // 通过邮箱查找对应的员工
-        const applicant = await Employee.findOne({ email: user.email });
+        const applicant = await getCurrentEmployee(req);
         if (!applicant) {
             return res.status(404).json({ message: '申请人不存在，请先创建员工信息' });
         }
@@ -189,6 +265,9 @@ router.post('/', auth, async (req, res) => {
         const approval = new Approval({
             ...req.body,
             approvalNumber,
+            status: approvalStatus,
+            currentNode: 0,
+            approvalFlow,
             applicantId: applicant._id,
             applicantName: applicant.name,
             applicantDepartment: applicant.departmentName,
@@ -214,11 +293,16 @@ router.post('/:id/approve', auth, async (req, res) => {
         }
 
         // 查找当前用户在审批流程中的节点
-        const nodeIndex = approval.approvalFlow.findIndex(
-            node => node.approverId.toString() === req.user.userId && node.action === '待审批'
-        );
+        const employee = await getCurrentEmployee(req);
+        if (!employee) {
+            return res.status(404).json({ message: '当前用户未关联员工信息' });
+        }
+        const nodeIndex = getCurrentPendingNodeIndex(approval);
 
-        if (nodeIndex === -1) {
+        if (
+            nodeIndex === -1 ||
+            approval.approvalFlow[nodeIndex].approverId.toString() !== employee._id.toString()
+        ) {
             return res.status(403).json({ message: '您没有权限审批此申请' });
         }
 
@@ -236,24 +320,25 @@ router.post('/:id/approve', auth, async (req, res) => {
             approval.approvalFlow[nodeIndex].approverId = transferTo;
             approval.approvalFlow[nodeIndex].approverName = transferEmployee.name;
             approval.approvalFlow[nodeIndex].approverPosition = transferEmployee.position;
-            approval.approvalFlow[nodeIndex].action = '待审批';
-        } else if (action === '驳回') {
+            approval.approvalFlow[nodeIndex].action = APPROVAL_ACTIONS.PENDING;
+        } else if (action === APPROVAL_ACTIONS.REJECTED) {
             // 驳回则整个审批流程结束
-            approval.status = '已驳回';
+            approval.status = APPROVAL_STATUSES.REJECTED;
             approval.completedDate = new Date();
             approval.finalComment = comment;
-        } else if (action === '同意') {
+        } else if (action === APPROVAL_ACTIONS.APPROVED) {
             // 检查是否还有后续审批节点
-            const nextNode = approval.approvalFlow.find(
-                (node, index) => index > nodeIndex && node.action === '待审批'
-            );
+            const nextNodeIndex = approval.approvalFlow.findIndex((node, index) => (
+                index > nodeIndex && node.action === APPROVAL_ACTIONS.INACTIVE
+            ));
 
-            if (nextNode) {
-                approval.status = '审批中';
-                approval.currentNode = nodeIndex + 1;
+            if (nextNodeIndex !== -1) {
+                approval.status = APPROVAL_STATUSES.IN_PROGRESS;
+                approval.currentNode = nextNodeIndex;
+                approval.approvalFlow[nextNodeIndex].action = APPROVAL_ACTIONS.PENDING;
             } else {
                 // 所有节点都已审批通过
-                approval.status = '已通过';
+                approval.status = APPROVAL_STATUSES.APPROVED;
                 approval.completedDate = new Date();
             }
         }
@@ -270,20 +355,21 @@ router.post('/:id/approve', auth, async (req, res) => {
 router.post('/:id/withdraw', auth, async (req, res) => {
     try {
         const approval = await Approval.findById(req.params.id);
+        const employee = await getCurrentEmployee(req);
 
         if (!approval) {
             return res.status(404).json({ message: '审批不存在' });
         }
 
-        if (approval.applicantId.toString() !== req.user.userId) {
+        if (!employee || approval.applicantId.toString() !== employee._id.toString()) {
             return res.status(403).json({ message: '只能撤回自己发起的审批' });
         }
 
-        if (approval.status === '已通过' || approval.status === '已驳回') {
+        if ([APPROVAL_STATUSES.APPROVED, APPROVAL_STATUSES.REJECTED, APPROVAL_STATUSES.WITHDRAWN].includes(approval.status)) {
             return res.status(400).json({ message: '已完成的审批无法撤回' });
         }
 
-        approval.status = '已撤回';
+        approval.status = APPROVAL_STATUSES.WITHDRAWN;
         approval.completedDate = new Date();
         await approval.save();
 
@@ -297,23 +383,35 @@ router.post('/:id/withdraw', auth, async (req, res) => {
 router.put('/:id', auth, async (req, res) => {
     try {
         const approval = await Approval.findById(req.params.id);
+        const employee = await getCurrentEmployee(req);
 
         if (!approval) {
             return res.status(404).json({ message: '审批不存在' });
         }
 
-        if (approval.applicantId.toString() !== req.user.userId) {
+        if (!employee || approval.applicantId.toString() !== employee._id.toString()) {
             return res.status(403).json({ message: '只能修改自己发起的审批' });
         }
 
-        if (approval.status !== '待审批') {
+        if (![APPROVAL_STATUSES.DRAFT, APPROVAL_STATUSES.PENDING].includes(approval.status)) {
             return res.status(400).json({ message: '审批已开始，无法修改' });
         }
 
-        Object.assign(approval, req.body);
+        const nextStatus = req.body.status === APPROVAL_STATUSES.DRAFT
+            ? APPROVAL_STATUSES.DRAFT
+            : APPROVAL_STATUSES.PENDING;
+        const approvalFlow = normalizeApprovalFlowForStatus(req.body.approvalFlow, nextStatus);
+
+        Object.assign(approval, req.body, {
+            status: nextStatus,
+            currentNode: 0,
+            approvalFlow,
+            completedDate: undefined,
+            finalComment: undefined
+        });
         await approval.save();
 
-        res.json({ message: '更新成功', approval });
+        res.json({ message: nextStatus === APPROVAL_STATUSES.DRAFT ? '草稿更新成功' : '审批更新成功', approval });
     } catch (error) {
         res.status(400).json({ message: '更新失败', error: error.message });
     }
@@ -323,13 +421,18 @@ router.put('/:id', auth, async (req, res) => {
 router.delete('/:id', auth, async (req, res) => {
     try {
         const approval = await Approval.findById(req.params.id);
+        const employee = await getCurrentEmployee(req);
 
         if (!approval) {
             return res.status(404).json({ message: '审批不存在' });
         }
 
-        if (approval.applicantId.toString() !== req.user.userId) {
+        if (!employee || approval.applicantId.toString() !== employee._id.toString()) {
             return res.status(403).json({ message: '只能删除自己发起的审批' });
+        }
+
+        if (isActiveApprovalStatus(approval.status)) {
+            return res.status(400).json({ message: '审批流转中，无法删除' });
         }
 
         await Approval.findByIdAndDelete(req.params.id);
@@ -343,14 +446,19 @@ router.delete('/:id', auth, async (req, res) => {
 router.delete('/batch/delete', auth, async (req, res) => {
     try {
         const { ids } = req.body;
+        const employee = await getCurrentEmployee(req);
         if (!ids || !Array.isArray(ids) || ids.length === 0) {
             return res.status(400).json({ message: '请选择要删除的审批' });
+        }
+        if (!employee) {
+            return res.status(404).json({ message: '当前用户未关联员工信息' });
         }
 
         // 只能删除自己发起的审批
         const result = await Approval.deleteMany({
             _id: { $in: ids },
-            applicantId: req.user.userId
+            applicantId: employee._id,
+            status: { $nin: [APPROVAL_STATUSES.PENDING, APPROVAL_STATUSES.IN_PROGRESS] }
         });
 
         res.json({ message: `成功删除 ${result.deletedCount} 条审批`, result });
